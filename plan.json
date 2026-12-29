@@ -1,62 +1,475 @@
 {
-"version": "2026-12-29",
-"budget": {"weekly": 300, "shop": 275, "basics": 25},
-"shopTarget": 181,
-"shop": [
- {"group": "Protein", "items": [
-  {"id": "eggs", "name": "Eggs", "qty": "1 tray (30)", "price": 36, "why": "Cheapest protein: 2 a day at breakfast plus dinners"},
-  {"id": "chicken", "name": "Chicken thighs", "qty": "1 kg", "price": 24, "why": "3 lunch boxes: Wed, Thu, Fri"},
-  {"id": "lentils", "name": "Lentils", "qty": "500 g", "price": 9, "why": "Cheap protein and fibre for 2–3 dinners"},
-  {"id": "sardines", "name": "Canned sardines", "qty": "2 cans", "price": 16, "why": "Friday dinner, with omega-3"}]},
- {"group": "Carbs and dairy", "items": [
-  {"id": "rice", "name": "Rice", "qty": "1 kg", "price": 14, "why": "Lunch carbs; lasts into next week"},
-  {"id": "milk", "name": "Milk", "qty": "2 L", "price": 14, "why": "Overnight oats, about 8 g protein a glass"},
-  {"id": "yogurt", "name": "Plain yogurt", "qty": "500 g", "price": 10, "why": "Breakfast and afternoon snack"},
-  {"id": "bread", "name": "Bread (khobz)", "qty": "4", "price": 6, "why": "With dinners"}]},
- {"group": "Vegetables and fruit", "items": [
-  {"id": "tomatoes", "name": "Tomatoes", "qty": "1 kg", "price": 7, "why": "Lentils and salads"},
-  {"id": "onions", "name": "Onions", "qty": "1 kg", "price": 7, "why": "Flavour base for everything"},
-  {"id": "carrots", "name": "Carrots", "qty": "1 kg", "price": 5, "why": "Roasted, and in the lentils"},
-  {"id": "potatoes", "name": "Potatoes", "qty": "1 kg", "price": 7, "why": "Roasted with the chicken"},
-  {"id": "cucumber", "name": "Cucumber + pepper", "qty": "1 each", "price": 5, "why": "Fresh salad"},
-  {"id": "bananas", "name": "Bananas", "qty": "1 kg", "price": 15, "why": "Before the gym and in oats"},
-  {"id": "oranges", "name": "Oranges", "qty": "1 kg", "price": 6, "why": "Snack and vitamin C"}]},
- {"group": "Only if missing", "optional": true, "items": [
-  {"id": "oats", "name": "Oats", "qty": "1 kg", "price": 25, "why": "Lasts about 2 weeks"},
-  {"id": "basics", "name": "Oil, garlic, salt, spices, tomato paste", "qty": "once", "price": 80, "why": "Lasts about a month"},
-  {"id": "boxes", "name": "3 lunch boxes + 1 jar", "qty": "once", "price": 40, "why": "For lunches and oats"}]}
-],
-"steps": [
- {"id": "s1", "min": 0, "text": "Oven to 200°C. Chop carrots and potatoes into chunks."},
- {"id": "s2", "min": 5, "text": "Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min."},
- {"id": "s3", "min": 10, "text": "Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min."},
- {"id": "s4", "min": 15, "text": "Boil 8 eggs for 10 min, then into cold water."},
- {"id": "s5", "min": 25, "text": "Rice: rinse 300 g, cook with 600 ml water, 15–18 min."},
- {"id": "s6", "min": 55, "text": "Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge."},
- {"id": "s7", "min": 60, "text": "Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt."}
-],
-"prepNote": "Cooked chicken and rice keep 3–4 days in the fridge, so tonight's food is safe through Friday. Refrigerate within 1–2 hours.",
-"meals": [
- {"time": "6:45", "text": "Banana + water", "protein": 0},
- {"time": "7:30", "text": "Lower session", "protein": 0},
- {"time": "8:45", "text": "Oats jar, banana, 2 boiled eggs", "protein": 35},
- {"time": "13:00", "text": "Lunch box: chicken, rice, roasted veg", "protein": 35},
- {"time": "16:30", "text": "Yogurt + orange", "protein": 6},
- {"time": "20:00", "text": "Lentils, bread, 1 egg, salad", "protein": 25}
-],
-"mealsNote": "Rest of the week: Thu leftover lentils · Fri sardines, potatoes, salad · Sat omelette.",
-"proteinTarget": "Target 100–120 g a day for about 60 kg.",
-"week": [
- {"when": "Every night", "what": "3 min: make tomorrow's oats jar"},
- {"when": "Saturday", "what": "Souk shop with the fixed list, about 275 MAD"},
- {"when": "Sunday afternoon", "what": "Prep 1, 75 min: chicken, rice and veg for Mon–Wed, plus a lentil pot"},
- {"when": "Wednesday evening", "what": "Prep 2, 40 min: chicken or chickpea stew with rice for Thu–Fri"}
-],
-"views": {
- "shop": ["Shop today", "Short shop for Wed–Sat. Tick items as they go in the bag."],
- "prep": ["Prep tonight", "About 60 minutes. Steps overlap, so start each at its time."],
- "today": ["Tomorrow", "Wednesday, leg day. Everything is already cooked."],
- "week": ["Every week", "The routine that keeps it running on 300 MAD."],
- "sync": ["Sync", "Send your ticks and real totals to your private GitHub data, so Claude can read them."]
-}
+ "version": "2026-12-29",
+ "budget": {
+  "weekly": 300,
+  "shop": 275,
+  "basics": 25
+ },
+ "shopTarget": 181,
+ "shop": [
+  {
+   "group": "Protein",
+   "items": [
+    {
+     "id": "eggs",
+     "name": "Eggs",
+     "qty": "1 tray (30)",
+     "price": 36,
+     "why": "Cheapest protein: 2 a day at breakfast plus dinners"
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken thighs",
+     "qty": "1 kg",
+     "price": 24,
+     "why": "3 lunch boxes: Wed, Thu, Fri"
+    },
+    {
+     "id": "lentils",
+     "name": "Lentils",
+     "qty": "500 g",
+     "price": 9,
+     "why": "Cheap protein and fibre for 2–3 dinners"
+    },
+    {
+     "id": "sardines",
+     "name": "Canned sardines",
+     "qty": "2 cans",
+     "price": 16,
+     "why": "Friday dinner, with omega-3"
+    }
+   ]
+  },
+  {
+   "group": "Carbs and dairy",
+   "items": [
+    {
+     "id": "rice",
+     "name": "Rice",
+     "qty": "1 kg",
+     "price": 14,
+     "why": "Lunch carbs; lasts into next week"
+    },
+    {
+     "id": "milk",
+     "name": "Milk",
+     "qty": "2 L",
+     "price": 14,
+     "why": "Overnight oats, about 8 g protein a glass"
+    },
+    {
+     "id": "yogurt",
+     "name": "Plain yogurt",
+     "qty": "500 g",
+     "price": 10,
+     "why": "Breakfast and afternoon snack"
+    },
+    {
+     "id": "bread",
+     "name": "Bread (khobz)",
+     "qty": "4",
+     "price": 6,
+     "why": "With dinners"
+    }
+   ]
+  },
+  {
+   "group": "Vegetables and fruit",
+   "items": [
+    {
+     "id": "tomatoes",
+     "name": "Tomatoes",
+     "qty": "1 kg",
+     "price": 7,
+     "why": "Lentils and salads"
+    },
+    {
+     "id": "onions",
+     "name": "Onions",
+     "qty": "1 kg",
+     "price": 7,
+     "why": "Flavour base for everything"
+    },
+    {
+     "id": "carrots",
+     "name": "Carrots",
+     "qty": "1 kg",
+     "price": 5,
+     "why": "Roasted, and in the lentils"
+    },
+    {
+     "id": "potatoes",
+     "name": "Potatoes",
+     "qty": "1 kg",
+     "price": 7,
+     "why": "Roasted with the chicken"
+    },
+    {
+     "id": "cucumber",
+     "name": "Cucumber + pepper",
+     "qty": "1 each",
+     "price": 5,
+     "why": "Fresh salad"
+    },
+    {
+     "id": "bananas",
+     "name": "Bananas",
+     "qty": "1 kg",
+     "price": 15,
+     "why": "Before the gym and in oats"
+    },
+    {
+     "id": "oranges",
+     "name": "Oranges",
+     "qty": "1 kg",
+     "price": 6,
+     "why": "Snack and vitamin C"
+    }
+   ]
+  },
+  {
+   "group": "Only if missing",
+   "optional": true,
+   "items": [
+    {
+     "id": "oats",
+     "name": "Oats",
+     "qty": "1 kg",
+     "price": 25,
+     "why": "Lasts about 2 weeks"
+    },
+    {
+     "id": "basics",
+     "name": "Oil, garlic, salt, spices, tomato paste",
+     "qty": "once",
+     "price": 80,
+     "why": "Lasts about a month"
+    },
+    {
+     "id": "boxes",
+     "name": "3 lunch boxes + 1 jar",
+     "qty": "once",
+     "price": 40,
+     "why": "For lunches and oats"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "min": 0,
+   "text": "Oven to 200°C. Chop carrots and potatoes into chunks."
+  },
+  {
+   "id": "s2",
+   "min": 5,
+   "text": "Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min."
+  },
+  {
+   "id": "s3",
+   "min": 10,
+   "text": "Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min."
+  },
+  {
+   "id": "s4",
+   "min": 15,
+   "text": "Boil 8 eggs for 10 min, then into cold water."
+  },
+  {
+   "id": "s5",
+   "min": 25,
+   "text": "Rice: rinse 300 g, cook with 600 ml water, 15–18 min."
+  },
+  {
+   "id": "s6",
+   "min": 55,
+   "text": "Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge."
+  },
+  {
+   "id": "s7",
+   "min": 60,
+   "text": "Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt."
+  }
+ ],
+ "prepNote": "Cooked chicken and rice keep 3–4 days in the fridge, so tonight's food is safe through Friday. Refrigerate within 1–2 hours.",
+ "meals": [
+  {
+   "time": "6:45",
+   "text": "Banana + water",
+   "protein": 0
+  },
+  {
+   "time": "7:30",
+   "text": "Lower session",
+   "protein": 0
+  },
+  {
+   "time": "8:45",
+   "text": "Oats jar, banana, 2 boiled eggs",
+   "protein": 35
+  },
+  {
+   "time": "13:00",
+   "text": "Lunch box: chicken, rice, roasted veg",
+   "protein": 35
+  },
+  {
+   "time": "16:30",
+   "text": "Yogurt + orange",
+   "protein": 6
+  },
+  {
+   "time": "20:00",
+   "text": "Lentils, bread, 1 egg, salad",
+   "protein": 25
+  }
+ ],
+ "mealsNote": "Rest of the week: Thu leftover lentils · Fri sardines, potatoes, salad · Sat omelette.",
+ "proteinTarget": "Target 100–120 g a day for about 60 kg.",
+ "week": [
+  {
+   "when": "Every night",
+   "what": "3 min: make tomorrow's oats jar"
+  },
+  {
+   "when": "Saturday",
+   "what": "Souk shop with the fixed list, about 275 MAD"
+  },
+  {
+   "when": "Sunday afternoon",
+   "what": "Prep 1, 75 min: chicken, rice and veg for Mon–Wed, plus a lentil pot"
+  },
+  {
+   "when": "Wednesday evening",
+   "what": "Prep 2, 40 min: chicken or chickpea stew with rice for Thu–Fri"
+  }
+ ],
+ "views": {
+  "shop": [
+   "Shop today",
+   "Short shop for Wed–Sat. Tick items as they go in the bag."
+  ],
+  "prep": [
+   "Prep tonight",
+   "About 60 minutes. Steps overlap, so start each at its time."
+  ],
+  "today": [
+   "Tomorrow",
+   "Wednesday, leg day. Everything is already cooked."
+  ],
+  "week": [
+   "Every week",
+   "The routine that keeps it running on 300 MAD."
+  ],
+  "sync": [
+   "Sync",
+   "Send your ticks and real totals to your private GitHub data, so Claude can read them."
+  ],
+  "learn": [
+   "Learn to cook",
+   "Kit, then 7 lessons from zero to Sunday meal-prep hero."
+  ]
+ },
+ "learn": {
+  "intro": "From zero to meal-prep hero: learn one skill at a time, in this order. Each lesson ends with a YouTube search so you can watch it done.",
+  "kit": [
+   {
+    "id": "k-knife",
+    "name": "Chef's knife (20 cm)",
+    "price": "60–100",
+    "why": "One sharp knife does everything. A dull knife slips and cuts you."
+   },
+   {
+    "id": "k-board",
+    "name": "Cutting board",
+    "price": "30–50",
+    "why": "Plastic or wood, big enough for an onion and a chicken thigh."
+   },
+   {
+    "id": "k-pots",
+    "name": "2 pots with lids (medium + large)",
+    "price": "check home",
+    "why": "Medium for rice, large for lentils or eggs."
+   },
+   {
+    "id": "k-tray",
+    "name": "Oven tray",
+    "price": "40–60",
+    "why": "Chicken and vegetables roast together on it."
+   },
+   {
+    "id": "k-spoon",
+    "name": "Wooden spoon",
+    "price": "10",
+    "why": "Stirring without scratching the pot."
+   },
+   {
+    "id": "k-strainer",
+    "name": "Strainer",
+    "price": "20–30",
+    "why": "Rinsing rice and lentils."
+   },
+   {
+    "id": "k-cup",
+    "name": "A 250 ml glass or measuring cup",
+    "price": "check home",
+    "why": "Measure rice and water the same way every time."
+   },
+   {
+    "id": "k-boxes",
+    "name": "5 lunch boxes + 1 jar",
+    "price": "50–80",
+    "why": "Boxes with lids that close tightly, plus a jar for overnight oats."
+   }
+  ],
+  "lessons": [
+   {
+    "id": "l1",
+    "pic": "knife",
+    "level": "Level 1",
+    "title": "Hold the knife and chop an onion",
+    "time": "10 min",
+    "steps": [
+     "Put a damp paper towel under the board so it doesn't slide.",
+     "Hold the knife where the blade meets the handle, thumb and finger pinching the blade.",
+     "Make a claw with your other hand: fingertips tucked in, knuckles touch the side of the blade.",
+     "Cut the onion in half through the root, peel it, lay it flat.",
+     "Slice towards the root without cutting through it, then cut across to get small pieces."
+    ],
+    "tip": "Go slow. Speed comes by itself after about 10 onions.",
+    "watch": "how to chop an onion claw grip beginner",
+    "watchUrl": "https://www.youtube.com/results?search_query=how+to+chop+an+onion+claw+grip+beginner"
+   },
+   {
+    "id": "l2",
+    "pic": "rice",
+    "level": "Level 2",
+    "title": "Perfect rice every time",
+    "time": "25 min",
+    "steps": [
+     "Measure 1 glass of rice per 2 portions.",
+     "Rinse it in the strainer until the water runs almost clear.",
+     "Put it in the medium pot with 2 glasses of water and a pinch of salt.",
+     "Bring to a boil, then turn the heat to the lowest setting and put the lid on.",
+     "Cook 15–18 minutes without lifting the lid, then rest 5 minutes off the heat. Fluff with a fork."
+    ],
+    "tip": "Same glass, same ratio, every time: that's the whole secret.",
+    "watch": "how to cook rice on the stove beginner",
+    "watchUrl": "https://www.youtube.com/results?search_query=how+to+cook+rice+on+the+stove+beginner"
+   },
+   {
+    "id": "l3",
+    "pic": "egg",
+    "level": "Level 3",
+    "title": "Boiled eggs that peel easily",
+    "time": "15 min",
+    "steps": [
+     "Bring a pot of water to a boil.",
+     "Lower the eggs in gently with a spoon.",
+     "Boil 10 minutes for a firm yolk.",
+     "Move them straight into cold water for 5 minutes.",
+     "Tap all over, roll on the counter, peel under running water."
+    ],
+    "tip": "Slightly older eggs peel more easily than very fresh ones.",
+    "watch": "hard boiled eggs easy peel beginner",
+    "watchUrl": "https://www.youtube.com/results?search_query=hard+boiled+eggs+easy+peel+beginner"
+   },
+   {
+    "id": "l4",
+    "pic": "chicken",
+    "level": "Level 4",
+    "title": "Oven-roasted chicken thighs",
+    "time": "50 min",
+    "steps": [
+     "Heat the oven to 200°C.",
+     "Pat the chicken dry with paper towel, so the skin gets crispy.",
+     "Rub with oil, crushed garlic, cumin, paprika, salt and pepper.",
+     "Lay skin side up on the tray, with carrot and potato chunks around it.",
+     "Roast 40–45 minutes. It's done when the juices run clear when you cut near the bone, with no pink."
+    ],
+    "tip": "Don't crowd the tray: space around each piece means browning instead of steaming.",
+    "watch": "oven baked chicken thighs easy",
+    "watchUrl": "https://www.youtube.com/results?search_query=oven+baked+chicken+thighs+easy"
+   },
+   {
+    "id": "l5",
+    "pic": "pot",
+    "level": "Level 5",
+    "title": "Moroccan-style lentils",
+    "time": "40 min",
+    "steps": [
+     "Rinse 500 g lentils in the strainer.",
+     "In the large pot, fry 1 chopped onion and 2 garlic cloves in oil for 5 minutes.",
+     "Add 2 chopped tomatoes, 1 grated carrot, 1 spoon tomato paste, cumin, paprika and salt. Stir 2 minutes.",
+     "Add the lentils and about 1.5 L water. Bring to a boil.",
+     "Simmer with the lid half on for 35 minutes, stirring now and then. Add water if it gets too thick."
+    ],
+    "tip": "Taste at the end and add salt and a squeeze of lemon: that's what makes it taste finished.",
+    "watch": "moroccan lentils recipe adas",
+    "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas"
+   },
+   {
+    "id": "l6",
+    "pic": "box",
+    "level": "Level 6",
+    "title": "Pack and store safely",
+    "time": "10 min",
+    "steps": [
+     "Let food cool for up to 1 hour, not longer, on the counter.",
+     "Divide it into boxes: protein, carbs, vegetables.",
+     "Close the lids and put the boxes in the fridge.",
+     "Eat chicken and rice within 3–4 days.",
+     "Reheat until steaming hot all the way through."
+    ],
+    "tip": "Write the day on the lid with a marker if you lose track.",
+    "watch": "meal prep chicken rice beginner containers",
+    "watchUrl": "https://www.youtube.com/results?search_query=meal+prep+chicken+rice+beginner+containers"
+   },
+   {
+    "id": "l7",
+    "pic": "star",
+    "level": "Hero",
+    "title": "Put it all together: Sunday prep",
+    "time": "75 min",
+    "steps": [
+     "Start the oven first, because the chicken takes longest.",
+     "While the chicken roasts, start the lentils.",
+     "While the lentils simmer, boil the eggs, then cook the rice.",
+     "Pack the boxes while everything cools.",
+     "Make tomorrow's oats jar last. Follow the Prep tab and its timer."
+    ],
+    "tip": "Clean as you go: wash the board and knife while things cook, and you finish with a clean kitchen.",
+    "watch": "sunday meal prep for beginners budget",
+    "watchUrl": "https://www.youtube.com/results?search_query=sunday+meal+prep+for+beginners+budget"
+   }
+  ]
+ },
+ "music": [
+  {
+   "name": "Lo-fi beats",
+   "why": "Calm and steady: good for chopping and focus",
+   "url": "https://open.spotify.com/search/lofi%20cooking"
+  },
+  {
+   "name": "Gnawa & Moroccan chill",
+   "why": "Warm rhythm, feels like the souk",
+   "url": "https://open.spotify.com/search/gnawa%20chill"
+  },
+  {
+   "name": "Afrobeats",
+   "why": "Upbeat energy for a big Sunday prep",
+   "url": "https://open.spotify.com/search/afrobeats"
+  },
+  {
+   "name": "Jazz & soul",
+   "why": "Relaxed, for a slow evening cook",
+   "url": "https://open.spotify.com/search/jazz%20cooking"
+  },
+  {
+   "name": "Chaabi",
+   "why": "Classic Moroccan, good with family around",
+   "url": "https://open.spotify.com/search/chaabi%20maroc"
+  }
+ ]
 }
