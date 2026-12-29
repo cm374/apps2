@@ -28,7 +28,7 @@
  --pri-soft:rgba(59,140,240,.16); --sec-soft:rgba(245,245,247,.10); --ok-soft:rgba(52,199,123,.14); --bad-soft:rgba(255,90,95,.14); --warn-soft:rgba(59,140,240,.13);
  --on-pri:#ffffff;
  /* muscle map: secondary = blue at ~40 % on --s2; heat ramp 1 → 2 → full (--pri) */
- --mm-sec:#2f5585; --mm-1:#2a4262; --mm-2:#3264a3;
+ --mm-sec:#2f5585; --mm-1:#2a4262; --mm-2:#3264a3; --mm-base:#2a2a2e; --mm-edge:#3a3a3f; --mm-neu:#232326;
  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
  --tabh:60px;
 }
@@ -284,7 +284,9 @@ details[open] summary::after{transform:rotate(-90deg)}
 /* muscle map (inline SVG, see MM in app.js) */
 .mm{display:block;height:auto;width:auto;max-width:100%}
 .mm.lg{width:100%;height:auto;max-height:300px}
-.mm path,.mm ellipse{fill:var(--s2);stroke:var(--line);stroke-width:.6;stroke-linejoin:round}
+.mm path,.mm ellipse{fill:var(--mm-base);stroke:var(--mm-edge);stroke-width:.55;stroke-linejoin:round}
+.mm .mm-n{fill:var(--mm-neu)}
+.mm .mm-ln,.mm .mm-n{pointer-events:none}
 .mm path.mm-ln{fill:none;stroke:rgba(0,0,0,.45);stroke-width:.7}
 .mm .mm-p,.mm .mm-3{fill:var(--pri)}.mm .mm-s{fill:var(--mm-sec)}.mm .mm-1{fill:var(--mm-1)}.mm .mm-2{fill:var(--mm-2)}
 .mm-big{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 10px 6px;margin:8px 0 0}
@@ -307,6 +309,51 @@ details[open] summary::after{transform:rotate(-90deg)}
 .pr.pop .tro{animation:prpop .7s ease-out}
 .chips.wrap{flex-wrap:wrap}
 input[type=range]{accent-color:var(--pri);min-height:32px}
+/* calendar labels + week view */
+.cal button{aspect-ratio:auto;min-height:58px;justify-content:flex-start;padding:6px 1px 4px;gap:3px}
+.cal .cd{font-size:13px;line-height:1}
+.cal .cl{font-size:9.5px;font-weight:700;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+.k-gym{color:var(--pri)}.k-run{color:var(--sec)}.k-hyrox{color:var(--hyx)}.k-rest,.k-none{color:var(--mut)}
+.cal button.k-rest .cl{font-weight:600;opacity:.75}
+.cal button.k-gym .cl{color:var(--pri)}.cal button.k-run .cl{color:var(--sec)}.cal button.k-hyrox .cl{color:var(--hyx)}.cal button.k-rest .cl{color:var(--mut)}
+.cal button.dn{background:var(--ok-soft)}
+.cal button.dn .cl{color:var(--ok)}
+.cal button.ms{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.cal button.today{border-color:var(--pri)}
+.cal button.sel{border-color:var(--text)}
+.wd .k{font-weight:700}
+.wkd{align-items:flex-start}
+.wkd.sel{background:var(--s2);border-radius:12px}
+.wdn{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);padding-top:2px}
+.wdn b{font-size:13px;color:var(--text)}.wdn.today b{color:var(--pri)}
+.kl{font-weight:800}
+.wkd .small.mut{display:block;margin-top:2px;line-height:1.35}
+.wkd .s{display:block}
+.list.plan .li{min-height:52px;padding:6px 0}
+/* logger: Previous column */
+.sets th.pvh{width:23%}
+.pvb{width:100%;min-height:44px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;border:1px dashed transparent}
+button.pvb:active{border-color:var(--line);color:var(--text)}
+.pvb.none{display:grid;place-items:center;opacity:.5}
+.sets .lab{width:42px}.sets .tick{width:46px}
+/* compare with last time */
+.cmp{padding:10px 0;border-top:1px solid var(--line)}
+.cmp .cn{font-weight:700;font-size:15px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.cg>div{display:flex;flex-direction:column;gap:1px;font-size:14px;font-variant-numeric:tabular-nums}
+.cg .cl{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.dl{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}.dl.eq{color:var(--mut)}
+.cmpt{margin:0 0 10px}.cmpt .tile .v{font-size:20px}
+/* routine editor + library */
+.rtg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rtg .f{margin:0 0 4px}
+.rte .ibtn{width:38px;font-size:18px;color:var(--text)}.rte .ibtn:disabled{opacity:.25}
+.rte .mmb .mm{height:56px}
+select.sel{width:auto;max-width:58%;min-height:40px;padding:6px 10px;font-size:15px}
+.chip.half{background:var(--s2);color:var(--text);border-color:var(--mm-sec);box-shadow:inset 0 0 0 1px var(--mm-sec)}
+#cxMap .mm [data-m]{cursor:pointer}
+.opt .mms{width:44px}
 @media (prefers-reduced-motion:reduce){.prb.pop,.pr.pop,.pr.pop .tro{animation:none}}
 </style>
 </head>
@@ -328,6 +375,9 @@ input[type=range]{accent-color:var(--pri);min-height:32px}
  <section class="view" id="v-body"></section>
  <section class="view" id="v-program"></section>
  <section class="view" id="v-settings"></section>
+ <section class="view" id="v-routines"></section>
+ <section class="view" id="v-routine"></section>
+ <section class="view" id="v-library"></section>
 </main>
 <div id="restbar" class="restbar hide"></div>
 <div id="ctrls" class="ctrls hide"></div>

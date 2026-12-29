@@ -297,6 +297,7 @@
    "start": 55,
    "unit": "kg",
    "icon": "barbell",
+   "equip": "barbell",
    "muscles": [
     "chest",
     "triceps",
@@ -333,6 +334,7 @@
    "start": 25,
    "unit": "kg",
    "icon": "barbell",
+   "equip": "barbell",
    "muscles": [
     "shoulders",
     "triceps"
@@ -370,6 +372,7 @@
    "start": 7.5,
    "unit": "+kg",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "chest",
     "triceps",
@@ -406,6 +409,7 @@
    "start": 16,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "chest",
     "shoulders"
@@ -442,6 +446,7 @@
    "start": 7,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "shoulders"
    ],
@@ -474,6 +479,7 @@
    "start": 15,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "triceps"
    ],
@@ -500,6 +506,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "abs"
    ],
@@ -533,6 +540,7 @@
    "start": 60,
    "unit": "kg",
    "icon": "barbell",
+   "equip": "barbell",
    "muscles": [
     "quads",
     "glutes"
@@ -569,6 +577,7 @@
    "start": 50,
    "unit": "kg",
    "icon": "barbell",
+   "equip": "barbell",
    "muscles": [
     "hamstrings",
     "glutes",
@@ -605,6 +614,7 @@
    "start": 8,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "quads",
     "glutes"
@@ -640,6 +650,7 @@
    "start": 130,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "quads",
     "glutes"
@@ -673,6 +684,7 @@
    "start": 30,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "hamstrings"
    ],
@@ -705,6 +717,7 @@
    "start": 40,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "calves"
    ],
@@ -735,6 +748,7 @@
    "start": 5,
    "unit": "+kg",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "back",
     "biceps"
@@ -772,6 +786,7 @@
    "start": 70,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "back",
     "biceps"
@@ -806,6 +821,7 @@
    "start": 50,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "back",
     "biceps"
@@ -842,6 +858,7 @@
    "start": 15,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "shoulders",
     "back"
@@ -876,6 +893,7 @@
    "start": 10,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "biceps"
    ],
@@ -910,6 +928,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "core",
+   "equip": "other",
    "muscles": [
     "abs"
    ],
@@ -943,6 +962,7 @@
    "start": 0,
    "unit": "+kg",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "back",
     "biceps"
@@ -978,6 +998,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "body",
+   "equip": "bodyweight",
    "muscles": [
     "chest",
     "triceps",
@@ -1014,6 +1035,7 @@
    "start": 14,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "shoulders",
     "triceps"
@@ -1048,6 +1070,7 @@
    "start": 16,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "quads",
     "glutes"
@@ -1083,6 +1106,7 @@
    "start": 20,
    "unit": "m",
    "icon": "carry",
+   "equip": "other",
    "muscles": [
     "grip",
     "core",
@@ -1117,6 +1141,7 @@
    "start": 0,
    "unit": "s",
    "icon": "core",
+   "equip": "bodyweight",
    "muscles": [
     "abs"
    ],
@@ -1148,6 +1173,7 @@
    "start": 20,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "chest",
     "triceps"
@@ -1179,6 +1205,7 @@
    "start": 40,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "chest",
     "triceps"
@@ -1210,6 +1237,7 @@
    "start": 30,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "shoulders",
     "triceps"
@@ -1241,6 +1269,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "chest",
     "triceps"
@@ -1272,6 +1301,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "body",
+   "equip": "bodyweight",
    "muscles": [
     "chest",
     "triceps"
@@ -1304,6 +1334,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "body",
+   "equip": "bodyweight",
    "muscles": [
     "chest",
     "triceps"
@@ -1336,6 +1367,7 @@
    "start": 5,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "shoulders"
    ],
@@ -1365,6 +1397,7 @@
    "start": 12.5,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "triceps"
    ],
@@ -1389,6 +1422,7 @@
    "start": 0,
    "unit": "bw",
    "icon": "bar",
+   "equip": "bodyweight",
    "muscles": [
     "abs"
    ],
@@ -1418,6 +1452,7 @@
    "start": 60,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "quads",
     "glutes"
@@ -1449,6 +1484,7 @@
    "start": 20,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "hamstrings",
     "glutes"
@@ -1481,6 +1517,7 @@
    "start": 8,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "quads",
     "glutes"
@@ -1513,6 +1550,7 @@
    "start": 30,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "hamstrings"
    ],
@@ -1542,6 +1580,7 @@
    "start": 30,
    "unit": "kg",
    "icon": "machine",
+   "equip": "machine",
    "muscles": [
     "calves"
    ],
@@ -1569,6 +1608,7 @@
    "start": 22,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "back",
     "biceps"
@@ -1602,6 +1642,7 @@
    "start": 5,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "shoulders",
     "back"
@@ -1633,6 +1674,7 @@
    "start": 10,
    "unit": "kg",
    "icon": "dumbbell",
+   "equip": "dumbbell",
    "muscles": [
     "biceps"
    ],
@@ -1661,6 +1703,7 @@
    "start": 15,
    "unit": "kg",
    "icon": "cable",
+   "equip": "cable",
    "muscles": [
     "biceps"
    ],
@@ -1690,6 +1733,7 @@
    "start": 0,
    "unit": "s",
    "icon": "core",
+   "equip": "bodyweight",
    "muscles": [
     "abs"
    ],
