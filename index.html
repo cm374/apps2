@@ -160,7 +160,15 @@ function tick(){
 setInterval(tick,15000);
 function route(){const k=(location.hash.slice(1) in views)?location.hash.slice(1):"shop";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));$("title").textContent=views[k][0];$("lede").textContent=views[k][1];scrollTo(0,0)}
 addEventListener("hashchange",route);route();total();tick();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+  const chk=()=>reg.update().catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});
+  chk();
+ }).catch(()=>{});
+}
 }
 </script>
 </body>
