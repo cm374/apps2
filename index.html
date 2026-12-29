@@ -210,8 +210,8 @@ const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(e
 let timer=null,busy=false;
 function badge(state,txt){$("dot").className="dot "+state;$("syncLbl").textContent=txt}
 function show(){
- if(!cfg.repo||!cfg.tok){badge("","Sync off");$("syncState").textContent="Not connected.";return}
- if(cfg.err){badge("err","Sync error");$("syncState").textContent="Last error: "+cfg.err;return}
+ if(!cfg.repo||!cfg.tok){badge(cfg.err?"err":"","Sync off");$("syncState").textContent=cfg.err?cfg.err:"Not connected.";return}
+ if(cfg.err){badge("err","Sync error");$("syncState").textContent="Last error: "+cfg.err+(/^401/.test(cfg.err)?" (key wrong or expired)":/^404/.test(cfg.err)?" (key can't see this repository)":/^403/.test(cfg.err)?" (key needs Contents: Read and write)":"");return}
  const t=cfg.last?new Date(cfg.last).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"never";
  badge("ok","Synced "+t);$("syncState").textContent="Connected to "+cfg.repo+". Last sync "+t+".";
 }
@@ -239,12 +239,12 @@ async function sync(){
  saveCfg();show();busy=false;
 }
 function queue(){clearTimeout(timer);timer=setTimeout(sync,2500)}
-$("syncForm").addEventListener("submit",e=>{e.preventDefault();const r=$("repo").value.trim().replace(/^https?:\/\/github.com\//,"").replace(/\/$/,""),t=$("tok").value.trim();
+$("syncForm").addEventListener("submit",e=>{e.preventDefault();const r=($("repo").value.trim()||$("repo").placeholder).replace(/^https?:\/\/github.com\//,"").replace(/\/$/,""),t=$("tok").value.trim();
  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){cfg.err="Repository must look like owner/name";saveCfg();show();return}
- if(t)cfg.tok=t;cfg.repo=r;cfg.err="";cfg.sha="";saveCfg();$("tok").value="";show();sync()});
-$("syncNow").addEventListener("click",sync);
+ if(t)cfg.tok=t;if(!cfg.tok){cfg.err="Paste your GitHub key first.";saveCfg();show();return}cfg.repo=r;$("repo").value=r;cfg.err="";cfg.sha="";saveCfg();$("tok").value="";show();sync()});
+$("syncNow").addEventListener("click",()=>{if(!cfg.repo||!cfg.tok){cfg.err="Tap Connect and sync first.";saveCfg();show();return}if(!navigator.onLine){cfg.err="No internet right now.";saveCfg();show();return}sync()});
 $("disc").addEventListener("click",()=>{cfg={repo:"",tok:"",sha:"",last:0,err:""};saveCfg();$("repo").value="";show()});
-$("repo").value=cfg.repo||"";
+$("repo").value=cfg.repo||"cm374/nutrition-data";
 addEventListener("online",sync);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
 show();
