@@ -447,29 +447,24 @@
  },
  "music": [
   {
-   "name": "Lo-fi beats",
-   "why": "Calm and steady: good for chopping and focus",
-   "url": "https://open.spotify.com/search/lofi%20cooking"
+   "name": "Sade",
+   "why": "Smooth and warm, the classic cooking mood",
+   "url": "https://open.spotify.com/search/Sade"
   },
   {
-   "name": "Gnawa & Moroccan chill",
-   "why": "Warm rhythm, feels like the souk",
-   "url": "https://open.spotify.com/search/gnawa%20chill"
+   "name": "Jazz",
+   "why": "Relaxed, steady rhythm for chopping",
+   "url": "https://open.spotify.com/search/jazz%20classics"
   },
   {
-   "name": "Afrobeats",
-   "why": "Upbeat energy for a big Sunday prep",
-   "url": "https://open.spotify.com/search/afrobeats"
+   "name": "Classical",
+   "why": "Beethoven, Bach, Vivaldi, Chopin",
+   "url": "https://open.spotify.com/search/classical%20Beethoven"
   },
   {
-   "name": "Jazz & soul",
-   "why": "Relaxed, for a slow evening cook",
-   "url": "https://open.spotify.com/search/jazz%20cooking"
-  },
-  {
-   "name": "Chaabi",
-   "why": "Classic Moroccan, good with family around",
-   "url": "https://open.spotify.com/search/chaabi%20maroc"
+   "name": "Blues",
+   "why": "Slow, soulful, good for a long prep",
+   "url": "https://open.spotify.com/search/blues%20classics"
   }
  ]
 }

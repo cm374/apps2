@@ -44,6 +44,9 @@ h2{font-size:24px;margin:22px 0 6px}
 .row b{font-weight:600}.row .q{color:var(--mut)}
 .row .p{font-weight:700;font-family:Sora,sans-serif;white-space:nowrap}
 .row .w{grid-column:2/4;color:var(--mut);font-size:14px}
+.rp{grid-column:2/4;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:4px}
+.rp input{width:84px;height:36px;min-height:36px;display:block;font:16px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--on);padding:0 10px}
+.rp input:not(:placeholder-shown){border-color:var(--saf);color:var(--saf)}
 .row:has(input:checked) b,.row:has(input:checked) .p{opacity:.45;text-decoration:line-through}
 .chip{display:inline-block;font:700 13px Sora,sans-serif;color:var(--tom);white-space:nowrap}
 .row.now{background:linear-gradient(90deg,rgba(184,243,90,.14),transparent);border-radius:10px}
@@ -113,19 +116,18 @@ ol.how{padding-left:20px}ol.how li{margin:6px 0}
 <div class="meter"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(11,13,12,.2)" stroke-width="5"/><circle id="arc" cx="18" cy="18" r="15" fill="none" stroke="#0b0d0c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 18 18)"/></svg>
 <div><small>In the basket</small><span class="num" id="sum">0 MAD</span><small id="of"></small></div></div>
 <div id="list"></div>
-<form class="paid" id="paidForm"><label class="field"><span>Real total paid (MAD)</span><input id="paid" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 176"></label><button class="b1" type="submit">Save shop</button></form>
+<form class="paid" id="paidForm"><label class="field"><span>Receipt total (MAD)</span><input id="paid" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 176"></label><button class="b1" type="submit">Save shop</button></form>
 <div id="shopLog"></div>
 <div class="cta"><button class="b2" id="clrShop" type="button">Clear ticks</button></div>
 <p class="small">Rough Casablanca prices, Dec 2026.</p>
 </section>
 <section class="view" id="v-prep">
+<h2>Music while you cook</h2>
+<div class="music" id="music"></div>
 <div class="cta"><button class="b1" id="go" type="button">Start prep timer</button><button class="b2" id="clrPrep" type="button">Reset</button></div>
 <div class="timer" id="timer"><small class="small">Cooking for</small><div class="num" id="el">0:00</div><div id="next" class="small"></div></div>
 <div id="steps"></div>
 <div class="note" id="prepNote"></div>
-<h2>Music while you cook</h2>
-<p class="small">Opens Spotify on a search for that style.</p>
-<div class="music" id="music"></div>
 </section>
 <section class="view" id="v-learn">
 <p class="small" id="learnIntro"></p>
@@ -200,8 +202,9 @@ function render(){
  const core=P.shop.filter(g=>!g.optional).flatMap(g=>g.items);
  base=P.shopTarget||core.reduce((a,x)=>a+x.price,0);
  $("of").textContent="of ~"+base+" MAD";
- $("list").innerHTML=P.shop.map(g=>'<div class="grp">'+esc(g.group)+'</div>'+g.items.map(x=>'<label class="row"><input type="checkbox" id="'+esc(x.id)+'" data-p="'+(+x.price||0)+'"><span><b>'+esc(x.name)+'</b> <span class="q">· '+esc(x.qty)+'</span></span><span class="p">'+(+x.price||0)+'</span><span class="w">'+esc(x.why)+'</span></label>').join("")).join("");
- $("steps").innerHTML=P.steps.map(x=>'<label class="row" data-m="'+(+x.min||0)+'"><input type="checkbox" id="'+esc(x.id)+'"><span>'+esc(x.text)+'</span><span class="chip">'+mm(+x.min||0)+'</span></label>').join("");
+ $("list").innerHTML=P.shop.map(g=>'<div class="grp">'+esc(g.group)+'</div>'+g.items.map(x=>'<label class="row"><input type="checkbox" id="'+esc(x.id)+'" data-p="'+(+x.price||0)+'"><span><b>'+esc(x.name)+'</b> <span class="q">· '+esc(x.qty)+'</span></span><span class="p">'+(+x.price||0)+'</span><span class="w">'+esc(x.why)+'</span><span class="rp">Real price <input class="pp" type="number" inputmode="decimal" min="0" step="0.5" data-id="'+esc(x.id)+'" placeholder="'+(+x.price||0)+'"> MAD</span></label>').join("")).join("");
+ document.querySelectorAll(".pp").forEach(i=>{i.addEventListener("click",e=>e.stopPropagation());i.addEventListener("change",()=>{const v=parseFloat(i.value);st.paid=st.paid||{};if(v>=0)st.paid[i.dataset.id]=v;else delete st.paid[i.dataset.id];changed()})});
+ $("steps").innerHTML=P.steps.map(x=>'<label class="row" data-m="'+(+x.min||0)+'"><input type="checkbox" id="'+esc(x.id)+'"><span>'+esc(x.text)+'</span><span class="chip">'+((+x.min||0)?"at "+(+x.min)+" min":"start")+'</span></label>').join("");
  $("prepNote").textContent=P.prepNote||"";
  const tot=P.meals.reduce((a,m)=>a+(+m.protein||0),0);
  $("pTotal").textContent="~"+tot+" g protein";
@@ -220,29 +223,31 @@ function render(){
  $("lessons").innerHTML=L.lessons.map(l=>'<details class="les"><summary><span class="pic">'+(PICS[l.pic]||PICS.star)+'</span><span><span class="lv">'+esc(l.level)+' · '+esc(l.time)+'</span><br><span class="lt">'+esc(l.title)+'</span></span><span class="lm" id="m-'+esc(l.id)+'"></span></summary><div class="body"><ol>'+l.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol><p class="tip">Tip: '+esc(l.tip)+'</p><a class="watch" href="'+esc(l.watchUrl)+'" target="_blank" rel="noopener">▶ Watch on YouTube</a><label class="done"><span class="row" style="display:contents"><input type="checkbox" id="'+esc(l.id)+'"></span>I can do this</label></div></details>').join("");
  $("music").innerHTML=(P.music||[]).map(m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener"><b>'+esc(m.name)+'</b><span>'+esc(m.why)+'</span></a>').join("");
  $("tabs").innerHTML=Object.keys(names).map(k=>'<a href="#'+k+'" data-k="'+k+'"><svg viewBox="0 0 24 24">'+icons[k]+'</svg>'+names[k]+'</a>').join("");
- boxes=[...document.querySelectorAll(".row input, .done input")];
+ boxes=[...document.querySelectorAll(".row input[type=checkbox], .done input[type=checkbox]")];
  boxes.forEach(b=>b.addEventListener("change",()=>{b.checked?st.c[b.id]=1:delete st.c[b.id];pop(b.checked);changed()}));
  apply();route();
 }
-function apply(){boxes.forEach(b=>{b.checked=!!st.c[b.id]});total();tick();logs();marks()}
+function apply(){boxes.forEach(b=>{b.checked=!!st.c[b.id]});document.querySelectorAll(".pp").forEach(i=>{const v=(st.paid||{})[i.dataset.id];i.value=v>=0?v:""});total();tick();logs();marks()}
 function marks(){((plan.learn||{}).lessons||[]).forEach(l=>{const m=$("m-"+l.id);if(m)m.textContent=st.c[l.id]?"✓":""})}
-function total(){const s=boxes.filter(b=>b.checked&&b.dataset.p).reduce((a,b)=>a+ +b.dataset.p,0);$("sum").textContent=s+" MAD";$("arc").setAttribute("stroke-dasharray",Math.min(100,base?s/base*100:0)+" 100")}
+function price(b){const v=(st.paid||{})[b.id];return v>=0?+v:+b.dataset.p}
+function total(){const s=boxes.filter(b=>b.checked&&b.dataset.p).reduce((a,b)=>a+price(b),0);$("sum").textContent=(Math.round(s*10)/10)+" MAD";$("arc").setAttribute("stroke-dasharray",Math.min(100,base?s/base*100:0)+" 100")}
 function logs(){$("shopLog").innerHTML=st.log.filter(l=>l.type==="shop").slice(-4).reverse().map(l=>'<div class="log"><span>'+esc(l.date)+' · '+(+l.items||0)+' items ticked</span><b>'+(+l.paid)+' MAD</b></div>').join("")}
 function changed(){st.updated=Date.now();saveLocal();total();tick();logs();marks();queue()}
 function clear(sel){document.querySelectorAll(sel+" input").forEach(b=>{b.checked=false;delete st.c[b.id]});changed()}
 $("clrShop").addEventListener("click",()=>clear("#list"));
 $("clrPrep").addEventListener("click",()=>{st.t0=0;clear("#steps")});
 $("go").addEventListener("click",()=>{st.t0=Date.now();changed()});
+$("paid").addEventListener("focus",()=>{if(!$("paid").value){const s=boxes.filter(b=>b.checked&&b.dataset.p).reduce((a,b)=>a+price(b),0);if(s)$("paid").value=Math.round(s*10)/10}});
 $("paidForm").addEventListener("submit",e=>{e.preventDefault();const v=parseFloat($("paid").value);if(!(v>=0))return;
  const items=boxes.filter(b=>b.checked&&b.dataset.p).map(b=>b.id);
- st.log.push({type:"shop",date:today(),at:Date.now(),paid:v,estimate:base,items:items.length,ticked:items});$("paid").value="";changed()});
+ const pr={};items.forEach(id=>{const x=(st.paid||{})[id];if(x>=0)pr[id]=x});st.log.push({type:"shop",date:today(),at:Date.now(),paid:v,estimate:base,items:items.length,ticked:items,prices:pr});st.paid={};$("paid").value="";changed()});
 function tick(){
  const on=!!st.t0;$("timer").classList.toggle("on",on);$("go").textContent=on?"Restart timer":"Start prep timer";
- const m=on?Math.floor((Date.now()-st.t0)/60000):-1;if(on)$("el").textContent=mm(Math.max(0,m));
+ const m=on?Math.floor((Date.now()-st.t0)/60000):-1;if(on){const sec=Math.max(0,Math.floor((Date.now()-st.t0)/1000));$("el").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")}
  let nx=null;document.querySelectorAll("#steps .row").forEach(r=>{const s=+r.dataset.m,done=r.querySelector("input").checked;r.classList.toggle("now",on&&s<=m&&!done);if(on&&s>m&&!nx)nx=r});
- $("next").textContent=nx?"Next at "+nx.querySelector(".chip").textContent+": "+nx.querySelector("span").textContent.slice(0,60)+"…":(on?"All steps started.":"");
+ $("next").textContent=nx?"Next, "+nx.querySelector(".chip").textContent+": "+nx.querySelector("span").textContent.slice(0,60)+"…":(on?"All steps started.":"");
 }
-setInterval(tick,15000);
+setInterval(()=>{if(st.t0)tick()},1000);
 function route(){const v=(plan&&plan.views)||{};const k=["shop","prep","learn","today","week","sync"].includes(location.hash.slice(1))?location.hash.slice(1):"shop";
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+k));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
  $("title").textContent=(v[k]||[names[k]||"Sync"])[0];$("lede").textContent=(v[k]||["",""])[1]||"";scrollTo(0,0)}
@@ -265,14 +270,14 @@ async function gh(method,body){
  if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}throw new Error(r.status+(m?" "+m:""))}
  return r.json();
 }
-function payload(){return {app:"nutrition",schema:1,planVersion:plan&&plan.version,updated:st.updated,savedAt:new Date().toISOString(),checks:st.c,prepTimerStart:st.t0||0,log:st.log}}
+function payload(){return {app:"nutrition",schema:1,planVersion:plan&&plan.version,updated:st.updated,savedAt:new Date().toISOString(),checks:st.c,realPrices:st.paid||{},prepTimerStart:st.t0||0,log:st.log}}
 async function sync(){
  if(!cfg.repo||!cfg.tok||busy||!navigator.onLine)return;busy=true;badge("busy","Syncing…");
  try{
   const cur=await gh("GET");
   if(cur){cfg.sha=cur.sha;let remote=null;try{remote=JSON.parse(b64d(cur.content))}catch(e){}
    if(remote&&(+remote.updated||0)>(+st.updated||0)){
-    const seen=new Set(st.log.map(l=>l.at));st.c=remote.checks||{};st.t0=+remote.prepTimerStart||0;
+    st.c=remote.checks||{};st.paid=remote.realPrices||{};st.t0=+remote.prepTimerStart||0;
     st.log=(remote.log||[]).concat(st.log.filter(l=>!(remote.log||[]).some(x=>x.at===l.at)));st.updated=+remote.updated;saveLocal();apply();
     cfg.last=Date.now();cfg.err="";saveCfg();show();busy=false;return}
    if(remote&&(+remote.updated||0)===(+st.updated||0)){cfg.last=Date.now();cfg.err="";saveCfg();show();busy=false;return}
