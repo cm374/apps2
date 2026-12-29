@@ -128,7 +128,7 @@ a.watch{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-heigh
 .ph{position:relative;display:block;width:44px;height:44px;border-radius:12px;overflow:hidden;background:#0f1311;flex:none}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph .dish{display:none}.ph.off img{display:none}.ph.off .dish{display:block;width:100%;height:100%}
 .slot .ph{width:38px;height:38px;border-radius:10px}.rec .ph{width:64px;height:64px;border-radius:14px}.ph.lg{width:120px;height:120px;border-radius:20px}
 .th{width:52px;height:52px;border-radius:12px;overflow:hidden;background:#0f1311;display:block}.th img{width:100%;height:100%;object-fit:cover;display:block}
-.row.wt{grid-template-columns:30px 52px minmax(0,1fr) auto}.row.wt .th{grid-row:1/span 3}.row.wt .w,.row.wt .rp{grid-column:3/5}
+.row.wt{grid-template-columns:30px 52px minmax(0,1fr) auto}.row.wt>input{grid-column:1;grid-row:1}.row.wt .th{grid-column:2;grid-row:1/span 3;cursor:zoom-in}.row.wt>span:not(.th):not(.w):not(.rp):not(.p):not(.chip){grid-column:3;grid-row:1}.row.wt>.p,.row.wt>.chip{grid-column:4;grid-row:1}.row.wt .w,.row.wt .rp{grid-column:3/5}
 button.trow{width:100%;text-align:left;background:transparent;color:var(--on);border-radius:12px;padding:8px 4px;font:500 16px Inter,sans-serif;min-height:56px}
 button.trow:active,button.pp2:active{background:rgba(184,243,90,.08)}
 button.pp2{width:100%;text-align:left;color:var(--on);font:500 15px Inter,sans-serif;border:1px solid var(--line);min-height:64px}
@@ -155,6 +155,11 @@ button.pp2{width:100%;text-align:left;color:var(--on);font:500 15px Inter,sans-s
 details.tbl{margin:14px 0}details.tbl summary{cursor:pointer;color:var(--saf);font-weight:600;min-height:44px;display:flex;align-items:center}
 .tbl table{width:100%;border-collapse:collapse;font-size:14px}.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 h2 .small{font:500 13px Inter,sans-serif}
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(5,6,6,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + var(--safe-t)) 16px calc(20px + var(--safe-b))}
+.zoom[hidden]{display:none}.zoom img{max-width:100%;max-height:72vh;border-radius:18px;transform:scale(.92);opacity:0;transition:transform .22s ease,opacity .22s ease}
+.zoom.on img{transform:scale(1);opacity:1}.zoom p{color:var(--on);text-align:center;margin:14px 0 0;font-size:15px}.zoom p a{color:var(--mut)}
+.zoom .x{position:absolute;top:calc(14px + var(--safe-t));right:16px}
+.ph.lg{cursor:zoom-in}
 ol.how{padding-left:20px}ol.how li{margin:6px 0}
 </style>
 </head>
@@ -245,6 +250,7 @@ ol.how{padding-left:20px}ol.how li{margin:6px 0}
 </section>
 </main>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sheetTop"><b id="sheetT"></b><button class="b2 x" id="sheetX" type="button" aria-label="Close">✕</button></div><div id="sheetB"></div></div></div>
+<div class="zoom" id="zoom" hidden><img id="zImg" alt=""><p id="zCap"></p><button class="b2 x" id="zX" type="button" aria-label="Close">✕</button></div>
 <nav class="tabs" id="tabs"></nav>
 <script>
 {
@@ -262,6 +268,11 @@ const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 let plan=null,boxes=[],base=0;
 const PICS={knife:'<svg viewBox="0 0 40 40"><path d="M6 30L28 8c3 3 3 8 0 11L14 33z" fill="#eef3ef"/><rect x="3" y="29" width="10" height="5" rx="2" transform="rotate(-45 8 31)" fill="#ff8a5b"/><circle cx="31" cy="30" r="6" fill="#b8f35a"/></svg>',rice:'<svg viewBox="0 0 40 40"><path d="M6 18h28c0 9-6 15-14 15S6 27 6 18z" fill="#5fd4c4"/><path d="M9 18c2-5 6-7 11-7s9 2 11 7" fill="#eef3ef"/><path d="M15 8c1-2 0-3 1-5M21 8c1-2 0-3 1-5" stroke="#8f9993" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',egg:'<svg viewBox="0 0 40 40"><path d="M20 5c-7 0-12 10-12 17 0 7 5 12 12 12s12-5 12-12C32 15 27 5 20 5z" fill="#eef3ef"/><circle cx="20" cy="23" r="6" fill="#b8f35a"/></svg>',chicken:'<svg viewBox="0 0 40 40"><rect x="4" y="26" width="32" height="6" rx="3" fill="#5fd4c4"/><path d="M12 24c-4-6 0-14 8-14 7 0 10 6 8 11-1 3-4 3-6 3z" fill="#ff8a5b"/><path d="M25 22l5 4" stroke="#eef3ef" stroke-width="3" stroke-linecap="round"/></svg>',pot:'<svg viewBox="0 0 40 40"><rect x="7" y="15" width="26" height="17" rx="5" fill="#ff8a5b"/><rect x="5" y="12" width="30" height="5" rx="2.5" fill="#eef3ef"/><path d="M3 20h4M33 20h4" stroke="#eef3ef" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="24" r="2" fill="#b8f35a"/><circle cx="23" cy="26" r="2" fill="#b8f35a"/></svg>',box:'<svg viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="18" rx="4" fill="#5fd4c4"/><rect x="4" y="10" width="32" height="6" rx="3" fill="#eef3ef"/><rect x="9" y="19" width="10" height="9" rx="2" fill="#b8f35a"/><rect x="21" y="19" width="10" height="9" rx="2" fill="#ff8a5b"/></svg>',star:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#252b28" stroke-width="5"/><circle cx="20" cy="20" r="14" fill="none" stroke="#b8f35a" stroke-width="5" stroke-dasharray="70 88" stroke-linecap="round" transform="rotate(-90 20 20)"/><circle cx="20" cy="6" r="3" fill="#ff8a5b"/></svg>'};
 let actx=null;
+function zoomOpen(el){const z=$("zoom");$("zImg").src=el.dataset.z.replace(/([?&])w=\d+/,"$1w=1080");$("zCap").innerHTML='<b>'+esc(el.dataset.n||"")+'</b><br><span class="small">Photo by <a href="'+esc(el.dataset.u)+'" target="_blank" rel="noopener">'+esc(el.dataset.by)+'</a> on Unsplash</span>';z.hidden=false;requestAnimationFrame(()=>z.classList.add("on"))}
+function zoomClose(){const z=$("zoom");z.classList.remove("on");setTimeout(()=>{z.hidden=true;$("zImg").src=""},180)}
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-z]");if(el){e.preventDefault();e.stopPropagation();zoomOpen(el)}},true);
+document.addEventListener("click",e=>{if(e.target.id==="zoom"||e.target.id==="zX"||e.target.id==="zImg")zoomClose()});
+addEventListener("keydown",e=>{if(e.key==="Escape")zoomClose()});
 function pop(on){if(st.mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
  const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type="sine";
  o.frequency.setValueAtTime(on?660:520,t);o.frequency.exponentialRampToValueAtTime(on?1320:330,t+.09);
@@ -304,8 +315,8 @@ const wk=()=>{const W=JSON.parse(JSON.stringify(plan.defaultWeek||{}));const m=s
 const todayKey=()=>DAYS[(new Date().getDay()+6)%7][0];
 let recF="all";
 const keepTxt=k=>/day/.test(k||"")?"Keeps "+k:(k&&k!=="—"?k.charAt(0).toUpperCase()+k.slice(1):"");
-function thumb(x){return x&&x.photo&&x.photo.src?'<span class="th"><img src="'+esc(x.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>':''}
-function photo(r,cls){if(r&&r.photo&&r.photo.src)return '<span class="ph '+(cls||"")+'"><img src="'+esc(r.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'off\')">'+dish(r.pic,cls)+'</span>';return dish(r&&r.pic,cls)}
+function thumb(x){return x&&x.photo&&x.photo.src?'<span class="th" data-z="'+esc(x.photo.src)+'" data-n="'+esc(x.name||(x.text||"").split(".")[0])+'" data-by="'+esc(x.photo.by)+'" data-u="'+esc(x.photo.byUrl)+'"><img src="'+esc(x.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>':''}
+function photo(r,cls){if(r&&r.photo&&r.photo.src)return '<span class="ph '+(cls||"")+'"'+(cls==="lg"?' data-z="'+esc(r.photo.src)+'" data-n="'+esc(r.name)+'" data-by="'+esc(r.photo.by)+'" data-u="'+esc(r.photo.byUrl)+'"':'')+'><img src="'+esc(r.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'off\')">'+dish(r.pic,cls)+'</span>';return dish(r&&r.pic,cls)}
 function dish(p,cls){p=p||{};const c=(p.c||["#b8f35a","#ff8a5b","#5fd4c4"]).map(esc),b=p.base;
  const blobs='<circle cx="17" cy="19" r="5.5" fill="'+c[0]+'"/><circle cx="26" cy="17" r="4.5" fill="'+c[1]+'"/><circle cx="22" cy="26" r="4.5" fill="'+c[2]+'"/>';
  let body;
