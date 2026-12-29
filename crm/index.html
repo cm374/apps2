@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clients</title>
+<meta name="description" content="Leads, pitches, clients and money.">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clients">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0b0d0c;--paper:#0b0d0c;--soft:#161a18;--deep:#0f1311;--line:#252b28;--mut:#8f9993;
+--acc:#f5b83d;--tom:#ff8a5b;--teal:#5fd4c4;--grn:#b8f35a;--on:#eef3ef;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--on);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.1}
+.top{background:#111513;border-bottom:1px solid var(--line);padding:calc(14px + var(--safe-t)) 18px 16px;position:relative;overflow:hidden}
+.top svg.pat{position:absolute;right:-40px;top:-30px;width:200px;height:200px;opacity:.3}
+.top .in{position:relative;max-width:680px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font:700 14px Sora,sans-serif;color:var(--acc);letter-spacing:.02em}
+.top h1{font-size:clamp(28px,8vw,38px);margin-top:8px}
+.top p{margin:6px 0 0;color:#b9c2bc;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:4px 16px calc(110px + var(--safe-b))}
+h2{font-size:20px;margin:24px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+h3{font-size:15px;margin:16px 0 4px;color:var(--mut);font-family:Inter,sans-serif;font-weight:600}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:0;cursor:pointer;color:var(--on);background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.b1{background:var(--acc);color:#1a1204}.b2{background:var(--soft);border:1px solid var(--line)}
+.bs{min-height:36px;padding:0 12px;font-size:14px;border-radius:18px}
+.danger{color:var(--tom);border:1px solid #4a2a20;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.small{font-size:13px;color:var(--mut)}
+.note{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:15px;margin:14px 0}
+.warn{border:1px solid #5a4316;background:#1d1708}
+.nba{display:block;width:100%;text-align:left;background:linear-gradient(135deg,#2a1f08,#161a18);border:1px solid #5a4316;border-radius:18px;padding:12px 16px;margin:12px 0 4px;min-height:60px;white-space:normal}
+.nba span{display:block;font:700 12px Sora,sans-serif;color:var(--acc);letter-spacing:.04em;text-transform:uppercase}
+.nba b{display:block;font-weight:600;font-size:16px;margin-top:2px}
+.score{background:var(--acc);color:var(--ink);border-radius:22px;padding:14px 16px;margin:10px 0}
+.score .sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.score .sh span{font-weight:600;font-size:14px}
+.score .num{font-size:34px}.score .num small{font-size:16px;opacity:.6}
+.score .mbar{background:rgba(11,13,12,.2)}.score .mbar i{background:var(--ink)}
+.score .stat span{background:rgba(11,13,12,.12)}.score .stat b{color:var(--ink)}
+.mini{font-size:14px;font-weight:600;margin-top:6px}
+.mbar{height:10px;border-radius:5px;background:var(--deep);margin:8px 0;overflow:hidden}.mbar i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.stat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.stat span{background:var(--deep);border-radius:10px;padding:5px 9px;font-size:13px}.stat b{color:var(--acc)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.item>div{flex:1}.item b{font-weight:600;display:block}.item small{display:block;color:var(--mut);font-size:13px}
+.due{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}.due.over{color:var(--tom)}.due.tod{color:var(--acc)}
+.ck{width:30px;height:30px;min-height:30px;padding:0;border-radius:9px;border:2px solid var(--mut);background:transparent;flex:none}
+.ck:active{background:var(--teal)}
+.grp{font:600 13px Inter,sans-serif;color:var(--mut);margin:14px 0 0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px;scrollbar-width:none}
+.chips button{min-height:38px;padding:0 13px;flex:none;border:1px solid var(--line);font-size:14px}
+.chips button.on{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.search,.field input,.field select,.field textarea{width:100%;font:16px Inter,sans-serif;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--on);padding:0 13px}
+.field textarea{padding:10px 13px;min-height:90px;resize:vertical;line-height:1.4}
+.field{display:block;margin:10px 0}.field>span{display:block;font-weight:600;font-size:13px;margin-bottom:4px;color:#c9d1cb}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.ccard{background:var(--soft);border-radius:18px;padding:12px 14px;margin:10px 0}
+.ccard .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;background:none;padding:0;min-height:36px;border-radius:0;text-align:left;white-space:normal}
+.ccard .hd b{font:700 17px Sora,sans-serif}.ccard .hd span{font:600 14px Inter,sans-serif;color:var(--acc);white-space:nowrap}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;background:var(--deep);border-radius:14px;padding:6px 8px 6px 12px}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;padding:0;font-size:20px;background:var(--soft)}.step b{min-width:52px;text-align:center;font-family:Sora}
+.meta{font-size:13px;color:var(--mut)}.meta b{color:var(--on);font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tile{background:var(--soft);border-radius:16px;padding:10px 13px}.tile small{color:var(--mut);font-size:13px}.tile b{display:block;font:700 21px Sora,sans-serif;margin-top:2px}
+.tile.g b{color:var(--grn)}.tile.o b{color:var(--acc)}.tile.r b{color:var(--tom)}
+.msw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.msw b{font:700 18px Sora,sans-serif}.msw button{width:44px;padding:0;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left;white-space:normal}th{color:var(--mut);font-weight:600;font-size:12px}
+.pill{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:10px;background:var(--deep);color:var(--mut)}
+.pill.owed{color:var(--acc)}.pill.paid{color:var(--grn)}.pill.late{color:var(--tom)}.pill.out{color:var(--tom)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.menu a{background:var(--soft);border-radius:16px;padding:14px;color:var(--on);text-decoration:none;min-height:84px;border:1px solid var(--line)}
+.menu a b{display:block;font:700 16px Sora,sans-serif;color:var(--acc)}.menu a span{font-size:13px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:88px minmax(0,1fr) 54px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.hb i{display:block;height:14px;border-radius:7px;background:var(--acc);min-width:2px}.hb span:last-child{text-align:right;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid var(--line);margin-top:8px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
+.cols i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.xl{display:flex;gap:4px}.xl span{flex:1;text-align:center;font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.card{background:var(--soft);border-radius:18px;padding:12px 14px;margin:10px 0}
+details summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+details summary::-webkit-details-marker{display:none}
+mark{background:#5a4316;color:var(--acc);border-radius:4px;padding:0 3px}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#111513;border-top:1px solid var(--line);padding:8px 10px calc(8px + var(--safe-b));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;z-index:10}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);text-decoration:none;font:600 11px Inter,sans-serif;padding:6px 0;border-radius:14px;min-height:48px}
+nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--ink);background:var(--acc)}
+.syncbtn{position:absolute;right:0;top:-4px;display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;background:var(--soft);border:1px solid var(--line);border-radius:50%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}.dot.ok{background:var(--grn)}.dot.err{background:var(--tom)}.dot.busy{background:var(--teal)}.dot.wait{background:var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheetIn{background:#111513;width:100%;max-width:680px;margin:0 auto;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:12px 16px calc(24px + var(--safe-b));border-top:1px solid var(--line);overscroll-behavior:contain}
+.sheetTop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-12px;background:#111513;padding:6px 0;z-index:1}
+.sheetTop b{font:700 19px Sora,sans-serif}.x{min-height:40px;width:40px;padding:0}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:40;max-width:520px;margin:0 auto;background:#e9eee9;color:var(--ink);border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast[hidden]{display:none}.toast button{background:var(--ink);color:var(--acc);min-height:38px}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;min-height:46px;font-weight:600;font-size:14px}
+.tog input{width:24px;height:24px;accent-color:var(--acc)}
+ol.how{padding-left:20px}ol.how li{margin:5px 0}
+.st{display:inline-block;font:700 11px Sora,sans-serif;padding:2px 7px;border-radius:8px;background:var(--deep);color:var(--acc);text-transform:uppercase;letter-spacing:.03em}
+.st.won{color:var(--grn)}.st.lost{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg class="pat" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="3"><circle cx="100" cy="100" r="70" stroke="#f5b83d" stroke-dasharray="330 440" stroke-linecap="round" transform="rotate(40 100 100)"/><circle cx="100" cy="100" r="70" stroke="#f5b83d" opacity=".25"/><circle cx="168" cy="100" r="8" stroke="#5fd4c4"/></g></svg>
+<div class="in">
+<a class="syncbtn" href="#sync" id="syncBtn"><span class="dot" id="dot"></span><span id="syncLbl" class="sr">Sync off</span></a>
+<div class="brand"><svg width="18" height="18" viewBox="0 0 512 512"><circle cx="256" cy="256" r="150" fill="none" stroke="#252b28" stroke-width="70"/><circle cx="256" cy="256" r="150" fill="none" stroke="#f5b83d" stroke-width="70" stroke-linecap="round" stroke-dasharray="700 943" transform="rotate(40 256 256)"/><circle cx="400" cy="256" r="34" fill="#5fd4c4"/></svg>Clients</div>
+<h1 id="title">Today</h1>
+<p id="lede"></p>
+</div>
+</header>
+<main id="main"></main>
+<div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sheetTop"><b id="sheetT"></b><button class="b2 x" data-act="close" type="button" aria-label="Close">✕</button></div><div id="sheetB"></div></div></div>
+<div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button type="button" id="toastB"></button></div>
+<input type="file" id="impFile" accept="application/json,.json" hidden>
+<nav class="tabs" id="tabs"></nav>
+<script>
+{
+const $=i=>document.getElementById(i),KEY="crm.data.v1",SK="crm.sync.v1",NSK="nutrition.sync.v1",PATH="data/crm.json",API="https://api.github.com/repos/";
+const COLS=["clients","money","tasks","leads","pitches","templates"];
+const STAGES=["lead","contacted","replied","call","proposal","won","lost"];
+const SN={lead:"Lead",contacted:"Contacted",replied:"Replied",call:"Call",proposal:"Proposal",won:"Won",lost:"Lost"};
+const CH={email:"Email",linkedin:"LinkedIn",instagram:"Instagram",whatsapp:"WhatsApp",other:"Other"};
+const KINDS={post:"Post",shoot:"Shoot",deliver:"Deliver",meeting:"Meeting",money:"Money",followup:"Follow-up",other:"Other"};
+const LANGS={en:"English",fr:"French",darija:"Darija"};
+const MK={intl:"International",ma:"Moroccan"};
+const CURS={MAD:"MAD",EUR:"EUR",USD:"USD"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const today=()=>ds(new Date());
+const curM=()=>today().slice(0,7);
+const pd=s=>{const[y,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const pdt=s=>{const d=pd(s),t=String(s).slice(11,16);if(t){const[h,mi]=t.split(":").map(Number);d.setHours(h||0,mi||0)}else d.setHours(23,59);return d};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fD=s=>s?pd(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""):"";
+const fDT=s=>s?fD(s)+(String(s).length>10?", "+String(s).slice(11,16):""):"";
+const mk=s=>String(s||"").slice(0,7);
+const mName=k=>pd(k+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+const mOnly=k=>pd(k+"-01").toLocaleDateString("en-GB",{month:"long"});
+const mShort=k=>pd(k+"-01").toLocaleDateString("en-GB",{month:"short"});
+const shiftM=(k,n)=>{const d=pd(k+"-01");d.setMonth(d.getMonth()+n);return ds(d).slice(0,7)};
+const monday=s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
+const lastDay=k=>k+"-"+p2(new Date(pd(k+"-01").getFullYear(),pd(k+"-01").getMonth()+1,0).getDate());
+const iso=()=>new Date().toISOString();
+const ts=x=>Date.parse(x||0)||0;
+const uid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const nf=new Intl.NumberFormat("en-GB",{maximumFractionDigits:2});
+const fm=(n,c)=>nf.format(Math.round((+n||0)*100)/100)+" "+(c||"MAD");
+const rel=s=>{const n=dayDiff(today(),s);return n===0?"Today":n===1?"Tomorrow":n===-1?"Yesterday":n<0?(-n)+" days late":fD(s)};
+const relC=s=>{const n=dayDiff(today(),s);return n<0?"over":n===0?"tod":""};
+const pl=(n,w,ws)=>n+" "+(n===1?w:(ws||w+"s"));
+const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
+
+/* ---------- data ---------- */
+const DEF={baseCurrency:"MAD",rates:{MAD:1,EUR:10.8,USD:9.3},pitchTargetMonth:30,followUpDays:[3,7,14],miniTarget:null,updatedAt:""};
+const blank=()=>({app:"crm",schema:1,updatedAt:"",settings:JSON.parse(JSON.stringify(DEF)),clients:[],money:[],tasks:[],leads:[],pitches:[],templates:[]});
+function norm(x){const o=blank();if(!x||typeof x!=="object")return o;o.updatedAt=x.updatedAt||"";const s=x.settings||{};o.settings=Object.assign(o.settings,s);o.settings.rates=Object.assign({},DEF.rates,s.rates||{},{MAD:1});
+ if(!Array.isArray(o.settings.followUpDays)||!o.settings.followUpDays.length)o.settings.followUpDays=[3,7,14];
+ COLS.forEach(c=>{o[c]=(Array.isArray(x[c])?x[c]:[]).filter(r=>r&&r.id).sort(byId)});return o}
+const isEmpty=d=>COLS.every(c=>!d[c].length)&&!d.settings.updatedAt;
+const newer=(a,b)=>ts(a&&a.updatedAt)>ts(b&&b.updatedAt)?a:b;
+function mergeRec(l,r){if(!l)return r;if(!r)return l;let w=newer(l,r);
+ if(l.months||r.months){const m={},lm=l.months||{},rm=r.months||{};new Set([...Object.keys(rm),...Object.keys(lm)]).forEach(k=>{m[k]=lm[k]&&rm[k]?newer(lm[k],rm[k]):(lm[k]||rm[k])});w=Object.assign({},w,{months:m})}
+ return w}
+function merge(L,R){const o=blank();o.settings=newer(L.settings,R.settings);o.updatedAt=ts(L.updatedAt)>ts(R.updatedAt)?L.updatedAt:R.updatedAt;
+ COLS.forEach(c=>{const m=new Map();R[c].forEach(x=>m.set(x.id,x));L[c].forEach(x=>m.set(x.id,mergeRec(x,m.get(x.id))));o[c]=[...m.values()].sort(byId)});return o}
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
+const same=(a,b)=>canon(Object.assign({},a,{updatedAt:0}))===canon(Object.assign({},b,{updatedAt:0}));
+
+let D=blank();try{D=norm(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+let cfg={repo:"",tok:"",sha:"",last:0,err:""};try{Object.assign(cfg,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(SK,JSON.stringify(cfg))}catch(e){}};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Couldn't save on this phone. Export a backup in More → Data.")}}
+function changed(){D.updatedAt=iso();persist();render(false,true);queue()}
+const S=()=>D.settings;
+const live=c=>D[c].filter(x=>!x.deleted);
+const get=(c,id)=>D[c].find(x=>x.id===id);
+const cp=o=>JSON.parse(JSON.stringify(o));
+function put(c,o){const t=iso();o.updatedAt=t;if(!o.createdAt)o.createdAt=t;if(!o.id)o.id=uid(c[0]);const i=D[c].findIndex(x=>x.id===o.id);if(i<0)D[c].push(o);else D[c][i]=o;return o}
+function del(c,id,label){const o=get(c,id);if(!o)return;const before=cp(o);o.deleted=true;put(c,o);changed();closeSheet();
+ toast(label+" deleted.","Undo",()=>{const x=Object.assign(cp(before),{deleted:false});put(c,x);changed()})}
+const rate=c=>+S().rates[c||"MAD"]||1;
+const toB=(a,c)=>(+a||0)*rate(c);
+const cName=id=>{const c=id&&get("clients",id);return c?c.name+(c.deleted?" (deleted)":""):""};
+const lName=id=>{const l=id&&get("leads",id);return l?l.name:""};
+
+/* months / deliveries */
+function planned(c,k){const m=(c.months||{})[k];if(m)return +m.planned||0;return k===curM()&&c.status==="active"?(+c.perMonth||0):0}
+const delivered=(c,k)=>+(((c.months||{})[k]||{}).delivered)||0;
+const owedV=(c,k)=>Math.max(0,planned(c,k)-delivered(c,k));
+function bump(id,k,n){const c=cp(get("clients",id));c.months=c.months||{};const m=c.months[k]||(c.months[k]={planned:planned(c,k),delivered:0});m.delivered=Math.max(0,(+m.delivered||0)+n);m.updatedAt=iso();put("clients",c);changed()}
+
+/* tasks */
+const openTasks=()=>live("tasks").filter(t=>!t.done&&t.due).sort((a,b)=>a.due<b.due?-1:1);
+const overdue=t=>pdt(t.due)<new Date();
+function nextWeekly(due){const d=pdt(due),hasT=String(due).length>10,now=new Date();do{d.setDate(d.getDate()+7)}while(d<=now);return ds(d)+(hasT?"T"+String(due).slice(11,16):"")}
+function tick(id){const t=cp(get("tasks",id)),prev=cp(t);
+ if(t.repeat==="weekly"){t.due=nextWeekly(t.due);t.lastDone=today();put("tasks",t);changed();toast("Done ✓ rolled to "+fDT(t.due),"Undo",()=>{put("tasks",prev);changed()})}
+ else{t.done=true;t.doneAt=iso();put("tasks",t);changed();toast("Done ✓","Undo",()=>{put("tasks",prev);changed()})}}
+function ics(t){const st=pdt(t.due),en=new Date(st.getTime()+36e5),f=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"T"+p2(d.getHours())+p2(d.getMinutes())+"00";
+ const e=s=>String(s||"").replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Clients app//EN","BEGIN:VEVENT","UID:"+t.id+"@clients-app","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+f(st),"DTEND:"+f(en),"SUMMARY:"+e(t.title),(t.clientId?"DESCRIPTION:"+e(cName(t.clientId)):""),t.repeat==="weekly"?"RRULE:FREQ=WEEKLY":"","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e(t.title),"TRIGGER:-PT30M","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean);
+ return L.join("\r\n")}
+
+/* leads & pitches */
+const openLead=l=>!["won","lost"].includes(l.stage);
+const dueFU=()=>{const t=today();return live("leads").filter(l=>openLead(l)&&l.nextFollowUp&&l.nextFollowUp<=t).sort((a,b)=>a.nextFollowUp<b.nextFollowUp?-1:1)};
+const pitchesOf=id=>live("pitches").filter(p=>p.leadId===id).sort((a,b)=>(a.date+(a.createdAt||""))<(b.date+(b.createdAt||""))?1:-1);
+const stale=l=>openLead(l)&&l.stage==="contacted"&&!l.nextFollowUp&&(+l.followUpCount||0)>S().followUpDays.length;
+function pstats(){const t=today(),k=mk(t),P=live("pitches"),s=S();
+ const month=P.filter(p=>mk(p.date)===k).length,tod=P.filter(p=>p.date===t).length,wk=monday(t),week=P.filter(p=>p.date>=wk&&p.date<=t).length;
+ const rep=P.filter(p=>p.reply).length,target=+s.pitchTargetMonth||0,mt=s.miniTarget;
+ const mini=!!(mt&&+mt.count&&mt.by&&t<=mt.by&&mk(mt.by)===k);
+ const miniSent=mini?P.filter(p=>mk(p.date)===k&&p.date<=mt.by).length:0;
+ const goalN=mini?+mt.count:target,end=mini?mt.by:lastDay(k),sentBefore=(mini?miniSent:month)-tod,left=dayDiff(t,end)+1;
+ const daily=Math.max(0,Math.ceil((goalN-sentBefore)/Math.max(1,left)));
+ return {month,tod,week,all:P.length,rep,rate:P.length?Math.round(rep/P.length*100):0,target,mini,miniSent,mt,daily,need:Math.max(0,daily-tod),k}}
+function nba(){const t=today(),fu=dueFU(),over=fu.filter(l=>l.nextFollowUp<t);
+ if(over.length)return {txt:pl(over.length,"follow-up")+" overdue. Start with "+over[0].name+".",act:"lead",id:over[0].id};
+ const ps=pstats();if(ps.need>0)return {txt:"Send "+pl(ps.need,"more pitch","more pitches")+" today to stay on target"+(ps.mini?" ("+ps.mt.count+" by "+fD(ps.mt.by)+").":"."),act:"pitchPick"};
+ const ot=openTasks().filter(overdue);if(ot.length)return {txt:"Overdue: "+ot[0].title,act:"task",id:ot[0].id};
+ if(fu.length)return {txt:pl(fu.length,"follow-up")+" due today. Start with "+fu[0].name+".",act:"lead",id:fu[0].id};
+ return {txt:"All clear. Add new leads so tomorrow has pitches.",act:"newLead"}}
+function fill(s,l){const miss=new Set();const out=String(s||"").replace(/\{(\w+)\}/g,(m,k)=>{const v=(l[k]||"").toString().trim();if(!v){miss.add(m);return m}return v});return {out,miss:[...miss]}}
+function waNum(p){let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^0[5-7]\d{8}$/.test(d))d="212"+d.slice(1);return d}
+function igURL(h){h=String(h||"").trim();if(/^https?:/i.test(h))return h;if(/instagram\.com/i.test(h))return "https://"+h.replace(/^\/+/,"");return h?"https://instagram.com/"+h.replace(/^@/,""):""}
+function liURL(h){h=String(h||"").trim();if(/^https?:/i.test(h))return h;if(/linkedin\.com/i.test(h))return "https://"+h.replace(/^\/+/,"");return h?"https://www.linkedin.com/in/"+h.replace(/^@/,""):""}
+function links(l){const o=[],h=l.handle||"";
+ if(h){if(/linkedin/i.test(h)||(l.channel==="linkedin"&&!/instagram/i.test(h)))o.push(["LinkedIn",liURL(h)]);else o.push(["Instagram",igURL(h)])}
+ if(l.phone)o.push(["WhatsApp","https://wa.me/"+waNum(l.phone)]);
+ if(l.email)o.push(["Email","mailto:"+l.email]);
+ if(l.website)o.push(["Website",/^https?:/i.test(l.website)?l.website:"https://"+l.website]);return o}
+function chanURL(l,ch,text,subj){const h=l.handle||"";
+ if(ch==="whatsapp")return l.phone?"https://wa.me/"+waNum(l.phone)+"?text="+encodeURIComponent(text):"";
+ if(ch==="email")return l.email?"mailto:"+l.email+"?subject="+encodeURIComponent(subj||"")+"&body="+encodeURIComponent(text):"";
+ if(ch==="instagram")return h&&!/linkedin/i.test(h)?igURL(h):"";
+ if(ch==="linkedin")return h&&!/instagram/i.test(h)?liURL(h):"";
+ return ""}
+function logPitch(lid,o){const t=today(),l=cp(get("leads",lid)),n=+l.followUpCount||0,days=S().followUpDays;
+ put("pitches",{id:uid("p"),date:t,leadId:lid,channel:o.channel||l.channel||"other",templateId:o.templateId||"",lang:o.lang||"",reply:false,replyDate:""});
+ l.lastContact=t;if(l.stage==="lead")l.stage="contacted";l.nextFollowUp=n<days.length?addDays(t,+days[n]||7):"";l.followUpCount=n+1;put("leads",l);changed();return l}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t));return}}catch(e){}fallbackCopy(t)}
+function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+const nk=s=>String(s||"").toLowerCase().replace(/^https?:\/\/(www\.)?/,"").replace(/^@/,"").replace(/\/+$/,"").trim();
+function findDup(l){const h=nk(l.handle),e=nk(l.email),p=String(l.phone||"").replace(/\D/g,"").slice(-9);
+ return live("leads").find(x=>x.id!==l.id&&((h&&nk(x.handle)===h)||(e&&nk(x.email)===e)||(p.length>=8&&String(x.phone||"").replace(/\D/g,"").slice(-9)===p)))}
+
+/* money */
+const mIn=k=>live("money").filter(m=>mk(m.date)===k);
+function totals(list){let inP=0,inO=0,out=0;list.forEach(m=>{const v=toB(m.amount,m.currency);if(m.type==="out")out+=v;else if(m.status==="paid")inP+=v;else inO+=v});return {inP,inO,out,profit:inP-out}}
+const owedToMe=()=>live("money").filter(m=>m.type!=="out"&&m.status==="owed").sort((a,b)=>a.date<b.date?-1:1);
+
+/* ---------- UI helpers ---------- */
+const fld=(l,n,v,t="text",x="")=>'<label class="field"><span>'+l+'</span><input name="'+n+'" type="'+t+'" value="'+esc(v??"")+'" '+x+'></label>';
+const sel=(l,n,v,o)=>'<label class="field"><span>'+l+'</span><select name="'+n+'">'+Object.entries(o).map(([k,t])=>'<option value="'+esc(k)+'"'+(k===String(v??"")?" selected":"")+'>'+esc(t)+'</option>').join("")+'</select></label>';
+const area=(l,n,v,x="")=>'<label class="field"><span>'+l+'</span><textarea name="'+n+'" '+x+'>'+esc(v??"")+'</textarea></label>';
+const btn=(t,act,d={},cls="b2")=>'<button type="button" class="'+cls+'" data-act="'+act+'"'+Object.entries(d).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join("")+'>'+t+'</button>';
+const clientOpts=(none)=>Object.assign(none?{"":none}:{},Object.fromEntries(live("clients").map(c=>[c.id,c.name])));
+let tT=null,tFn=null;
+function toast(msg,label,fn){$("toastT").textContent=msg;$("toastB").textContent=label||"OK";tFn=fn||null;$("toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$("toast").hidden=true;tFn=null},fn?6000:3500)}
+$("toastB").addEventListener("click",()=>{$("toast").hidden=true;const f=tFn;tFn=null;if(f)f()});
+let sheetFn=null;
+function openSheet(t,html,re){$("sheetT").textContent=t;$("sheetB").innerHTML=html;$("sheet").hidden=false;document.body.style.overflow="hidden";sheetFn=re||null}
+function closeSheet(){$("sheet").hidden=true;$("sheetB").innerHTML="";document.body.style.overflow="";sheetFn=null}
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+function download(name,text,type){const blob=new Blob([text],{type:type||"application/octet-stream"});
+ try{const f=new File([blob],name,{type:blob.type});if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+
+/* ---------- views ---------- */
+const MAIN=["today","leads","clients","money","more"],SUB={pitches:"Pitches",templates:"Templates",stats:"Stats",sync:"Sync",settings:"Settings",data:"Data"};
+const NAMES={today:"Today",leads:"Leads",clients:"Clients",money:"Money",more:"More"};
+const ICONS={today:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',leads:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .8 3.2 2.5 3.6 5.2"/>',money:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+$("tabs").innerHTML=MAIN.map(k=>'<a href="#'+k+'" data-k="'+k+'"><svg viewBox="0 0 24 24">'+ICONS[k]+'</svg>'+NAMES[k]+'</a>').join("");
+const ui={mk:"all",stage:"all",q:"",mon:curM(),pm:"all",pc:"all",pt:"all",imp:null};
+let view="today";
+const V={},LEDE={};
+LEDE.today=()=>fD(today())+". Get pitches out the door.";
+LEDE.leads=()=>pl(live("leads").filter(openLead).length,"open lead");
+LEDE.clients=()=>pl(live("clients").filter(c=>c.status==="active").length,"active client");
+LEDE.money=()=>"Totals in MAD";LEDE.more=()=>"Pitches, templates, stats and settings";
+LEDE.pitches=()=>pl(live("pitches").length,"pitch","pitches")+" logged";LEDE.templates=()=>"Messages you copy and send yourself";
+LEDE.stats=()=>"What is working";LEDE.sync=()=>"Back up to your private GitHub repository";LEDE.settings=()=>"Targets, follow-ups and rates";LEDE.data=()=>"Backups, import and reset";
+
+function leadRow(l,extra){const fu=l.nextFollowUp;return '<div class="item" data-act="lead" data-id="'+esc(l.id)+'"><div><b>'+esc(l.name)+'</b><small>'+esc([l.company,l.country,CH[l.channel]].filter(Boolean).join(" · "))+'</small></div>'+(extra||"")+(fu&&openLead(l)?'<span class="due '+relC(fu)+'">'+rel(fu)+'</span>':'')+'</div>'}
+function taskRow(t){const c=t.clientId?cName(t.clientId):t.leadId?lName(t.leadId):"";const o=overdue(t),d=t.due.slice(0,10)===today();
+ return '<div class="item" data-act="task" data-id="'+esc(t.id)+'"><button class="ck" data-act="tick" data-id="'+esc(t.id)+'" aria-label="Mark done"></button><div><b>'+esc(t.title)+'</b><small>'+esc([KINDS[t.kind],c,t.repeat==="weekly"?"Every week":""].filter(Boolean).join(" · "))+'</small></div><span class="due '+(o?"over":d?"tod":"")+'">'+(o&&!d?rel(t.due.slice(0,10)):d?(t.due.length>10?t.due.slice(11,16):"Today"):fD(t.due))+'</span></div>'}
+function moneyRow(m,btns){const late=m.status==="owed"&&m.date<today();return '<div class="item" data-act="money" data-id="'+esc(m.id)+'"><div><b>'+esc(m.label||"(no label)")+'</b><small>'+esc([cName(m.clientId),fD(m.date)].filter(Boolean).join(" · "))+'</small></div><div style="flex:none;text-align:right"><b>'+(m.type==="out"?"−":"")+fm(m.amount,m.currency)+'</b>'+(m.type==="out"?'<span class="pill out">out</span>':m.status==="paid"?'<span class="pill paid">paid</span>':'<span class="pill '+(late?"late":"owed")+'">'+(late?"late":"owed")+'</span>')+'</div>'+(btns&&m.status==="owed"?btn("Paid","markPaid",{id:m.id},"b2 bs"):"")+'</div>'}
+
+V.today=()=>{const ps=pstats(),n=nba(),t=today(),cm=curM(),pm=shiftM(cm,-1);
+ let h='<button type="button" class="nba" data-act="'+n.act+'" data-id="'+esc(n.id||"")+'"><span>Next best action</span><b>'+esc(n.txt)+'</b></button>';
+ h+='<div class="score" id="score"><div class="sh"><span>Pitches in '+mOnly(ps.k)+'</span><b class="num" id="scMonth">'+ps.month+'<small> / '+ps.target+'</small></b></div><div class="mbar"><i style="width:'+Math.min(100,ps.target?ps.month/ps.target*100:0)+'%"></i></div>'
+ +'<div class="stat"><span>Today <b id="scToday">'+ps.tod+'</b></span><span>This week <b>'+ps.week+'</b></span><span>Reply rate <b>'+ps.rate+'%</b> <span class="sr">of '+ps.all+'</span></span><span>Daily goal <b>'+ps.daily+'</b></span></div>'
+ +(ps.mini?'<div class="mini">'+ps.miniSent+' / '+ps.mt.count+' by '+fD(ps.mt.by)+'</div>':'')+'</div>';
+ h+='<div class="cta">'+btn("+ Lead","newLead")+btn("+ Pitch","pitchPick",{},"b1")+btn("+ Payment","newMoney")+btn("+ Task","newTask")+'</div>';
+ const fu=dueFU(),st=live("leads").filter(stale);
+ h+='<h2>Follow-ups <small>'+fu.length+' due</small></h2>'+(fu.length?fu.map(l=>leadRow(l,btn("Follow up","pitch",{id:l.id},"b2 bs"))).join(""):'<p class="empty">No follow-ups due. Send new pitches.</p>');
+ if(st.length)h+='<h3>No reply after '+S().followUpDays.length+' follow-ups</h3>'+st.map(l=>leadRow(l,btn("Mark lost","lost",{id:l.id},"b2 bs"))).join("");
+ const ot=openTasks(),lim=addDays(t,7),od=ot.filter(x=>overdue(x)&&x.due.slice(0,10)<t),td=ot.filter(x=>x.due.slice(0,10)===t),nx=ot.filter(x=>x.due.slice(0,10)>t&&x.due.slice(0,10)<=lim);
+ h+='<h2>Tasks <small>'+(od.length?od.length+' late · ':'')+td.length+' today</small></h2>';
+ if(!od.length&&!td.length&&!nx.length)h+='<p class="empty">Nothing in the next 7 days.</p>';
+ if(od.length)h+='<div class="grp">Late</div>'+od.map(taskRow).join("");
+ if(td.length)h+='<div class="grp">Today</div>'+td.map(taskRow).join("");
+ if(nx.length)h+='<div class="grp">Next 7 days</div>'+nx.map(taskRow).join("");
+ const dv=[];live("clients").forEach(c=>{[[pm,"owed"],[cm,"left"]].forEach(([k,w])=>{const o=owedV(c,k);if(o>0)dv.push({c,k,o,w})})});
+ h+='<h2>Deliveries <small>'+dv.reduce((a,x)=>a+x.o,0)+' videos</small></h2>'+(dv.length?dv.map(x=>'<div class="item" data-act="client" data-id="'+esc(x.c.id)+'"><div><b>'+esc(x.c.name)+'</b><small>'+mOnly(x.k)+': '+delivered(x.c,x.k)+' of '+planned(x.c,x.k)+' delivered</small></div><span class="due '+(x.w==="owed"?"over":"")+'">'+x.o+' '+(x.w==="owed"?"owed":"left")+'</span>'+btn("+1","bump",{id:x.c.id,k:x.k,n:1},"b2 bs")+'</div>').join(""):'<p class="empty">Nothing owed.</p>');
+ const ow=owedToMe(),tot=ow.reduce((a,m)=>a+toB(m.amount,m.currency),0);
+ h+='<h2>Owed to me <small id="owedTotal">'+fm(tot)+'</small></h2>'+(ow.length?ow.map(m=>moneyRow(m,1)).join(""):'<p class="empty">Nobody owes you money.</p>');
+ if(isEmpty(D))h+='<div class="note">This phone has no data yet. Go to <a href="#sync" style="color:var(--acc)">Sync</a> to connect your private repository, or add a lead.</div>';
+ return h};
+
+function leadList(){const q=ui.q.trim().toLowerCase();let L=live("leads").filter(l=>(ui.mk==="all"||l.market===ui.mk)&&(ui.stage==="all"||l.stage===ui.stage));
+ if(q)L=L.filter(l=>[l.name,l.company,l.niche,l.country,l.handle,l.email,l.notes].join(" ").toLowerCase().includes(q));
+ if(!live("leads").length)return '<p class="empty">No leads yet. Add your first one. Your lead list can also arrive from sync.</p>';
+ if(!L.length)return '<p class="empty">No leads match.</p>';
+ return STAGES.map(s=>{const g=L.filter(l=>(l.stage||"lead")===s).sort((a,b)=>(a.nextFollowUp||"9")<(b.nextFollowUp||"9")?-1:1);if(!g.length)return "";
+  const body=g.map(l=>leadRow(l)).join("");return s==="won"||s==="lost"?'<details><summary>'+SN[s]+' · '+g.length+'</summary>'+body+'</details>':'<div class="grp">'+SN[s]+' · '+g.length+'</div>'+body}).join("")}
+V.leads=()=>{const cnt=s=>live("leads").filter(l=>(ui.mk==="all"||l.market===ui.mk)&&(s==="all"||l.stage===s)).length;
+ return '<div class="chips">'+[["all","All"],["intl","International"],["ma","Moroccan"]].map(([k,t])=>'<button type="button" class="'+(ui.mk===k?"on":"")+'" data-act="fMk" data-k="'+k+'">'+t+'</button>').join("")+'</div>'
+ +'<div class="chips">'+[["all","All stages"]].concat(STAGES.map(s=>[s,SN[s]])).map(([k,t])=>'<button type="button" class="'+(ui.stage===k?"on":"")+'" data-act="fSt" data-k="'+k+'">'+t+' '+cnt(k)+'</button>').join("")+'</div>'
+ +'<input class="search" id="q" type="search" placeholder="Search name, company, niche" value="'+esc(ui.q)+'" autocomplete="off">'
+ +'<div class="cta">'+btn("+ Lead","newLead",{},"b1")+btn("+ Pitch","pitchPick")+'</div><div id="leadList">'+leadList()+'</div>'};
+
+function clientCard(c){const cm=curM(),pm=shiftM(cm,-1),nt=openTasks().find(t=>t.clientId===c.id),mo=owedToMe().filter(m=>m.clientId===c.id),mt=mo.reduce((a,m)=>a+toB(m.amount,m.currency),0),ow=owedV(c,pm);
+ return '<div class="ccard"><button type="button" class="hd" data-act="client" data-id="'+esc(c.id)+'"><b>'+esc(c.name)+'</b><span>'+(c.price?fm(c.price,c.currency)+'/mo':'')+'</span></button>'
+ +(c.offer?'<div class="small">'+esc(c.offer)+'</div>':'')
+ +'<div class="dl"><span class="small">'+mOnly(cm)+'</span><div class="step">'+btn("−","bump",{id:c.id,k:cm,n:-1})+'<b>'+delivered(c,cm)+'/'+planned(c,cm)+'</b>'+btn("+","bump",{id:c.id,k:cm,n:1})+'</div></div>'
+ +'<div class="meta">'+[ow?'<b style="color:var(--tom)">'+ow+' owed from '+mOnly(pm)+'</b> '+btn("+1 "+mShort(pm),"bump",{id:c.id,k:pm,n:1},"b2 bs"):"",nt?'Next: <b>'+esc(nt.title)+'</b> · '+fDT(nt.due):"",mt?'Money owed: <b>'+fm(mt)+'</b>':""].filter(Boolean).join("<br>")+'</div></div>'}
+V.clients=()=>{let h='<div class="cta">'+btn("+ Client","newClient",{},"b1");const wl=live("leads").filter(l=>l.stage==="won"&&!l.clientId);if(wl.length)h+=btn("Convert won lead ("+wl.length+")","convertPick");h+='</div>';
+ [["ma","Moroccan"],["intl","International"]].forEach(([m,t])=>{const C=live("clients").filter(c=>(c.market||"ma")===m),A=C.filter(c=>c.status!=="ended"),E=C.filter(c=>c.status==="ended");
+  h+='<h2>'+t+' <small>'+A.length+' active'+'</small></h2>'+(A.length?A.map(clientCard).join(""):'<p class="empty">'+(m==="intl"?"No international clients yet. Win one from Leads.":"No active clients.")+'</p>');
+  if(E.length)h+='<details><summary>Ended · '+E.length+'</summary>'+E.map(clientCard).join("")+'</details>'});
+ const mrr=live("clients").filter(c=>c.status==="active").reduce((a,c)=>a+toB(c.price,c.currency),0);
+ return h+'<p class="small">Active clients bring about <b>'+fm(mrr)+'</b> a month.</p>'};
+
+V.money=()=>{const k=ui.mon,L=mIn(k).sort((a,b)=>a.date<b.date?1:-1),T=totals(L),all=owedToMe().reduce((a,m)=>a+toB(m.amount,m.currency),0);
+ let h='<div class="msw">'+btn("‹","mon",{n:-1})+'<b>'+mName(k)+'</b>'+btn("›","mon",{n:1})+'</div>';
+ h+='<div class="tiles"><div class="tile g"><small>In, paid</small><b id="tInP">'+fm(T.inP)+'</b></div><div class="tile o"><small>In, owed</small><b id="tInO">'+fm(T.inO)+'</b></div><div class="tile r"><small>Out</small><b>'+fm(T.out)+'</b></div><div class="tile"><small>Profit</small><b id="tProfit">'+fm(T.profit)+'</b></div></div>';
+ h+='<p class="small">Owed to me overall: <b style="color:var(--acc)">'+fm(all)+'</b>. EUR '+S().rates.EUR+', USD '+S().rates.USD+' (edit in Settings).</p>';
+ h+='<div class="cta">'+btn("+ Entry","newMoney",{},"b1")+'</div>';
+ const ids=[...new Set(L.map(m=>m.clientId||""))];
+ if(L.length)h+='<h2>By client</h2><table><tr><th>Client</th><th>In</th><th>Out</th><th>Profit</th><th>Owed</th></tr>'+ids.map(id=>{const t=totals(L.filter(m=>(m.clientId||"")===id));return '<tr><td>'+esc(cName(id)||"No client")+'</td><td>'+nf.format(Math.round(t.inP))+'</td><td>'+nf.format(Math.round(t.out))+'</td><td>'+nf.format(Math.round(t.profit))+'</td><td>'+nf.format(Math.round(t.inO))+'</td></tr>'}).join("")+'</table>';
+ h+='<h2>Entries <small>'+L.length+'</small></h2>'+(L.length?L.map(m=>moneyRow(m,1)).join(""):'<p class="empty">No entries in '+mName(k)+'.</p>');
+ return h};
+
+V.more=()=>'<div class="menu">'+[["pitches","Pitches","Log of everything sent"],["templates","Templates","Pitch messages"],["stats","Stats","Replies, funnel, income"],["sync","Sync",cfg.repo&&cfg.tok?"Connected":"Not connected"],["settings","Settings","Targets and rates"],["data","Data","Backup, import, reset"]].map(([k,t,s])=>'<a href="#'+k+'"><b>'+t+'</b><span>'+esc(s)+'</span></a>').join("")+'</div>';
+
+V.pitches=()=>{const P=live("pitches").sort((a,b)=>(b.date+(b.createdAt||""))<(a.date+(a.createdAt||""))?-1:1),months=[...new Set(P.map(p=>mk(p.date)))];
+ const F=P.filter(p=>(ui.pm==="all"||mk(p.date)===ui.pm)&&(ui.pc==="all"||p.channel===ui.pc)&&(ui.pt==="all"||(p.templateId||"")===ui.pt));
+ const tpls=Object.assign({all:"All templates","":"No template"},Object.fromEntries(D.templates.map(t=>[t.id,t.name])));
+ let h='<form data-form="pfilter" class="two">'+sel("Month","pm",ui.pm,Object.assign({all:"All months"},Object.fromEntries(months.map(m=>[m,mName(m)]))))+sel("Channel","pc",ui.pc,Object.assign({all:"All channels"},CH))+'</form><form data-form="pfilter">'+sel("Template","pt",ui.pt,tpls)+'</form>';
+ h+='<p class="small">'+pl(F.length,"pitch","pitches")+', '+F.filter(p=>p.reply).length+' replied.</p>';
+ return h+(F.length?F.map(p=>{const t=p.templateId&&get("templates",p.templateId);return '<div class="item" data-act="pitchRec" data-id="'+esc(p.id)+'"><div><b>'+esc(lName(p.leadId)||"(deleted lead)")+'</b><small>'+esc([fD(p.date),CH[p.channel],t?t.name:"",LANGS[p.lang]].filter(Boolean).join(" · "))+'</small></div><label class="tog" style="margin:0">Reply <input type="checkbox" data-chg="reply" data-id="'+esc(p.id)+'"'+(p.reply?" checked":"")+'></label></div>'}).join(""):'<p class="empty">No pitches yet. Open a lead and tap Log pitch.</p>')};
+
+V.templates=()=>{const T=live("templates");return '<div class="cta">'+btn("+ Template","newTpl",{},"b1")+'</div>'+(T.length?T.map(t=>'<div class="item" data-act="tpl" data-id="'+esc(t.id)+'"><div><b>'+esc(t.name)+'</b><small>'+esc([CH[t.channel],LANGS[t.lang]].filter(Boolean).join(" · "))+' · '+esc(String(t.body||"").slice(0,60))+'…</small></div>'+btn("Copy","copyTpl",{id:t.id},"b2 bs")+'</div>').join(""):'<div class="note">No templates yet. Your pitch templates arrive Thursday through sync. You can also add one now. Placeholders: {name} {company} {niche} {country}.</div>')};
+
+function hbars(rows,fmt){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v,x])=>'<div class="hb"><span>'+esc(l)+'</span><i style="width:'+(v/mx*100)+'%"></i><span>'+(fmt?fmt(v):v)+(x||"")+'</span></div>').join("")}
+V.stats=()=>{const P=live("pitches"),t=today();let h='<h2>Pitches per week</h2>';const W=[];for(let i=7;i>=0;i--){const s=addDays(monday(t),-7*i),e=addDays(s,6);W.push([s,P.filter(p=>p.date>=s&&p.date<=e).length])}
+ const mx=Math.max(1,...W.map(w=>w[1]));h+='<div class="cols">'+W.map(w=>'<div>'+w[1]+'<i style="height:'+(w[1]/mx*100)+'%"></i></div>').join("")+'</div><div class="xl">'+W.map(w=>'<span>'+pd(w[0]).getDate()+' '+mShort(w[0].slice(0,7))+'</span>').join("")+'</div>';
+ const rr=(g)=>{const m={};P.forEach(p=>{const k=g(p);m[k]=m[k]||[0,0];m[k][0]++;if(p.reply)m[k][1]++});return Object.entries(m)};
+ h+='<h2>Replies by channel</h2>'+(P.length?'<table><tr><th>Channel</th><th>Sent</th><th>Replies</th><th>Rate</th></tr>'+rr(p=>CH[p.channel]||"Other").map(([k,[s,r]])=>'<tr><td>'+esc(k)+'</td><td>'+s+'</td><td>'+r+'</td><td>'+Math.round(r/s*100)+'%</td></tr>').join("")+'</table>':'<p class="empty">No pitches yet.</p>');
+ h+='<h2>Replies by template</h2>'+(P.length?'<table><tr><th>Template</th><th>Sent</th><th>Replies</th><th>Rate</th></tr>'+rr(p=>{const x=p.templateId&&get("templates",p.templateId);return x?x.name:"No template"}).map(([k,[s,r]])=>'<tr><td>'+esc(k)+'</td><td>'+s+'</td><td>'+r+'</td><td>'+Math.round(r/s*100)+'%</td></tr>').join("")+'</table>':'<p class="empty">No pitches yet.</p>');
+ h+='<h2>Funnel</h2>'+hbars(STAGES.map(s=>[SN[s],live("leads").filter(l=>l.stage===s).length]));
+ const M=[];for(let i=5;i>=0;i--){const k=shiftM(curM(),-i);M.push([mShort(k),totals(mIn(k)).inP])}
+ h+='<h2>Income paid, last 6 months</h2>'+hbars(M,v=>nf.format(Math.round(v)));
+ return h};
+
+V.sync=()=>{let nut=null;try{nut=JSON.parse(localStorage.getItem(NSK)||"null")}catch(e){}
+ return '<h2>Connect once</h2><p class="small" id="syncState"></p>'
+ +(nut&&nut.tok&&nut.tok!==cfg.tok?'<div class="cta">'+btn("Use the Nutrition app's key","useNut",{},"b1")+'</div>':'')
+ +'<form data-form="sync">'+fld("Private data repository","repo",cfg.repo||"cm374/nutrition-data","text",'autocomplete="off" autocapitalize="off" spellcheck="false"')+fld("GitHub key (fine-grained token)","tok","","password",'autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(cfg.tok?"Saved. Paste only to replace it.":"github_pat_…")+'"')
+ +'<div class="cta"><button class="b1" type="submit">Connect and sync</button>'+btn("Sync now","syncNow")+btn("Disconnect","disc")+'</div></form>'
+ +'<div class="note">The key stays only on this phone and is sent only to GitHub, to save one file, <b>'+PATH+'</b>, in your private repository. Your client data never goes into the public app.</div>'
+ +'<div class="note">On iPhone, each Home Screen app has its own storage. If the Nutrition key button does not show, paste the key once here.</div>'
+ +'<h2>How to get the key</h2><ol class="how"><li>In Safari: github.com/settings/personal-access-tokens/new</li><li>Name: Clients app. Expiration: 1 year.</li><li>Repository access: Only select repositories → your private data repository (the same one as Nutrition is fine).</li><li>Permissions → Repository → Contents: Read and write.</li><li>Generate, copy the key, paste it above. The app saves to '+PATH+'.</li></ol>'};
+
+V.settings=()=>{const s=S(),ps=pstats(),mt=s.miniTarget||{};
+ return '<form data-form="settings">'+fld("Month target (pitches)","target",s.pitchTargetMonth,"number",'min="0" inputmode="numeric"')
+ +'<div class="note">Daily pitch goal right now: <b id="dailyGoal" style="color:var(--acc)">'+ps.daily+'</b> a day. Worked out from what is left'+(ps.mini?' of the short target ('+mt.count+' by '+fD(mt.by)+')':' of the month target')+' and the days left. You cannot type it.</div>'
+ +'<div class="two">'+fld("Short target (pitches)","mc",mt.count||"","number",'min="0" inputmode="numeric"')+fld("Short target by","mb",mt.by||"","date")+'</div>'
+ +'<h3>Follow up after (days)</h3><div class="two" style="grid-template-columns:1fr 1fr 1fr">'+s.followUpDays.slice(0,3).concat([null,null,null]).slice(0,3).map((d,i)=>fld(["1st","2nd","3rd"][i],"f"+i,d??"","number",'min="1" inputmode="numeric"')).join("")+'</div>'
+ +'<h3>Rates (1 unit in MAD)</h3><div class="two">'+fld("EUR","EUR",s.rates.EUR,"number",'step="0.01" inputmode="decimal"')+fld("USD","USD",s.rates.USD,"number",'step="0.01" inputmode="decimal"')+'</div>'
+ +'<div class="cta"><button class="b1" type="submit">Save settings</button></div></form>'};
+
+V.data=()=>{const size=new Blob([localStorage.getItem(KEY)||""]).size,tomb=COLS.flatMap(c=>D[c].filter(x=>x.deleted).map(x=>[c,x]));
+ return '<h2>Backup</h2><div class="cta">'+btn("Export JSON backup","expJson",{},"b1")+'</div><div class="cta">'+COLS.map(c=>btn(c[0].toUpperCase()+c.slice(1)+" CSV","expCsv",{c},"b2 bs")).join("")+'</div>'
+ +'<p class="small">Data on this phone: '+(size/1024).toFixed(1)+' KB.'+(size>700*1024?' <b style="color:var(--tom)">Getting big. Export a backup and ask Claude to archive old records.</b>':'')+'</p>'
+ +'<h2>Import</h2><p class="small">Pick a JSON backup. You will see what is inside before anything changes.</p><div class="cta">'+btn("Choose file","impPick")+'</div>'
+ +'<h2>Recently deleted <small>'+tomb.length+'</small></h2>'+(tomb.length?tomb.slice(-30).reverse().map(([c,x])=>'<div class="item"><div><b>'+esc(x.name||x.title||x.label||lName(x.leadId)||x.id)+'</b><small>'+c+' · '+fD(x.updatedAt.slice(0,10))+'</small></div>'+btn("Restore","restore",{c,id:x.id},"b2 bs")+'</div>').join(""):'<p class="empty">Nothing deleted.</p>')
+ +'<h2>Reset this phone</h2><form data-form="wipe"><p class="small">Removes all data from this phone only. If sync is on, the next sync brings everything back from your private repository. Type WIPE to confirm.</p>'+fld("Type WIPE","w","","text",'autocomplete="off" autocapitalize="characters"')+'<div class="cta"><button class="danger" type="submit">Wipe this phone</button></div></form>'};
+
+const FORMVIEWS=["sync","settings","data"];
+function render(force,sh){document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===(SUB[view]?"more":view)));
+ $("title").textContent=NAMES[view]||SUB[view];$("lede").textContent=LEDE[view]();
+ if(!force&&FORMVIEWS.includes(view)&&$("main").dataset.v===view){show();if(sh&&sheetFn&&!$("sheet").hidden)sheetFn();return}
+ $("main").innerHTML=V[view]();$("main").dataset.v=view;show();if(sh&&sheetFn&&!$("sheet").hidden){const y=$("sheet").firstChild.scrollTop;sheetFn();$("sheet").firstChild.scrollTop=y}}
+function route(){const h=location.hash.slice(1);view=MAIN.includes(h)||SUB[h]?h:"today";render(true);scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- sheets ---------- */
+function leadSheet(id){if(!id)return openSheet("New lead",leadForm({market:"intl",channel:"instagram",stage:"lead",currency:"EUR",followUpCount:0}));
+ const re=()=>{const l=get("leads",id);if(l&&!l.deleted)openSheet(l.name,leadBody(id),re)};re()}
+function leadBody(id){const l=get("leads",id),P=pitchesOf(id);let h='<div><span class="st '+esc(l.stage)+'">'+SN[l.stage||"lead"]+'</span> <span class="small">'+esc([l.company,l.niche,l.country].filter(Boolean).join(" · "))+'</span></div>';
+ h+='<p class="small" id="lfu">'+(l.nextFollowUp?'Next follow-up: <b style="color:var(--acc)">'+fD(l.nextFollowUp)+'</b> · ':'')+'Pitched '+P.length+'×'+(l.lastContact?' · last '+fD(l.lastContact):'')+'</p>';
+ h+='<div class="cta">'+btn((P.length?"Log follow-up":"Log pitch"),"pitch",{id},"b1")+btn("Got a reply","reply",{id})+'</div>';
+ const lk=links(l);if(lk.length)h+='<div class="cta">'+lk.map(([t,u])=>'<a class="btn b2 bs" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>').join("")+'</div>';
+ h+='<div class="chips">'+STAGES.map(s=>'<button type="button" class="'+(l.stage===s?"on":"")+'" data-act="stage" data-id="'+esc(id)+'" data-s="'+s+'">'+SN[s]+'</button>').join("")+'</div>';
+ if(stale(l))h+='<div class="note warn">No reply after '+S().followUpDays.length+' follow-ups. '+btn("Mark lost","lost",{id},"b2 bs")+'</div>';
+ if(l.stage==="won"&&!l.clientId)h+='<div class="note warn">Won. '+btn("Make this a client","convert",{id},"b1 bs")+'</div>';
+ if(l.clientId&&get("clients",l.clientId))h+='<p class="small">Client: '+btn(esc(cName(l.clientId)),"client",{id:l.clientId},"b2 bs")+'</p>';
+ if(P.length)h+='<details><summary>Pitches · '+P.length+'</summary>'+P.map(p=>'<div class="item" data-act="pitchRec" data-id="'+esc(p.id)+'"><div><b>'+fD(p.date)+'</b><small>'+esc([CH[p.channel],(get("templates",p.templateId)||{}).name].filter(Boolean).join(" · "))+'</small></div>'+(p.reply?'<span class="pill paid">replied</span>':'')+'</div>').join("")+'</details>';
+ return h+'<h3>Details</h3>'+leadForm(l)}
+function leadForm(l){return '<form data-form="lead" data-id="'+esc(l.id||"")+'">'+fld("Name","name",l.name,"text",'required autocomplete="off"')+'<div class="two">'+fld("Company","company",l.company)+fld("Country","country",l.country)+'</div>'
+ +'<div class="two">'+sel("Market","market",l.market,MK)+fld("Niche","niche",l.niche)+'</div><div class="two">'+sel("Channel","channel",l.channel,CH)+sel("Stage","stage",l.stage,SN)+'</div>'
+ +fld("Instagram @ or LinkedIn URL","handle",l.handle,"text",'autocapitalize="off" autocomplete="off"')+'<div class="two">'+fld("Email","email",l.email,"email",'autocapitalize="off"')+fld("Phone / WhatsApp","phone",l.phone,"tel")+'</div>'
+ +'<div class="two">'+fld("Website","website",l.website,"url",'autocapitalize="off"')+fld("Source","source",l.source)+'</div>'
+ +'<div class="two">'+fld("Deal value","value",l.value||"","number",'inputmode="decimal"')+sel("Currency","currency",l.currency||"EUR",CURS)+'</div>'
+ +'<div class="two">'+fld("Last contact","lastContact",l.lastContact,"date")+fld("Next follow-up","nextFollowUp",l.nextFollowUp,"date")+'</div>'
+ +'<div class="two">'+fld("Follow-ups sent","followUpCount",l.followUpCount||0,"number",'min="0"')+fld("Lost reason","lostReason",l.lostReason)+'</div>'
+ +area("Notes","notes",l.notes)+'<div id="dup"></div><div class="cta"><button class="b1" type="submit">'+(l.id?"Save":"Add lead")+'</button>'+(l.id?btn("Delete","delLead",{id:l.id},"danger"):"")+'</div></form>'}
+
+let pick={};
+function pitchSheet(lid,tid){const l=get("leads",lid),T=live("templates").sort((a,b)=>(b.channel===l.channel)-(a.channel===l.channel)||(a.name<b.name?-1:1));pick={lid,tid:tid||""};
+ const t=tid&&get("templates",tid),f=t?fill(t.body,l):{out:"",miss:[]},sj=t&&t.subject?fill(t.subject,l).out:"";
+ let h='<p class="small">'+esc(l.name)+' · '+(pitchesOf(lid).length?"follow-up "+pitchesOf(lid).length:"first pitch")+'. Nothing is sent for you: the text is copied and the app opens, then you paste and send.</p>';
+ h+=T.length?'<div class="chips">'+T.map(x=>'<button type="button" class="'+(x.id===tid?"on":"")+'" data-act="pickTpl" data-id="'+esc(lid)+'" data-t="'+esc(x.id)+'">'+esc(x.name)+'</button>').join("")+'</div>':'<p class="small">No templates yet (they arrive Thursday). Write the text below or just log it.</p>';
+ h+='<label class="field"><span>Send by</span><select id="pch">'+Object.entries(CH).map(([k,v])=>'<option value="'+k+'"'+(k===((t&&t.channel)||l.channel)?" selected":"")+'>'+v+'</option>').join("")+'</select></label>';
+ if(sj)h+=fld("Subject","subj",sj,"text",'id="psub"');
+ h+='<label class="field"><span>Message</span><textarea id="ptxt" rows="8">'+esc(f.out)+'</textarea></label>';
+ if(f.miss.length)h+='<div class="note warn">Fill these before sending: '+f.miss.map(m=>'<mark>'+esc(m)+'</mark>').join(" ")+'</div>';
+ h+='<div class="cta">'+btn("Copy and open","sendPitch",{id:lid},"b1")+btn("Just log it","logOnly",{id:lid})+'</div>';
+ openSheet(pitchesOf(lid).length?"Log follow-up":"Log pitch",h)}
+const afterPitch=l=>l.nextFollowUp?"Next follow-up "+fD(l.nextFollowUp)+".":"That was the last follow-up.";
+
+function clientSheet(id){const c=id?get("clients",id):{market:"ma",status:"active",currency:"MAD",perMonth:0,months:{}};
+ const body=()=>{const x=id?get("clients",id):c;let h='<form data-form="client" data-id="'+esc(id||"")+'">'+fld("Name","name",x.name,"text","required")+'<div class="two">'+sel("Market","market",x.market||"ma",MK)+sel("Status","status",x.status||"active",{active:"Active",paused:"Paused",ended:"Ended"})+'</div>'
+ +fld("Offer","offer",x.offer)+'<div class="two">'+fld("Price / month","price",x.price||"","number",'inputmode="decimal"')+sel("Currency","currency",x.currency||"MAD",CURS)+'</div>'
+ +'<div class="two">'+fld("Videos / month","perMonth",x.perMonth||0,"number",'min="0"')+fld("Contact person","contact",x.contact)+'</div><div class="two">'+fld("Phone","phone",x.phone,"tel")+fld("Email","email",x.email,"email",'autocapitalize="off"')+'</div>'+area("Notes","notes",x.notes);
+ if(id){const ks=Object.keys(x.months||{}).sort().reverse();h+='<h3>Deliveries by month</h3>'+(ks.length?ks.map(k=>{const m=x.months[k];return '<div class="card"><b>'+mName(k)+'</b><div class="two">'+fld("Planned","p_"+k,m.planned||0,"number",'min="0"')+fld("Delivered","d_"+k,m.delivered||0,"number",'min="0"')+'</div>'+fld("Note","n_"+k,m.note)+'</div>'}).join(""):'<p class="empty">No months yet.</p>')+btn("+ Add month","addMonth",{id},"b2 bs")}
+ h+='<div class="cta"><button class="b1" type="submit">'+(id?"Save":"Add client")+'</button></div></form>';
+ if(id){const M=live("money").filter(m=>m.clientId===id).sort((a,b)=>a.date<b.date?1:-1),all=totals(M),mo=totals(M.filter(m=>mk(m.date)===curM()));
+  h+='<h3>Profit</h3><div class="tiles"><div class="tile"><small>All time</small><b>'+fm(all.profit)+'</b></div><div class="tile"><small>'+mOnly(curM())+'</small><b>'+fm(mo.profit)+'</b></div><div class="tile o"><small>Owed</small><b>'+fm(all.inO)+'</b></div></div>';
+  const T=live("tasks").filter(t=>t.clientId===id),op=T.filter(t=>!t.done).sort((a,b)=>a.due<b.due?-1:1),dn=T.filter(t=>t.done);
+  h+='<h3>Tasks</h3>'+(op.length?op.map(taskRow).join(""):'<p class="empty">No open tasks.</p>')+(dn.length?'<details><summary>Done · '+dn.length+'</summary>'+dn.map(t=>'<div class="item" data-act="task" data-id="'+esc(t.id)+'"><div><b style="text-decoration:line-through;opacity:.6">'+esc(t.title)+'</b><small>'+fDT(t.due)+'</small></div></div>').join("")+'</details>':'')+'<div class="cta">'+btn("+ Task","newTask",{c:id},"b2 bs")+'</div>';
+  h+='<h3>Money</h3>'+(M.length?M.map(m=>moneyRow(m,1)).join(""):'<p class="empty">No money entries.</p>')+'<div class="cta">'+btn("+ Payment","newMoney",{c:id},"b2 bs")+'</div>';
+  h+='<div class="cta">'+btn("Delete client","delClient",{id},"danger")+'</div>'}
+ return h};
+ if(!id)return openSheet("New client",body());const re=()=>{const x=get("clients",id);if(x&&!x.deleted)openSheet(x.name,body(),re)};re()}
+
+function moneySheet(id,pre){const m=id?get("money",id):Object.assign({type:"in",currency:"MAD",date:today(),status:"owed",clientId:""},pre||{});
+ openSheet(id?"Edit entry":"New entry",'<form data-form="money" data-id="'+esc(id||"")+'">'+sel("Client","clientId",m.clientId||"",clientOpts("No client"))+'<div class="two">'+sel("Type","type",m.type,{in:"Money in",out:"Money out"})+sel("Status","status",m.status,{owed:"Owed",paid:"Paid"})+'</div>'
+ +fld("Label","label",m.label,"text",'placeholder="January, 10 videos"')+'<div class="two">'+fld("Amount","amount",m.amount||"","number",'inputmode="decimal" step="0.01" required')+sel("Currency","currency",m.currency,CURS)+'</div>'+fld("Date","date",m.date,"date")+area("Note","note",m.note)
+ +'<div class="cta"><button class="b1" type="submit">Save</button>'+(id&&m.status==="owed"?btn("Mark paid","markPaid",{id}):"")+(id?btn("Delete","delMoney",{id},"danger"):"")+'</div></form>')}
+
+function taskSheet(id,pre){const t=id?get("tasks",id):Object.assign({kind:"other",due:addDays(today(),0)+"T20:00",done:false},pre||{});
+ openSheet(id?"Task":"New task",'<form data-form="task" data-id="'+esc(id||"")+'">'+fld("What","title",t.title,"text","required")+'<div class="two">'+sel("Kind","kind",t.kind,KINDS)+sel("Client","clientId",t.clientId||"",clientOpts("None"))+'</div>'
+ +'<div class="two">'+fld("Day","dd",String(t.due||"").slice(0,10),"date","required")+fld("Time","dt",String(t.due||"").slice(11,16),"time")+'</div>'
+ +(t.leadId?'<p class="small">Lead: '+esc(lName(t.leadId))+'</p>':'')
+ +'<label class="tog">Repeats every week <input type="checkbox" name="repeat"'+(t.repeat==="weekly"?" checked":"")+'></label><label class="tog">Done <input type="checkbox" name="done"'+(t.done?" checked":"")+'></label>'+area("Note","note",t.note)
+ +'<div class="cta"><button class="b1" type="submit">Save</button>'+(id?btn("Add to calendar","ics",{id})+btn("Delete","delTask",{id},"danger"):"")+'</div></form>')}
+
+function tplSheet(id){const t=id?get("templates",id):{channel:"instagram",lang:"en"};
+ openSheet(id?"Template":"New template",'<form data-form="tpl" data-id="'+esc(id||"")+'">'+fld("Name","name",t.name,"text","required")+'<div class="two">'+sel("Channel","channel",t.channel,CH)+sel("Language","lang",t.lang,LANGS)+'</div>'+fld("Subject (email)","subject",t.subject)+area("Message","body",t.body,'rows="9" required')
+ +'<p class="small">Placeholders: {name} {company} {niche} {country}</p><div class="cta"><button class="b1" type="submit">Save</button>'+(id?btn("Copy","copyTpl",{id})+btn("Delete","delTpl",{id},"danger"):"")+'</div></form>')}
+
+function pickLeadSheet(){const L=live("leads").filter(openLead).sort((a,b)=>(a.nextFollowUp||"9")<(b.nextFollowUp||"9")?-1:1);
+ openSheet("Pitch who?",'<div class="cta">'+btn("+ New lead","newLead",{},"b1")+'</div>'+(L.length?L.map(l=>'<div class="item" data-act="pitch" data-id="'+esc(l.id)+'"><div><b>'+esc(l.name)+'</b><small>'+esc([SN[l.stage],l.company,CH[l.channel]].filter(Boolean).join(" · "))+'</small></div>'+(l.nextFollowUp?'<span class="due '+relC(l.nextFollowUp)+'">'+rel(l.nextFollowUp)+'</span>':'')+'</div>').join(""):'<p class="empty">No open leads. Add one first.</p>'))}
+
+function convert(lid){const l=cp(get("leads",lid));const c=put("clients",{id:uid("c"),name:l.company||l.name,market:l.market||"intl",status:"active",offer:"",price:+l.value||0,currency:l.currency||(l.market==="ma"?"MAD":"EUR"),perMonth:0,contact:l.company?l.name:"",phone:l.phone||"",email:l.email||"",notes:l.notes||"",leadId:lid,months:{}});
+ l.stage="won";l.clientId=c.id;put("leads",l);changed();toast("Client added. Fill in the offer.");clientSheet(c.id)}
+
+/* ---------- actions ---------- */
+const A={
+ close:closeSheet,
+ newLead:()=>leadSheet(),lead:d=>get("leads",d.id)&&leadSheet(d.id),
+ pitchPick:pickLeadSheet,pitch:d=>pitchSheet(d.id),pickTpl:d=>pitchSheet(d.id,d.t),
+ sendPitch:d=>{const l=get("leads",d.id),ch=$("pch").value,txt=$("ptxt").value,sj=$("psub")?$("psub").value:"",t=pick.tid&&get("templates",pick.tid);
+  if(txt.trim())copyText(txt);const url=chanURL(l,ch,txt,sj);if(url)window.open(url,"_blank","noopener");
+  const nl=logPitch(d.id,{channel:ch,templateId:pick.tid,lang:t?t.lang:""});closeSheet();
+  toast((ch==="whatsapp"||ch==="email")&&url?"Copied and opened. Send it yourself. "+afterPitch(nl):url?"Copied. Paste it and send it yourself.":"Copied. No "+CH[ch]+" saved for this lead, open it yourself.")},
+ logOnly:d=>{const t=pick.tid&&get("templates",pick.tid);const nl=logPitch(d.id,{channel:$("pch").value,templateId:pick.tid,lang:t?t.lang:""});closeSheet();toast("Pitch logged. "+afterPitch(nl))},
+ reply:d=>{const l=cp(get("leads",d.id));if(["lead","contacted"].includes(l.stage||"lead"))l.stage="replied";l.nextFollowUp="";l.lastContact=today();put("leads",l);
+  const p=pitchesOf(d.id)[0];if(p&&!p.reply){const q=cp(p);q.reply=true;q.replyDate=today();put("pitches",q)}
+  const n=new Date(Date.now()+36e5),due=ds(n)===today()?today()+"T"+p2(n.getHours())+":"+p2(n.getMinutes()):today()+"T23:30";
+  put("tasks",{id:uid("t"),leadId:d.id,kind:"followup",title:"Reply back to "+l.name,due,done:false});changed();toast("Marked replied. \"Reply back\" task added for today.")},
+ lost:d=>{const l=cp(get("leads",d.id));const prev=cp(l);l.stage="lost";l.nextFollowUp="";if(!l.lostReason)l.lostReason="No reply";put("leads",l);changed();toast(l.name+" marked lost.","Undo",()=>{put("leads",prev);changed()})},
+ stage:d=>{const l=cp(get("leads",d.id));l.stage=d.s;if(d.s==="won"||d.s==="lost")l.nextFollowUp="";put("leads",l);changed();if(d.s==="won"&&!l.clientId)toast("Won! Make them a client?","Yes",()=>convert(d.id))},
+ convert:d=>convert(d.id),
+ convertPick:()=>{const wl=live("leads").filter(l=>l.stage==="won"&&!l.clientId);openSheet("Convert won lead",wl.map(l=>'<div class="item" data-act="convert" data-id="'+esc(l.id)+'"><div><b>'+esc(l.name)+'</b><small>'+esc([l.company,MK[l.market]].filter(Boolean).join(" · "))+'</small></div></div>').join(""))},
+ delLead:d=>del("leads",d.id,"Lead"),
+ fMk:d=>{ui.mk=d.k;render()},fSt:d=>{ui.stage=d.k;render()},
+ client:d=>get("clients",d.id)&&clientSheet(d.id),newClient:()=>clientSheet(),
+ bump:d=>bump(d.id,d.k,+d.n),
+ addMonth:d=>{const c=cp(get("clients",d.id));c.months=c.months||{};const ks=Object.keys(c.months).sort(),k=!c.months[curM()]?curM():shiftM(ks[ks.length-1],1);c.months[k]={planned:+c.perMonth||0,delivered:0,updatedAt:iso()};put("clients",c);changed()},
+ delClient:d=>del("clients",d.id,"Client"),
+ task:d=>get("tasks",d.id)&&taskSheet(d.id),newTask:d=>taskSheet(null,d.c?{clientId:d.c}:null),tick:d=>tick(d.id),
+ ics:d=>{const t=get("tasks",d.id);download((t.title||"task").replace(/[^\w-]+/g,"-").slice(0,40)+".ics",ics(t),"text/calendar")},
+ delTask:d=>del("tasks",d.id,"Task"),
+ money:d=>get("money",d.id)&&moneySheet(d.id),newMoney:d=>moneySheet(null,d.c?{clientId:d.c,label:""}:null),
+ markPaid:d=>{const m=cp(get("money",d.id)),prev=cp(m),od=m.date;m.status="paid";m.paidDate=today();m.date=today();put("money",m);changed();closeSheet();
+  if(od!==today())toast("Marked paid today.","Keep "+fD(od),()=>{const x=cp(get("money",d.id));x.date=od;put("money",x);changed()});else toast("Marked paid.","Undo",()=>{put("money",prev);changed()})},
+ delMoney:d=>del("money",d.id,"Entry"),
+ mon:d=>{ui.mon=shiftM(ui.mon,+d.n);render()},
+ newTpl:()=>tplSheet(),tpl:d=>tplSheet(d.id),delTpl:d=>del("templates",d.id,"Template"),
+ copyTpl:d=>{const t=get("templates",d.id);copyText((t.subject?t.subject+"\n\n":"")+t.body);toast("Template copied.")},
+ pitchRec:d=>{const p=get("pitches",d.id);openSheet("Pitch",'<p>'+esc(lName(p.leadId))+' · '+fD(p.date)+' · '+esc(CH[p.channel]||"")+'</p><label class="tog">Got a reply <input type="checkbox" data-chg="reply" data-id="'+esc(p.id)+'"'+(p.reply?" checked":"")+'></label><div class="cta">'+(get("leads",p.leadId)?btn("Open lead","lead",{id:p.leadId}):"")+btn("Delete pitch","delPitch",{id:p.id},"danger")+'</div>')},
+ delPitch:d=>del("pitches",d.id,"Pitch"),
+ useNut:()=>{let n=null;try{n=JSON.parse(localStorage.getItem(NSK)||"null")}catch(e){}if(!n||!n.tok)return;cfg.tok=n.tok;cfg.repo=cfg.repo||n.repo||"cm374/nutrition-data";cfg.err="";cfg.sha="";saveCfg();render(true);toast("Using the Nutrition app's key.");sync()},
+ syncNow:()=>{if(!cfg.repo||!cfg.tok){cfg.err="Tap Connect and sync first.";saveCfg();show();return}if(!navigator.onLine){cfg.err="No internet right now. Your changes are safe on this phone.";saveCfg();show();return}sync()},
+ disc:()=>{cfg={repo:"",tok:"",sha:"",last:0,err:""};saveCfg();render(true)},
+ expJson:()=>download("clients-backup-"+today()+".json",JSON.stringify(D,null,1),"application/json"),
+ expCsv:d=>{const rows=D[d.c].filter(x=>!x.deleted),keys=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>k!=="deleted");const q=v=>{v=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  download(d.c+"-"+today()+".csv","\ufeff"+[keys.join(",")].concat(rows.map(r=>keys.map(k=>q(r[k])).join(","))).join("\n"),"text/csv")},
+ impPick:()=>$("impFile").click(),
+ impMerge:()=>{if(!ui.imp)return;D=merge(D,ui.imp);ui.imp=null;changed();closeSheet();toast("Imported and merged.")},
+ restore:d=>{const x=cp(get(d.c,d.id));x.deleted=false;put(d.c,x);changed();render(true);toast("Restored.")}
+};
+document.addEventListener("click",e=>{if(e.target.closest("input,select,textarea,label")&&!e.target.closest("button"))return;const el=e.target.closest("[data-act]");if(!el||el.tagName==="A")return;const f=A[el.dataset.act];if(!f)return;e.preventDefault();e.stopPropagation();f(el.dataset,el)});
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.dataset.chg==="reply"){const p=cp(get("pitches",el.dataset.id));p.reply=el.checked;p.replyDate=el.checked?today():"";put("pitches",p);changed();return}
+ if(el.form&&el.form.dataset.form==="pfilter"){ui[el.name]=el.value;render()}
+ if(el.id==="impFile"&&el.files[0]){const r=new FileReader();r.onload=()=>{let x;try{x=JSON.parse(r.result)}catch(err){toast("That file is not valid JSON.");return}if(!x||x.app!=="crm"&&!COLS.some(c=>Array.isArray(x[c]))){toast("That is not a Clients backup.");return}
+  ui.imp=norm(x);openSheet("Import backup",'<p>This file has: '+COLS.map(c=>ui.imp[c].length+" "+c).join(", ")+'.</p><div class="cta">'+btn("Merge into my data","impMerge",{},"b1")+'</div><p class="small">Merge keeps the newest version of each record. Or replace everything on this phone (and, after sync, in your repository):</p><form data-form="replace">'+fld("Type REPLACE","w","","text",'autocomplete="off" autocapitalize="characters"')+'<div class="cta"><button class="danger" type="submit">Replace everything</button></div></form>')};r.readAsText(el.files[0]);el.value=""}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){ui.q=e.target.value;$("leadList").innerHTML=leadList()}});
+
+const F={
+ lead:(f,v)=>{const id=f.dataset.id,l=id?cp(get("leads",id)):{id:uid("l"),followUpCount:0};
+  ["name","company","country","market","niche","channel","handle","email","phone","website","source","stage","lostReason","currency","lastContact","nextFollowUp","notes"].forEach(k=>l[k]=v(k));l.value=+v("value")||0;l.followUpCount=Math.max(0,+v("followUpCount")||0);
+  if(!l.name)return toast("Add a name.");
+  if(!f.dataset.ok){const d=findDup(l);if(d){f.dataset.ok="1";$("dup").innerHTML='<div class="note warn">Looks like <b>'+esc(d.name)+'</b> is already a lead. '+btn("Open it","lead",{id:d.id},"b2 bs")+' or tap Save again to keep both.</div>';return}}
+  put("leads",l);changed();toast(id?"Saved.":"Lead added.");if(id)leadSheet(id);else leadSheet(l.id)},
+ client:(f,v)=>{const id=f.dataset.id,c=id?cp(get("clients",id)):{id:uid("c"),months:{}};["name","market","status","offer","currency","contact","phone","email","notes"].forEach(k=>c[k]=v(k));c.price=+v("price")||0;c.perMonth=+v("perMonth")||0;
+  if(!c.name)return toast("Add a name.");
+  Object.keys(c.months||{}).forEach(k=>{const m=c.months[k];if(f.elements["p_"+k]){const np=+v("p_"+k)||0,nd=+v("d_"+k)||0,nn=v("n_"+k);if(np!==(+m.planned||0)||nd!==(+m.delivered||0)||nn!==(m.note||"")){m.planned=np;m.delivered=nd;m.note=nn;m.updatedAt=iso()}}});
+  put("clients",c);changed();closeSheet();toast(id?"Saved.":"Client added.")},
+ money:(f,v)=>{const id=f.dataset.id,m=id?cp(get("money",id)):{id:uid("m")};["clientId","type","status","label","currency","date","note"].forEach(k=>m[k]=v(k));m.clientId=m.clientId||null;m.amount=+v("amount")||0;if(!m.date)m.date=today();
+  put("money",m);changed();closeSheet();toast("Saved.")},
+ task:(f,v)=>{const id=f.dataset.id,t=id?cp(get("tasks",id)):{id:uid("t")};t.title=v("title");t.kind=v("kind");t.clientId=v("clientId")||null;t.due=v("dd")+(v("dt")?"T"+v("dt"):"");t.note=v("note");
+  if(f.elements.repeat.checked)t.repeat="weekly";else delete t.repeat;t.done=f.elements.done.checked;if(!t.title||!v("dd"))return toast("Add what and when.");put("tasks",t);changed();closeSheet();toast("Saved.")},
+ tpl:(f,v)=>{const id=f.dataset.id,t=id?cp(get("templates",id)):{id:uid("tp")};["name","channel","lang","subject","body"].forEach(k=>t[k]=v(k));put("templates",t);changed();closeSheet();toast("Template saved.")},
+ settings:(f,v)=>{const s=cp(S());s.pitchTargetMonth=Math.max(0,+v("target")||0);const fd=[0,1,2].map(i=>+v("f"+i)).filter(n=>n>0);if(fd.length)s.followUpDays=fd;
+  s.rates=Object.assign({},s.rates,{MAD:1,EUR:+v("EUR")||s.rates.EUR,USD:+v("USD")||s.rates.USD});s.miniTarget=+v("mc")&&v("mb")?{count:+v("mc"),by:v("mb")}:null;s.updatedAt=iso();D.settings=s;changed();render(true);toast("Settings saved.")},
+ sync:(f,v)=>{const r=(v("repo")||"cm374/nutrition-data").replace(/^https?:\/\/github.com\//,"").replace(/\/$/,""),t=v("tok");
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){cfg.err="Repository must look like owner/name";saveCfg();show();return}if(t)cfg.tok=t;if(!cfg.tok){cfg.err="Paste your GitHub key first.";saveCfg();show();return}
+  cfg.repo=r;cfg.err="";cfg.sha="";saveCfg();render(true);sync()},
+ wipe:(f,v)=>{if(v("w")!=="WIPE")return toast("Type WIPE to confirm.");D=blank();cfg.sha="";saveCfg();persist();render(true);toast("This phone is empty."+(cfg.tok?" Syncing back from your repository…":""));if(cfg.tok)sync()},
+ replace:(f,v)=>{if(v("w")!=="REPLACE")return toast("Type REPLACE to confirm.");if(!ui.imp)return;const R=ui.imp,t=iso();
+  COLS.forEach(c=>{const ids=new Set(R[c].map(x=>x.id));D[c].forEach(x=>{if(!ids.has(x.id)&&!x.deleted)R[c].push(Object.assign(cp(x),{deleted:true,updatedAt:t}))});R[c].forEach(x=>{x.updatedAt=t})});R.settings.updatedAt=t;
+  D=norm(R);ui.imp=null;changed();closeSheet();toast("Replaced.")},
+ pfilter:()=>{}
+};
+document.addEventListener("submit",e=>{const f=e.target,h=F[f.dataset.form];if(!h)return;e.preventDefault();const fd=new FormData(f);h(f,k=>String(fd.get(k)??"").trim())});
+
+/* ---------- sync ---------- */
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,""))));
+let timer=null,busy=false,again=false;
+function badge(s,t){$("dot").className="dot "+s;$("syncLbl").textContent=t;$("syncBtn").title=t}
+function show(){const el=$("syncState"),set=t=>{if(el)el.textContent=t};
+ if(!cfg.repo||!cfg.tok){badge(cfg.err?"err":"","Sync off");set(cfg.err||"Not connected. Your data is only on this phone.");return}
+ if(cfg.err){const e=cfg.err;badge("err","Sync error");set("Last error: "+e+(/^401/.test(e)?" Your key is wrong or expired. Paste a new one.":/^404/.test(e)?" The key can't see this repository.":/^403/.test(e)?" The key needs Contents: Read and write.":"")+" Your data is safe on this phone.");return}
+ const t=cfg.last?new Date(cfg.last).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"never";
+ if(!navigator.onLine){badge("wait","Offline");set("Offline. Changes stay on this phone and sync when you're back online. Last sync "+t+".");return}
+ badge("ok","Synced "+t);set("Connected to "+cfg.repo+". Last sync "+t+".")}
+async function gh(method,body,raw){
+ const r=await fetch(API+cfg.repo+"/contents/"+PATH,{method,headers:{"Authorization":"Bearer "+cfg.tok,"Accept":raw?"application/vnd.github.raw":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+ if(r.status===404&&method==="GET")return null;
+ if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}throw new Error(r.status+(m?" "+m:""))}
+ return raw?r.text():r.json()}
+async function sync(){
+ if(!cfg.repo||!cfg.tok||!navigator.onLine){show();return}if(busy){again=true;return}busy=true;badge("busy","Syncing…");
+ try{for(let i=0;i<2;i++){
+   const cur=await gh("GET");let R=null;cfg.sha=cur?cur.sha:"";
+   if(cur){let txt=cur.content?b64d(cur.content):"";if(!txt&&cur.size>0)txt=await gh("GET",null,true);try{R=norm(JSON.parse(txt))}catch(e){throw new Error("The file in your repository is not valid JSON. Not overwriting it.")}}
+   const M=R?(isEmpty(D)?R:merge(D,R)):D;
+   if(!same(M,D)){D=M;persist();render()}
+   if(R&&same(M,R))break;
+   try{const res=await gh("PUT",{message:"Clients app sync "+iso(),content:b64e(JSON.stringify(Object.assign({},D,{app:"crm",schema:1}),null,1)),...(cfg.sha?{sha:cfg.sha}:{})});cfg.sha=res.content&&res.content.sha||"";break}
+   catch(e){if(i===0&&/^(409|422)/.test(e.message))continue;throw e}}
+  cfg.last=Date.now();cfg.err=""}
+ catch(e){cfg.err=String(e.message||e).slice(0,140)}
+ saveCfg();show();busy=false;if(again){again=false;queue()}}
+function queue(){clearTimeout(timer);if(cfg.repo&&cfg.tok)timer=setTimeout(sync,4000)}
+addEventListener("online",()=>{show();sync()});addEventListener("offline",show);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
+
+route();sync();
+window.__crm={get D(){return D},merge,norm,sync,pstats};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done&&$("sheet").hidden){done=true;location.reload()}});
+ navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});chk()}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>

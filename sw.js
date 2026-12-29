@@ -1,8 +1,9 @@
-const C="nutrition-v17",FILES=["./","index.html","plan.json","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="nutrition-v18",FILES=["./","index.html","plan.json","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="nutrition-photos").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("nutrition-")&&x!==C&&x!=="nutrition-photos").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);if(r.method!=="GET")return;
+ if(u.pathname.includes("/crm/"))return;
  if(u.hostname==="images.unsplash.com"){e.respondWith(caches.open("nutrition-photos").then(c=>c.match(r).then(h=>h||fetch(r).then(res=>{c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
  if(r.mode==="navigate"||u.pathname.endsWith(".json")){
