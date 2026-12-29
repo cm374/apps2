@@ -127,6 +127,15 @@ a.watch{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-heigh
 .sheetIn ul{padding-left:18px;margin:6px 0}
 .ph{position:relative;display:block;width:44px;height:44px;border-radius:12px;overflow:hidden;background:#0f1311;flex:none}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph .dish{display:none}.ph.off img{display:none}.ph.off .dish{display:block;width:100%;height:100%}
 .slot .ph{width:38px;height:38px;border-radius:10px}.rec .ph{width:64px;height:64px;border-radius:14px}.ph.lg{width:120px;height:120px;border-radius:20px}
+.th{width:52px;height:52px;border-radius:12px;overflow:hidden;background:#0f1311;display:block}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.row.wt{grid-template-columns:30px 52px minmax(0,1fr) auto}.row.wt .th{grid-row:1/span 3}.row.wt .w,.row.wt .rp{grid-column:3/5}
+button.trow{width:100%;text-align:left;background:transparent;color:var(--on);border-radius:12px;padding:8px 4px;font:500 16px Inter,sans-serif;min-height:56px}
+button.trow:active,button.pp2:active{background:rgba(184,243,90,.08)}
+button.pp2{width:100%;text-align:left;color:var(--on);font:500 15px Inter,sans-serif;border:1px solid var(--line);min-height:64px}
+.pp2 .go{color:var(--saf);font-size:13px;font-weight:600}
+.blk{background:var(--soft);border-radius:16px;padding:12px 14px;margin:12px 0}
+.blk .hd{display:flex;gap:12px;align-items:center}
+.rsec{font:700 13px Sora,sans-serif;color:var(--saf);margin:16px 0 2px}
 ol.how{padding-left:20px}ol.how li{margin:6px 0}
 </style>
 </head>
@@ -237,9 +246,9 @@ function render(){
  const core=P.shop.filter(g=>!g.optional).flatMap(g=>g.items);
  base=P.shopTarget||core.reduce((a,x)=>a+x.price,0);
  $("of").textContent="of ~"+base+" MAD";
- $("list").innerHTML=P.shop.map(g=>'<div class="grp">'+esc(g.group)+'</div>'+g.items.map(x=>'<label class="row"><input type="checkbox" id="'+esc(x.id)+'" data-p="'+(+x.price||0)+'"><span><b>'+esc(x.name)+'</b> <span class="q">· '+esc(x.qty)+'</span></span><span class="p">'+(+x.price||0)+'</span><span class="w">'+esc(x.why)+'</span><span class="rp">Real price <input class="pp" type="number" inputmode="decimal" min="0" step="0.5" data-id="'+esc(x.id)+'" placeholder="'+(+x.price||0)+'"> MAD</span></label>').join("")).join("");
+ $("list").innerHTML=P.shop.map(g=>'<div class="grp">'+esc(g.group)+'</div>'+g.items.map(x=>'<label class="row'+(x.photo?' wt':'')+'"><input type="checkbox" id="'+esc(x.id)+'" data-p="'+(+x.price||0)+'">'+thumb(x)+'<span><b>'+esc(x.name)+'</b> <span class="q">· '+esc(x.qty)+'</span></span><span class="p">'+(+x.price||0)+'</span><span class="w">'+esc(x.why)+'</span><span class="rp">Real price <input class="pp" type="number" inputmode="decimal" min="0" step="0.5" data-id="'+esc(x.id)+'" placeholder="'+(+x.price||0)+'"> MAD</span></label>').join("")).join("");
  document.querySelectorAll(".pp").forEach(i=>{i.addEventListener("click",e=>e.stopPropagation());i.addEventListener("change",()=>{const v=parseFloat(i.value);st.paid=st.paid||{};if(v>=0)st.paid[i.dataset.id]=v;else delete st.paid[i.dataset.id];changed()})});
- $("steps").innerHTML=P.steps.map(x=>'<label class="row" data-m="'+(+x.min||0)+'"><input type="checkbox" id="'+esc(x.id)+'"><span>'+esc(x.text)+'</span><span class="chip">'+((+x.min||0)?"at "+(+x.min)+" min":"start")+'</span></label>').join("");
+ $("steps").innerHTML=P.steps.map(x=>'<label class="row'+(x.photo?' wt':'')+'" data-m="'+(+x.min||0)+'"><input type="checkbox" id="'+esc(x.id)+'">'+thumb(x)+'<span>'+esc(x.text)+'</span><span class="chip">'+((+x.min||0)?"at "+(+x.min)+" min":"start")+'</span></label>').join("");
  $("prepNote").textContent=P.prepNote||"";
  renderMeals();
  const B=P.budget||{weekly:300,shop:275,basics:25};
@@ -263,6 +272,7 @@ const wk=()=>{const W=JSON.parse(JSON.stringify(plan.defaultWeek||{}));const m=s
 const todayKey=()=>DAYS[(new Date().getDay()+6)%7][0];
 let recF="all";
 const keepTxt=k=>/day/.test(k||"")?"Keeps "+k:(k&&k!=="—"?k.charAt(0).toUpperCase()+k.slice(1):"");
+function thumb(x){return x&&x.photo&&x.photo.src?'<span class="th"><img src="'+esc(x.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></span>':''}
 function photo(r,cls){if(r&&r.photo&&r.photo.src)return '<span class="ph '+(cls||"")+'"><img src="'+esc(r.photo.src)+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'off\')">'+dish(r.pic,cls)+'</span>';return dish(r&&r.pic,cls)}
 function dish(p,cls){p=p||{};const c=(p.c||["#b8f35a","#ff8a5b","#5fd4c4"]).map(esc),b=p.base;
  const blobs='<circle cx="17" cy="19" r="5.5" fill="'+c[0]+'"/><circle cx="26" cy="17" r="4.5" fill="'+c[1]+'"/><circle cx="22" cy="26" r="4.5" fill="'+c[2]+'"/>';
@@ -279,10 +289,13 @@ function renderMeals(){
  if(!plan.recipes)return;const W=wk(),tk=todayKey();
  const tday=W[tk]||{},tn=DAYS.find(d=>d[0]===tk)[1];
  const ptot=SLOTS.reduce((a,[k])=>a+(+REC(tday[k]).protein||0),0);
- $("todayCard").innerHTML='<div class="t">Today · '+esc(tn)+'</div>'+SLOTS.map(([k,n])=>{const r=REC(tday[k]);return '<div class="trow">'+photo(r)+'<span><small class="small">'+n+'</small><br>'+esc(r.name)+'</span><span class="g" style="color:var(--teal);font-weight:700">'+(r.protein?"~"+(+r.protein)+" g":"")+'</span></div>'}).join("")+'<p class="small" style="margin:6px 0 0">~'+ptot+' g protein from meals, plus your 16:30 snack (yogurt + fruit). Target 100–120 g.</p>';
- const batch=(days)=>{const n={};days.forEach(d=>{const r=REC((W[d]||{}).l);if(r.id&&r.id!=="free"&&/day/.test(r.keeps||""))n[r.id]=(n[r.id]||0)+1});return Object.entries(n)};
+ $("todayCard").innerHTML='<div class="t">Today · '+esc(tn)+'</div>'+SLOTS.map(([k,n])=>{const r=REC(tday[k]);return '<button type="button" class="trow" data-r="'+esc(r.id)+'">'+photo(r)+'<span><small class="small">'+n+'</small><br>'+esc(r.name)+'</span><span class="g" style="color:var(--teal);font-weight:700">'+(r.protein?"~"+(+r.protein)+" g":"")+' ›</span></button>'}).join("")+'<p class="small" style="margin:6px 0 0">~'+ptot+' g protein from meals, plus your 16:30 snack (yogurt + fruit). Target 100–120 g.</p>';
+ const batch=(days)=>{const n={};days.forEach(d=>["l","d"].forEach(k=>{const r=REC((W[d]||{})[k]);if(r.id&&r.slot!=="any"&&/\d.*day/.test(r.keeps||""))n[r.id]=(n[r.id]||0)+1}));return Object.entries(n)};
+ SESS={sun:{t:"Sunday prep",sub:"Lunches & dinners Mon–Wed",days:["mon","tue","wed"],items:batch(["mon","tue","wed"])},wed:{t:"Wednesday prep",sub:"Lunches & dinners Thu–Sat",days:["thu","fri","sat"],items:batch(["thu","fri","sat"])}};
  const fmt=a=>a.length?a.map(([id,c])=>c+"× "+esc(REC(id).name)).join("<br>"):"Nothing to batch";
- $("prepPlan").innerHTML='<div class="pp2"><span><b>Sunday prep</b><br><span class="small">Lunches Mon–Wed</span></span><span style="text-align:right">'+fmt(batch(["mon","tue","wed"]))+'</span></div><div class="pp2"><span><b>Wednesday prep</b><br><span class="small">Lunches Thu–Fri</span></span><span style="text-align:right">'+fmt(batch(["thu","fri"]))+'</span></div><p class="small">Dinners like lentils and bissara can be cooked in the same session: one pot lasts 3–4 days.</p>';
+ $("prepPlan").innerHTML=Object.entries(SESS).map(([k,x])=>'<button type="button" class="pp2" data-s="'+k+'"><span><b>'+x.t+'</b><br><span class="small">'+x.sub+'</span><br><span class="go">See everything ›</span></span><span style="text-align:right">'+fmt(x.items)+'</span></button>').join("")+'<p class="small">Fresh meals (omelette, shakshuka, sardines) are cooked on the day in 10–20 minutes.</p>';
+ document.querySelectorAll("#prepPlan .pp2").forEach(b=>b.addEventListener("click",()=>prepDetail(b.dataset.s)));
+ document.querySelectorAll("#todayCard .trow").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.r)detail(b.dataset.r)}));
  let wcost=0;
  $("weekGrid").innerHTML=DAYS.map(([d,n])=>{const day=W[d]||{};const pt=SLOTS.reduce((a,[k])=>a+(+REC(day[k]).protein||0),0);SLOTS.forEach(([k])=>wcost+=+REC(day[k]).cost||0);
   return '<div class="day'+(d===tk?" now":"")+'"><div class="dhead">'+n+'<span>~'+pt+' g protein</span></div>'+SLOTS.map(([k,sn])=>{const r=REC(day[k]);return '<button class="slot" type="button" data-d="'+d+'" data-k="'+k+'">'+photo(r)+'<span><small>'+sn+'</small>'+esc(r.name)+'</span><span class="k">›</span></button>'}).join("")+'</div>'}).join("")+'<p class="small">Food for this week: about <b style="color:var(--saf)">'+Math.round(wcost)+' MAD</b> (rough estimate per portion).</p>';
@@ -290,9 +303,18 @@ function renderMeals(){
  const F=[["all","All"],["b","Breakfast"],["l","Lunch box"],["d","Dinner"]];
  $("recFilter").innerHTML=F.map(([k,n])=>'<button type="button" data-f="'+k+'" class="'+(recF===k?"on":"")+'">'+n+'</button>').join("");
  document.querySelectorAll("#recFilter button").forEach(b=>b.addEventListener("click",()=>{recF=b.dataset.f;renderMeals()}));
- $("recipes").innerHTML=plan.recipes.filter(r=>r.id!=="free"&&(recF==="all"||r.slot===recF)).map(r=>'<button class="rec" type="button" data-r="'+esc(r.id)+'">'+photo(r)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD · '+esc(r.time)+'</small></span></button>').join("");
+ const secs=recF==="all"?[["b","Breakfast"],["l","Lunch box"],["d","Dinner"],["any","Anytime"]]:[[recF,""]];
+ $("recipes").innerHTML=secs.map(([sk,sn])=>(sn?'<div class="rsec">'+sn+'</div>':'')+plan.recipes.filter(r=>r.slot===sk).map(r=>'<button class="rec" type="button" data-r="'+esc(r.id)+'">'+photo(r)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD · '+esc(r.time)+'</small></span></button>').join("")).join("");
  document.querySelectorAll(".rec[data-r]").forEach(b=>b.addEventListener("click",()=>detail(b.dataset.r)));
 }
+let SESS={};
+function prepDetail(k){const x=SESS[k];if(!x)return;
+ if(!x.items.length){openSheet(x.t,'<p>Nothing to batch-cook for these days. Pick a lunch box or a pot meal in Your week.</p>');return}
+ const list=x.items.map(([id,c])=>{const r=REC(id);return '<div class="blk"><div class="hd">'+photo(r)+'<div><b>'+c+'× '+esc(r.name)+'</b><br><span class="small">~'+(+r.protein)+' g protein each · '+esc(r.time)+' · keeps '+esc(r.keeps)+'</span></div></div>'+
+  '<div class="rsec">You need'+(c>1?' (enough for '+c+' portions)':'')+'</div><ul>'+r.ing.map(i=>'<li>'+esc(i)+'</li>').join("")+'</ul><div class="rsec">How</div><ol>'+r.steps.map(i=>'<li>'+esc(i)+'</li>').join("")+'</ol>'+(r.watchUrl?'<a class="watch" href="'+esc(r.watchUrl)+'" target="_blank" rel="noopener">▶ Watch on YouTube</a>':'')+'</div>'}).join("");
+ const total=x.items.reduce((a,[id,c])=>a+c,0);
+ openSheet(x.t,'<p class="small">'+total+' portions for '+x.days.map(d=>DAYS.find(y=>y[0]===d)[1]).join(", ")+'.</p><div class="rsec">Order that saves time</div><ol><li>Start whatever goes in the oven first: it takes longest.</li><li>While it cooks, start pots (lentils, stews, bissara).</li><li>Then quick jobs: rice, boiled eggs.</li><li>Pack boxes while everything cools; fridge within 1–2 hours.</li></ol>'+list+'<div class="rsec">Pack and store</div><ul><li>One box per meal, with the day written on the lid.</li><li>Eat within the "keeps" time above.</li><li>Reheat until steaming hot.</li></ul><div class="cta"><a class="watch" href="#prep" id="toPrep">Open the Prep timer</a></div>');
+ const tp=$("toPrep");if(tp)tp.addEventListener("click",closeSheet)}
 function openSheet(t,html){$("sheetT").textContent=t;$("sheetB").innerHTML=html;$("sheet").hidden=false;document.body.style.overflow="hidden"}
 function closeSheet(){$("sheet").hidden=true;document.body.style.overflow=""}
 $("sheetX").addEventListener("click",closeSheet);$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});

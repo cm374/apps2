@@ -15,28 +15,48 @@
      "name": "Eggs",
      "qty": "1 tray (30)",
      "price": 36,
-     "why": "Cheapest protein: 2 a day at breakfast plus dinners"
+     "why": "Cheapest protein: 2 a day at breakfast plus dinners",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1506976785307-8732e854ad03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8YnJvd24lMjBlZ2dzJTIwY2FydG9ufGVufDB8fHx8MTc5ODU1NjkzNXww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Erol Ahmed",
+      "byUrl": "https://unsplash.com/@erol?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "chicken",
      "name": "Chicken thighs",
      "qty": "1 kg",
      "price": 24,
-     "why": "3 lunch boxes: Wed, Thu, Fri"
+     "why": "3 lunch boxes: Wed, Thu, Fri",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1759493321741-883fbf9f433c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8cmF3JTIwY2hpY2tlbiUyMHRoaWdoc3xlbnwwfHx8fDE3OTg1NTY5MzV8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Satmar Meats",
+      "byUrl": "https://unsplash.com/@satmarmeatsbp?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "lentils",
      "name": "Lentils",
      "qty": "500 g",
      "price": 9,
-     "why": "Cheap protein and fibre for 2–3 dinners"
+     "why": "Cheap protein and fibre for 2–3 dinners",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1763368392508-3d4bddfdd20a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8ZHJ5JTIwYnJvd24lMjBsZW50aWxzfGVufDB8fHx8MTc5ODU1NjkzNXww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Zoshua Colah",
+      "byUrl": "https://unsplash.com/@zoshuacolah?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "sardines",
      "name": "Canned sardines",
      "qty": "2 cans",
      "price": 16,
-     "why": "Friday dinner, with omega-3"
+     "why": "Friday dinner, with omega-3",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1633442496335-af4d20202da3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8Y2FubmVkJTIwc2FyZGluZXN8ZW58MHx8fHwxNzk4NTU2OTM1fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Towfiqu barbhuiya",
+      "byUrl": "https://unsplash.com/@towfiqu999999?utm_source=nutrition_app&utm_medium=referral"
+     }
     }
    ]
   },
@@ -48,28 +68,48 @@
      "name": "Rice",
      "qty": "1 kg",
      "price": 14,
-     "why": "Lunch carbs; lasts into next week"
+     "why": "Lunch carbs; lasts into next week",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1586201375761-83865001e31c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8dW5jb29rZWQlMjB3aGl0ZSUyMHJpY2V8ZW58MHx8fHwxNzk4NTU2OTM1fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Pierre Bamin",
+      "byUrl": "https://unsplash.com/@bamin?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "milk",
      "name": "Milk",
      "qty": "2 L",
      "price": 14,
-     "why": "Overnight oats, about 8 g protein a glass"
+     "why": "Overnight oats, about 8 g protein a glass",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1634141510639-d691d86f47be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Z2xhc3MlMjBvZiUyMG1pbGslMjBib3R0bGV8ZW58MHx8fHwxNzk4NTU2OTM1fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Ahmadreza Rezaie",
+      "byUrl": "https://unsplash.com/@ahmdrzarzai?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "yogurt",
      "name": "Plain yogurt",
      "qty": "500 g",
      "price": 10,
-     "why": "Breakfast and afternoon snack"
+     "why": "Breakfast and afternoon snack",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1733197012835-e99ebf3c914d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8cGxhaW4lMjB5b2d1cnQlMjBib3dsfGVufDB8fHx8MTc5ODU1NjkzNXww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Lee Milo",
+      "byUrl": "https://unsplash.com/@miloleetw?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "bread",
      "name": "Bread (khobz)",
      "qty": "4",
      "price": 6,
-     "why": "With dinners"
+     "why": "With dinners",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1549413468-cd78edb7e75c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8cm91bmQlMjBicmVhZCUyMGxvYWZ8ZW58MHx8fHwxNzk4NTU2OTM1fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Maria Orlova",
+      "byUrl": "https://unsplash.com/@orlovamaria?utm_source=nutrition_app&utm_medium=referral"
+     }
     }
    ]
   },
@@ -81,49 +121,84 @@
      "name": "Tomatoes",
      "qty": "1 kg",
      "price": 7,
-     "why": "Lentils and salads"
+     "why": "Lentils and salads",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8ZnJlc2glMjB0b21hdG9lc3xlbnwwfHx8fDE3OTg1NTY5MzZ8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "engin akyurt",
+      "byUrl": "https://unsplash.com/@enginakyurt?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "onions",
      "name": "Onions",
      "qty": "1 kg",
      "price": 7,
-     "why": "Flavour base for everything"
+     "why": "Flavour base for everything",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b25pb25zfGVufDB8fHx8MTc5ODU1NjkzNnww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "ABHISHEK HAJARE",
+      "byUrl": "https://unsplash.com/@abhishek_hajare?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "carrots",
      "name": "Carrots",
      "qty": "1 kg",
      "price": 5,
-     "why": "Roasted, and in the lentils"
+     "why": "Roasted, and in the lentils",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8ZnJlc2glMjBjYXJyb3RzfGVufDB8fHx8MTc5ODU1NjkzNnww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "K8",
+      "byUrl": "https://unsplash.com/@_k8_?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "potatoes",
      "name": "Potatoes",
      "qty": "1 kg",
      "price": 7,
-     "why": "Roasted with the chicken"
+     "why": "Roasted with the chicken",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8cG90YXRvZXN8ZW58MHx8fHwxNzk4NTU2OTM2fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Lars Blankers",
+      "byUrl": "https://unsplash.com/@lmablankers?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "cucumber",
      "name": "Cucumber + pepper",
      "qty": "1 each",
      "price": 5,
-     "why": "Fresh salad"
+     "why": "Fresh salad",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1592924802543-809bfeee53fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Y3VjdW1iZXIlMjBhbmQlMjBiZWxsJTIwcGVwcGVyfGVufDB8fHx8MTc5ODU1NjkzNnww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Huzeyfe Turan",
+      "byUrl": "https://unsplash.com/@huzeyfet?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "bananas",
      "name": "Bananas",
      "qty": "1 kg",
      "price": 15,
-     "why": "Before the gym and in oats"
+     "why": "Before the gym and in oats",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1603833665858-e61d17a86224?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8YmFuYW5hcyUyMGJ1bmNofGVufDB8fHx8MTc5ODU1NjkzNnww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Rodrigo dos Reis",
+      "byUrl": "https://unsplash.com/@rodreis?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "oranges",
      "name": "Oranges",
      "qty": "1 kg",
      "price": 6,
-     "why": "Snack and vitamin C"
+     "why": "Snack and vitamin C",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b3JhbmdlcyUyMGZydWl0fGVufDB8fHx8MTc5ODU1NjkzNnww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Jen Gunter",
+      "byUrl": "https://unsplash.com/@sweetsimplesunshine?utm_source=nutrition_app&utm_medium=referral"
+     }
     }
    ]
   },
@@ -136,21 +211,36 @@
      "name": "Oats",
      "qty": "1 kg",
      "price": 25,
-     "why": "Lasts about 2 weeks"
+     "why": "Lasts about 2 weeks",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1790676725483-6226cb102a84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8cm9sbGVkJTIwb2F0c3xlbnwwfHx8fDE3OTg1NTY5MzZ8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "nji's photo",
+      "byUrl": "https://unsplash.com/@fnblovers?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "basics",
      "name": "Oil, garlic, salt, spices, tomato paste",
      "qty": "once",
      "price": 80,
-     "why": "Lasts about a month"
+     "why": "Lasts about a month",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1695654673241-7105b439a285?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8c3BpY2VzJTIwamFycyUyMGN1bWluJTIwcGFwcmlrYXxlbnwwfHx8fDE3OTg1NTY5Mzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Alex Moliski",
+      "byUrl": "https://unsplash.com/@alexmoliski?utm_source=nutrition_app&utm_medium=referral"
+     }
     },
     {
      "id": "boxes",
      "name": "3 lunch boxes + 1 jar",
      "qty": "once",
      "price": 40,
-     "why": "For lunches and oats"
+     "why": "For lunches and oats",
+     "photo": {
+      "src": "https://images.unsplash.com/photo-1543352632-5a4b24e4d2a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8bWVhbCUyMHByZXAlMjBjb250YWluZXJzfGVufDB8fHx8MTc5ODU1NjkzN3ww&ixlib=rb-4.1.0&q=80&w=400",
+      "by": "Ella Olsson",
+      "byUrl": "https://unsplash.com/@ellaolsson?utm_source=nutrition_app&utm_medium=referral"
+     }
     }
    ]
   }
@@ -159,37 +249,72 @@
   {
    "id": "s1",
    "min": 0,
-   "text": "Oven to 200°C. Chop carrots and potatoes into chunks."
+   "text": "Oven to 200°C. Chop carrots and potatoes into chunks.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1599297914860-1ccd36987a52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Y2hvcHBpbmclMjBjYXJyb3RzJTIwcG90YXRvZXMlMjBjdXR0aW5nJTIwYm9hcmR8ZW58MHx8fHwxNzk4NTU2OTM3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Simona Sergi",
+    "byUrl": "https://unsplash.com/@i_am_simoesse?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s2",
    "min": 5,
-   "text": "Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min."
+   "text": "Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1759493321741-883fbf9f433c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Nnx8c2Vhc29uZWQlMjBjaGlja2VuJTIwdGhpZ2hzJTIwYmFraW5nJTIwdHJheXxlbnwwfHx8fDE3OTg1NTY5Mzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Satmar Meats",
+    "byUrl": "https://unsplash.com/@satmarmeatsbp?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s3",
    "min": 10,
-   "text": "Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min."
+   "text": "Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1749456256459-bff908a319f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8bGVudGlsJTIwc3RldyUyMHBvdCUyMGNvb2tpbmd8ZW58MHx8fHwxNzk4NTU2OTM3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Kratky Jaromir",
+    "byUrl": "https://unsplash.com/@malirsvetlem?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s4",
    "min": 15,
-   "text": "Boil 8 eggs for 10 min, then into cold water."
+   "text": "Boil 8 eggs for 10 min, then into cold water.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1577111064880-4601019411fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Ym9pbGVkJTIwZWdncyUyMHBvdHxlbnwwfHx8fDE3OTg1NTY5Mzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Faris Mohammed",
+    "byUrl": "https://unsplash.com/@pkmfaris?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s5",
    "min": 25,
-   "text": "Rice: rinse 300 g, cook with 600 ml water, 15–18 min."
+   "text": "Rice: rinse 300 g, cook with 600 ml water, 15–18 min.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Y29va2VkJTIwcmljZSUyMHBvdHxlbnwwfHx8fDE3OTg1NTY5Mzh8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Pille R. Priske",
+    "byUrl": "https://unsplash.com/@pillepriske?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s6",
    "min": 55,
-   "text": "Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge."
+   "text": "Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1609915437016-85693e56470f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NXx8bWVhbCUyMHByZXAlMjBjb250YWluZXJzJTIwY2hpY2tlbiUyMHJpY2V8ZW58MHx8fHwxNzk4NTU2OTM4fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Kate Trifo",
+    "byUrl": "https://unsplash.com/@katetrifo?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "s7",
    "min": 60,
-   "text": "Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt."
+   "text": "Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt.",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1649118173382-dad295004282?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b3Zlcm5pZ2h0JTIwb2F0cyUyMGphcnxlbnwwfHx8fDE3OTg1NTY5NDF8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Alondra Lucia",
+    "byUrl": "https://unsplash.com/@luciasuescun?utm_source=nutrition_app&utm_medium=referral"
+   }
   }
  ],
  "prepNote": "Cooked chicken and rice keep 3–4 days in the fridge, so tonight's food is safe through Friday. Refrigerate within 1–2 hours.",
@@ -272,7 +397,7 @@
   ],
   "meals": [
    "Meals",
-   "Pick what you eat each day. The prep plan updates itself."
+   "Your week, cooked for one. Tap anything to see how it's made."
   ]
  },
  "learn": {
@@ -660,7 +785,7 @@
    "protein": 28,
    "cost": 8,
    "time": "15 min",
-   "keeps": "2 days",
+   "keeps": "make fresh (15 min)",
    "pic": {
     "base": "box",
     "c": [
@@ -902,31 +1027,35 @@
    }
   },
   {
-   "id": "free",
+   "id": "leftovers",
    "slot": "any",
-   "name": "Family meal / free",
-   "protein": 0,
+   "name": "Leftovers from the fridge",
+   "protein": 25,
    "cost": 0,
-   "time": "—",
-   "keeps": "—",
+   "time": "reheat 5 min",
+   "keeps": "use within 3–4 days of cooking",
    "pic": {
-    "base": "star",
+    "base": "box",
     "c": [
-     "#b8f35a",
      "#ff8a5b",
-     "#5fd4c4"
+     "#eef3ef",
+     "#b8f35a"
     ]
    },
-   "ing": [],
+   "ing": [
+    "Whatever is left in your boxes or pots"
+   ],
    "steps": [
-    "Enjoy. Try to include a protein: meat, fish, eggs or legumes."
+    "Check the date you cooked it: eat within 3–4 days.",
+    "Reheat until steaming hot all the way through.",
+    "Add an egg or a yogurt if it's light on protein."
    ],
    "watch": "",
    "watchUrl": "",
    "photo": {
-    "src": "https://images.unsplash.com/photo-1661081988119-58e40ee39201?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8bW9yb2NjYW4lMjBmb29kJTIwdGFibGUlMjBmYW1pbHl8ZW58MHx8fHwxNzk4NTU2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=400",
-    "by": "sour moha",
-    "byUrl": "https://unsplash.com/@sour_moha?utm_source=nutrition_app&utm_medium=referral"
+    "src": "https://images.unsplash.com/photo-1609915437016-85693e56470f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NXx8bWVhbCUyMHByZXAlMjBjb250YWluZXJzJTIwY2hpY2tlbiUyMHJpY2V8ZW58MHx8fHwxNzk4NTU2OTM4fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Kate Trifo",
+    "byUrl": "https://unsplash.com/@katetrifo?utm_source=nutrition_app&utm_medium=referral"
    }
   }
  ],
@@ -939,7 +1068,7 @@
   "tue": {
    "b": "oats",
    "l": "chicken-rice",
-   "d": "omelette"
+   "d": "shakshuka"
   },
   "wed": {
    "b": "oats",
@@ -948,23 +1077,23 @@
   },
   "thu": {
    "b": "oats",
-   "l": "lentil-box",
-   "d": "shakshuka"
+   "l": "chickpea-stew",
+   "d": "omelette"
   },
   "fri": {
    "b": "oats",
-   "l": "sardine-bowl",
+   "l": "chickpea-stew",
    "d": "sardine-potato"
   },
   "sat": {
    "b": "omelette-sandwich",
-   "l": "free",
-   "d": "omelette"
+   "l": "sardine-bowl",
+   "d": "bissara"
   },
   "sun": {
    "b": "omelette-sandwich",
-   "l": "free",
-   "d": "free"
+   "l": "leftovers",
+   "d": "kefta"
   }
  }
 }
