@@ -23,9 +23,9 @@
  color-scheme:dark;
  --bg:#000000; --s1:#161618; --s2:#222225; --line:#2c2c30;
  --text:#f5f5f7; --mut:#8e8e93;
- --pri:#3b8cf0; --sec:#f2b33d; --ok:#34c77b;
- --bad:#ff5a5f; --warn:#ffc24d; --hyx:#34c77b;
- --pri-soft:rgba(59,140,240,.16); --sec-soft:rgba(242,179,61,.14); --ok-soft:rgba(52,199,123,.14); --bad-soft:rgba(255,90,95,.14); --warn-soft:rgba(255,194,77,.12);
+ --pri:#3b8cf0; --sec:#f5f5f7; --ok:#34c77b;
+ --bad:#ff5a5f; --warn:#f5f5f7; --hyx:#34c77b;
+ --pri-soft:rgba(59,140,240,.16); --sec-soft:rgba(245,245,247,.10); --ok-soft:rgba(52,199,123,.14); --bad-soft:rgba(255,90,95,.14); --warn-soft:rgba(59,140,240,.13);
  --on-pri:#ffffff;
  /* muscle map: secondary = blue at ~40 % on --s2; heat ramp 1 → 2 → full (--pri) */
  --mm-sec:#2f5585; --mm-1:#2a4262; --mm-2:#3264a3;
@@ -85,7 +85,7 @@ body.full .tabs{display:none}
 /* buttons */
 .btn{min-height:48px;padding:0 18px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text);font-size:16px}
 .btn.pri{background:var(--pri);color:var(--on-pri);border-color:transparent}
-.btn.sec{background:var(--sec);color:#1d0d02;border-color:transparent}
+.btn.sec{background:var(--sec);color:#000;border-color:transparent}
 .btn.ok{background:var(--ok);color:#03170c;border-color:transparent}
 .btn.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
 .btn.ghost{background:transparent}
@@ -154,7 +154,7 @@ textarea.inp{min-height:84px;resize:vertical}
 .warncard{background:var(--bad-soft);border:1px solid rgba(255,90,95,.45);border-radius:16px;padding:14px;margin:0 0 12px}
 .warncard h3{color:var(--bad);display:flex;gap:8px;align-items:center}
 .warncard p{font-size:14px}
-.note{background:var(--warn-soft);border:1px solid rgba(255,194,77,.35);border-radius:14px;padding:12px;font-size:14px;margin:0 0 12px}
+.note{background:var(--warn-soft);border:1px solid rgba(59,140,240,.35);border-radius:14px;padding:12px;font-size:14px;margin:0 0 12px}
 .banner{display:flex;align-items:center;gap:12px;background:var(--pri-soft);border:1px solid var(--pri);border-radius:16px;padding:12px 14px;margin:0 0 12px;color:var(--text);text-decoration:none;width:100%;text-align:left}
 .banner.run{background:var(--sec-soft);border-color:var(--sec)}
 
@@ -300,8 +300,8 @@ details[open] summary::after{transform:rotate(-90deg)}
 .demo figcaption a{color:var(--mut)}
 /* PR badge + gold highlight */
 .prb{display:inline-flex;align-items:center;gap:3px;vertical-align:2px;padding:1px 7px;border-radius:999px;background:var(--sec-soft);color:var(--sec);font:800 11px/1.5 Inter,sans-serif;letter-spacing:.04em}
-@keyframes prpop{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(242,179,61,.7)}45%{transform:scale(1.18);box-shadow:0 0 0 9px rgba(242,179,61,0)}100%{transform:scale(1)}}
-@keyframes prglow{0%{background:rgba(242,179,61,.28)}100%{background:transparent}}
+@keyframes prpop{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(245,245,247,.7)}45%{transform:scale(1.18);box-shadow:0 0 0 9px rgba(245,245,247,0)}100%{transform:scale(1)}}
+@keyframes prglow{0%{background:rgba(245,245,247,.28)}100%{background:transparent}}
 .prb.pop{animation:prpop .7s ease-out}
 .pr.pop{animation:prglow 1.8s ease-out;border-radius:10px}
 .pr.pop .tro{animation:prpop .7s ease-out}
