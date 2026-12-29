@@ -1,6 +1,7 @@
 /* Training app service worker. Scope: /apps2/gym/ */
-const C = "training-v3", TILES = "training-tiles", LIBS = "training-libs";
-const FILES = ["./", "index.html", "app.js", "program.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const C = "training-v5", TILES = "training-tiles", LIBS = "training-libs";
+const FILES = ["./", "index.html", "app.js", "program.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
+   "img/cable_curl.webp", "img/cable_row.webp", "img/chinup.webp", "img/db_bench.webp", "img/db_curl.webp", "img/db_shoulder.webp", "img/hack_squat.webp", "img/hammer_curl.webp", "img/incline_db.webp", "img/lateral.webp", "img/leg_curl.webp", "img/machine_shoulder.webp", "img/seated_leg_curl.webp"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("training-") && x !== C && x !== TILES && x !== LIBS).map(x => caches.delete(x)))).then(() => self.clients.claim()));

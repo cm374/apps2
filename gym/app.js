@@ -19,7 +19,7 @@ function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.par
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast("Couldn't save (storage full or blocked)"); return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-const DEF_SETTINGS = { rest: { 1: "", 2: "", 3: "" }, warmRest: 60, sound: true, vibrate: true, unit: "kg" };
+const DEF_SETTINGS = { rest: { 1: "", 2: "", 3: "" }, warmRest: 60, sound: true, vol: 80, voice: false, vibrate: true, unit: "kg" };
 function fresh() { return { schema: SCHEMA, updated: 0, sessions: [], body: [], deleted: {}, settings: JSON.parse(JSON.stringify(DEF_SETTINGS)), photo: {}, seeded: false, active: null, run: null, hx: null }; }
 let S = lsGet(KEY) || fresh();
 function migrate(s) {
@@ -83,17 +83,62 @@ function confirmSheet(title, text, okLabel, cb, danger) {
   sh.querySelector('[data-x="yes"]').onclick = () => { closeSheet(); cb(); };
 }
 
-/* ---------- sound / vibration ---------- */
-let AC = null;
-function unlockAudio() { try { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === "suspended") AC.resume(); } catch (e) {} }
-function beep(n) {
-  if (S.settings.sound) try {
-    unlockAudio(); if (!AC) return;
-    for (let i = 0; i < (n || 2); i++) { const o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = 880; o.connect(g); g.connect(AC.destination); const t = AC.currentTime + i * 0.28; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.start(t); o.stop(t + 0.25); }
+/* ---------- sound effects (Web Audio, generated; no files) + voice + vibration ---------- */
+/* Everything is wrapped: if audio is unavailable nothing breaks. window.__sfx counts what played (for tests). */
+let AC = null, MASTER = null, SPEAKING = false;
+const SFXLOG = window.__sfx = { n: {}, last: null, voice: [] };
+function unlockAudio() {
+  try {
+    if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) { AC = new C(); MASTER = AC.createGain(); MASTER.connect(AC.destination); setVol(); } }
+    if (AC && AC.state === "suspended") AC.resume();
   } catch (e) {}
-  if (S.settings.vibrate) try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
 }
+function setVol() { try { if (MASTER) MASTER.gain.value = (S.settings.vol == null ? 80 : S.settings.vol) / 100 * (SPEAKING ? 0.35 : 1); } catch (e) {} }
+/* One soft note: sine/triangle with a quick attack and exponential decay. f2 = glide target. */
+function note(f, t, dur, o) {
+  o = o || {}; const o1 = AC.createOscillator(), g = AC.createGain(), pk = o.g || 0.3;
+  o1.type = o.type || "sine"; o1.frequency.setValueAtTime(f, t); if (o.f2) o1.frequency.exponentialRampToValueAtTime(o.f2, t + dur * 0.8);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + (o.a || 0.01)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o1.connect(g); g.connect(MASTER); o1.start(t); o1.stop(t + dur + 0.05);
+}
+const SOUNDS = {
+  tick: t => note(520, t, 0.08, { f2: 900, g: 0.32 }),
+  untick: t => note(420, t, 0.07, { f2: 300, g: 0.16 }),
+  count: t => note(1046, t, 0.06, { type: "triangle", g: 0.16 }),
+  restEnd: t => { note(784, t, 0.45, { g: 0.32 }); note(1568, t, 0.3, { g: 0.06 }); note(1047, t + 0.17, 0.7, { g: 0.32 }); note(2094, t + 0.17, 0.4, { g: 0.05 }); },
+  pr: t => { [523, 659, 784].forEach((f, i) => note(f, t + i * 0.11, i === 2 ? 0.55 : 0.18, { type: "triangle", g: 0.26 })); note(1568, t + 0.22, 0.4, { g: 0.06 }); },
+  done: t => { [262, 330, 392, 523].forEach((f, i) => note(f, t + i * 0.05, 1.3, { type: "triangle", g: 0.16, a: 0.04 })); },
+  split: t => { note(988, t, 0.6, { g: 0.24 }); note(1319, t + 0.09, 0.7, { g: 0.2 }); note(2637, t + 0.09, 0.3, { g: 0.03 }); },
+  runStart: t => { [440, 554, 659].forEach((f, i) => note(f, t + i * 0.08, 0.16, { g: 0.26 })); },
+  runPause: t => { note(660, t, 0.14, { g: 0.24 }); note(440, t + 0.12, 0.22, { g: 0.22 }); },
+  runResume: t => { note(440, t, 0.14, { g: 0.24 }); note(660, t + 0.12, 0.22, { g: 0.24 }); },
+  runStop: t => { [659, 523, 392].forEach((f, i) => note(f, t + i * 0.12, i === 2 ? 0.6 : 0.2, { type: "triangle", g: 0.24 })); },
+  go: t => { note(880, t, 0.38, { type: "triangle", g: 0.42 }); note(1760, t, 0.25, { g: 0.08 }); note(440, t, 0.3, { g: 0.12 }); },
+  recover: t => note(523, t, 0.5, { g: 0.2, a: 0.03 }),
+  roundEnd: t => { note(784, t, 0.18, { type: "triangle", g: 0.24 }); note(988, t + 0.12, 0.4, { type: "triangle", g: 0.24 }); },
+};
+const VIB = { restEnd: [200, 100, 200], split: [120], go: [250], recover: [80], pr: [60, 40, 60, 40, 120], roundEnd: [100] };
+function sfx(name) {
+  if (!S.settings.sound) return;
+  SFXLOG.n[name] = (SFXLOG.n[name] || 0) + 1; SFXLOG.last = name;
+  try { unlockAudio(); if (AC && MASTER && SOUNDS[name]) SOUNDS[name](AC.currentTime + 0.01); } catch (e) {}
+}
+function buzz(name) { if (S.settings.vibrate && VIB[name]) try { navigator.vibrate && navigator.vibrate(VIB[name]); } catch (e) {} }
+function fx(name) { sfx(name); buzz(name); }
+/* Voice (Web Speech API), off by default. Effects are ducked while speaking. */
+function say(text) {
+  if (!S.settings.voice || !S.settings.sound) return;
+  SFXLOG.voice.push(text);
+  try {
+    const ss = window.speechSynthesis; if (!ss || !window.SpeechSynthesisUtterance) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = 1; u.volume = Math.max(0.2, (S.settings.vol == null ? 80 : S.settings.vol) / 100);
+    u.onstart = () => { SPEAKING = true; setVol(); }; u.onend = u.onerror = () => { SPEAKING = false; setVol(); };
+    ss.speak(u);
+  } catch (e) {}
+}
+function spokenDur(sec) { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60, p = []; if (h) p.push(h + (h === 1 ? " hour" : " hours")); if (m) p.push(m + (m === 1 ? " minute" : " minutes")); if (s && !h) p.push(m ? String(s) : s + " seconds"); return p.join(" ") || s + " seconds"; }
 document.addEventListener("pointerdown", unlockAudio, { passive: true });
+document.addEventListener("touchend", unlockAudio, { passive: true });
 
 /* ---------- icons ---------- */
 const IC = {
@@ -116,6 +161,90 @@ const IC = {
   warn: '<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',
 };
 const ic = (k, sz) => '<svg viewBox="0 0 24 24" width="' + (sz || 24) + '" height="' + (sz || 24) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.dumbbell) + "</svg>";
+
+/* ---------- muscle map (original stylised figure, front + back) ---------- */
+/* Shapes are drawn for the viewer's left half of a 100 × 215 figure and mirrored. Closed Catmull-Rom curves keep them soft. */
+const MM = (() => {
+  const F = {
+    // front view
+    f_traps: [[45, 25], [45, 31.6], [40.5, 33.4], [33.8, 34.6], [36.5, 32], [41.5, 28.6]],
+    f_side_delts: [[31.3, 33.8], [27.8, 40], [25.6, 47], [22.6, 51.5], [21.3, 45], [23.6, 38]],
+    f_front_delts: [[33.2, 34.1], [37.4, 35.6], [35.9, 42], [33.2, 48], [29.2, 52.3], [26.6, 48.3], [28.4, 40.2]],
+    f_chest: [[38.4, 35.6], [49.2, 36.6], [49.5, 50], [45, 54.6], [38.6, 53.6], [35.2, 49.4], [36.8, 42.2]],
+    f_biceps: [[26.2, 52.6], [30, 51], [31.8, 58], [30.8, 67.5], [27.4, 73], [23.3, 72.3], [22.1, 64], [23.6, 56.4]],
+    f_forearms: [[22.2, 75.3], [27.8, 75.1], [28.3, 82], [25.9, 92], [23.2, 101], [18.7, 101], [18, 90.5], [19.6, 81.3]],
+    f_obliques: [[36.4, 56.2], [42.6, 57], [42.6, 72], [42.2, 85.6], [38.8, 91.6], [36.1, 82.3], [35.2, 68.4]],
+    f_abs: [[43.6, 56.2], [49.6, 56.4], [49.6, 94.2], [46.3, 93.4], [43.6, 86.2], [43.4, 70]],
+    f_quads: [[34.2, 100.5], [41.6, 103.4], [45.8, 110], [46.8, 124], [47.4, 138], [45.6, 148], [41.6, 152], [37.2, 150.2], [34.2, 138.6], [32.6, 120]],
+    f_adductors: [[44.6, 107.5], [49.7, 111.4], [49.5, 124], [47.7, 136], [46.4, 123]],
+    f_calves: [[37.2, 158.6], [41.2, 159.6], [45.6, 158.4], [46.6, 168], [45.2, 184], [44.1, 196.6], [40.7, 196.8], [38.6, 184.4], [36, 170.4]],
+    // back view
+    b_side_delts: [[30.4, 34], [27.6, 40], [25.7, 46.4], [22.6, 51.3], [21.4, 45], [24.5, 38]],
+    b_rear_delts: [[31.8, 35], [35.2, 37.2], [33.4, 42.3], [29.6, 48.2], [26.2, 51.6], [26, 46.4], [28.3, 39.6]],
+    b_upper_back: [[35.6, 38.6], [42.6, 44.8], [44.4, 56], [39.2, 58.4], [34.6, 54.4], [33.2, 45.6]],
+    b_lats: [[33.8, 56], [39.2, 59.2], [45, 57.6], [47.2, 66.4], [47.8, 78], [44.2, 87.6], [39.4, 91.6], [36.4, 82], [34.6, 68.4]],
+    b_obliques: [[38.6, 93.2], [44.3, 89.4], [45.2, 96.4], [37.2, 96.8]],
+    b_lower_back: [[46.6, 70.4], [49.5, 73.4], [49.5, 96.2], [46, 96.4], [45, 88.4], [46.3, 80]],
+    b_triceps: [[25.8, 52.2], [29.7, 49.2], [32.6, 56.2], [31.6, 66.4], [28.6, 73.2], [23.6, 73], [22.1, 63.4], [23.2, 56.4]],
+    b_forearms: [[22.2, 75.3], [27.8, 75.1], [28.3, 82], [25.9, 92], [23.2, 101], [18.7, 101], [18, 90.5], [19.6, 81.3]],
+    b_glutes: [[36.2, 98.4], [44, 97.6], [49.6, 99.4], [49.6, 115.6], [45.2, 120.8], [38.2, 120.2], [33.6, 112.4], [33.6, 104]],
+    b_hamstrings: [[33.6, 116.4], [38.2, 121.6], [45, 122], [46.2, 128], [46.2, 141.6], [44, 150], [39.6, 150.2], [36, 143.2], [33, 128.4]],
+    b_adductors: [[46.2, 122.6], [49.6, 118], [49.4, 128.6], [47.6, 138], [46.9, 130]],
+    b_calves: [[37, 157.4], [41.6, 156.8], [46.4, 158.4], [47.5, 168.4], [45.6, 180.4], [44, 196.6], [40.6, 196.8], [38.4, 182], [35.6, 167.6]],
+  };
+  // neutral parts (not muscles)
+  const NEU = {
+    hand: [[18.4, 102.4], [23.4, 102.4], [24, 108], [22, 114], [18.6, 113.6], [17.2, 108]],
+    knee: [[37.4, 151.6], [42, 153], [45.8, 150.6], [46, 156.6], [41.6, 158.4], [37.2, 157]],
+    foot: [[40.4, 198.4], [44.4, 198.4], [46, 205.4], [44.4, 210], [38.4, 209.6], [38.6, 204]],
+    f_hip: [[35.2, 92.4], [42.2, 90], [49.9, 97], [49.9, 111], [41.8, 103.6], [34, 100.2]],
+  };
+  const ORDER_F = ["f_hip", "f_traps", "f_side_delts", "f_front_delts", "f_chest", "f_biceps", "f_forearms", "hand", "f_obliques", "f_abs", "f_quads", "f_adductors", "knee", "f_calves", "foot"];
+  const ORDER_B = ["b_side_delts", "b_rear_delts", "b_upper_back", "b_lats", "b_obliques", "b_lower_back", "b_triceps", "b_forearms", "hand", "b_glutes", "b_hamstrings", "b_adductors", "knee", "b_calves", "foot"];
+  const n1 = v => Math.round(v * 10) / 10;
+  function curve(pts) { // closed Catmull-Rom → cubic Bézier
+    const n = pts.length; let d = "M" + n1(pts[0][0]) + " " + n1(pts[0][1]);
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n], k = 1 / 6 * 0.9;
+      d += "C" + n1(p1[0] + (p2[0] - p0[0]) * k) + " " + n1(p1[1] + (p2[1] - p0[1]) * k) + " " + n1(p2[0] - (p3[0] - p1[0]) * k) + " " + n1(p2[1] - (p3[1] - p1[1]) * k) + " " + n1(p2[0]) + " " + n1(p2[1]);
+    }
+    return d + "Z";
+  }
+  const mir = pts => pts.map(p => [100 - p[0], p[1]]).reverse();
+  const both = pts => curve(pts) + curve(mir(pts));
+  // traps on the back: one symmetric diamond
+  const B_TRAPS = curve([[45, 24], [55, 24], [56.4, 30], [67.4, 34.6], [57.4, 44.2], [53.2, 63.6], [50, 69.6], [46.8, 63.6], [42.6, 44.2], [32.6, 34.6], [43.6, 30]]);
+  const HEAD = '<ellipse cx="50" cy="13.6" rx="9.2" ry="11.6"/><path d="M45 23h10v8.6H45z"/>';
+  const ABS_LINES = '<path class="mm-ln" d="M50 57v36.5M44.4 66.4h11.2M44.2 76h11.6M44.4 85.4h11.2"/>';
+  const BACK_LINES = '<path class="mm-ln" d="M50 70v26"/>';
+  let cache = null;
+  function build() {
+    const shape = (key, x) => { const id = key.replace(/^[fb]_/, ""), d = key === "b_traps" ? B_TRAPS : both((F[key] || NEU[key])); return F[key] || key === "b_traps" ? '<path data-m="' + id + '" d="' + d + '"/>' : '<path class="mm-n" d="' + d + '"/>'; };
+    const front = '<g class="mm-n">' + HEAD + "</g>" + ORDER_F.map(k => shape(k)).join("") + ABS_LINES;
+    const back = '<g transform="translate(110 0)"><g class="mm-n">' + HEAD + "</g>" + shape("b_traps") + ORDER_B.map(k => shape(k)).join("") + BACK_LINES + "</g>";
+    cache = { front, back };
+  }
+  /* fills: { muscleId: "p" | "s" | 1 | 2 | 3 } → SVG string. */
+  function svg(fills, o) {
+    o = o || {}; if (!cache) build(); fills = fills || {};
+    const paint = html => html.replace(/data-m="(\w+)"/g, (m, id) => fills[id] ? m + ' class="mm-' + fills[id] + '"' : m);
+    return '<svg class="mm' + (o.cls ? " " + o.cls : "") + '" viewBox="0 0 210 215"' + (o.h ? ' style="height:' + o.h + 'px"' : "") + ' role="img" aria-label="' + esc(o.label || "Muscle map") + '">' + paint(cache.front + cache.back) + "</svg>";
+  }
+  return { svg };
+})();
+const mName = id => { const m = (P.muscleMap || []).find(x => x[0] === id); return m ? m[1] : id; };
+function exFills(ex) { const f = {}; (ex.secondary || []).forEach(m => f[m] = "s"); (ex.primary || []).forEach(m => f[m] = "p"); return f; }
+function exMap(ex, h, cls) { return MM.svg(exFills(ex), { h, cls, label: "Primary: " + (ex.primary || []).map(mName).join(", ") + (ex.secondary && ex.secondary.length ? ". Secondary: " + ex.secondary.map(mName).join(", ") : "") }); }
+/* Working sets per muscle: primary counts 1, secondary ½. */
+function muscleSets(sessions) {
+  const c = {};
+  sessions.forEach(s => (s.exercises || []).forEach(e => { const ex = EX(e.ex); if (!ex) return; const n = (e.sets || []).filter(x => !x.warm).length; if (!n) return; (ex.primary || []).forEach(m => c[m] = (c[m] || 0) + n); (ex.secondary || []).forEach(m => c[m] = (c[m] || 0) + n * 0.5); }));
+  return c;
+}
+/* Single-hue ramp. bins = [low, mid, high] lower bounds. */
+function heatFills(c, bins) { const f = {}; Object.keys(c).forEach(m => { const v = c[m]; f[m] = v >= bins[2] ? 3 : v >= bins[1] ? 2 : v > 0 ? 1 : 0; }); return f; }
+function heatLegend(lbl) { return '<div class="legend mm-lg"><span><i class="sq" style="background:var(--mm-1)"></i>' + lbl[0] + '</span><span><i class="sq" style="background:var(--mm-2)"></i>' + lbl[1] + '</span><span><i class="sq" style="background:var(--pri)"></i>' + lbl[2] + "</span></div>"; }
+const MM_LEGEND = '<div class="legend mm-lg"><span><i class="sq" style="background:var(--pri)"></i>Primary</span><span><i class="sq" style="background:var(--mm-sec)"></i>Secondary</span></div>';
 
 /* ---------- program logic ---------- */
 const EX = id => (P && P.exercises[id]) || null;
@@ -304,7 +433,7 @@ function render() {
 /* ---------- Today ---------- */
 function exList(key, date) {
   const d = sessDef(key); if (!d || !d.exercises) return "";
-  return '<div class="list">' + d.exercises.map(id => { const ex = EX(id), rg = rangeFor(ex, date); return '<button class="li" data-info="' + id + '"><span class="ico t' + ex.tier + '">' + ic(ex.icon) + '</span><span class="sp"><span class="t">' + esc(ex.name) + '</span><br><span class="s">' + ex.sets + " × " + rgTxt(ex, rg) + (rg && rg.rir != null ? " · RIR " + rg.rir : "") + " · Tier " + ex.tier + '</span></span><span class="chev">›</span></button>'; }).join("") + "</div>";
+  return '<div class="list">' + d.exercises.map(id => { const ex = EX(id), rg = rangeFor(ex, date); return '<button class="li" data-info="' + id + '"><span class="mms">' + exMap(ex, 52) + '</span><span class="sp"><span class="t">' + esc(ex.name) + '</span><br><span class="s">' + ex.sets + " × " + rgTxt(ex, rg) + (rg && rg.rir != null ? " · RIR " + rg.rir : "") + " · Tier " + ex.tier + '</span></span><span class="chev">›</span></button>'; }).join("") + "</div>";
 }
 function sessionTitle(s) { if (s.type === "run") return (P.runTypes[s.runType] || "Run") + " run"; if (s.type === "hyrox") return "HYROX circuit"; return s.title || "Workout"; }
 function sessionSub(s) {
@@ -383,11 +512,16 @@ function pickSession() {
   });
 }
 function exInfo(id) {
-  const ex = EX(id), rg = rangeFor(ex, today());
+  const ex = EX(id), rg = rangeFor(ex, today()), dm = P.demo && P.demo[id], L = P.demoLicense || {};
   const q = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ex.name.replace(/\(.*?\)/g, "") + " proper form");
-  sheet('<div class="row"><span class="ico t' + ex.tier + '">' + ic(ex.icon) + '</span><h2 class="sp">' + esc(ex.name) + '</h2></div><p><span class="pill">Tier ' + ex.tier + '</span> <span class="pill">' + ex.sets + " × " + rgTxt(ex, rg) + '</span> <span class="pill">Rest ' + fdur(restFor(ex)) + "</span>" + (rg && rg.rir != null ? ' <span class="pill">RIR ' + rg.rir + "</span>" : "") + (ex.test ? ' <span class="pill warn">Test</span>' : "") + "</p>" +
+  const ml = (k, arr) => arr && arr.length ? '<div class="kv"><span>' + k + "</span><span>" + esc(arr.map(mName).join(", ")) + "</span></div>" : "";
+  sheet('<div class="row"><span class="ico t' + ex.tier + '">' + ic(ex.icon) + '</span><h2 class="sp">' + esc(ex.name) + '</h2></div>' +
+    '<div class="mm-big">' + exMap(ex, 0, "lg") + '<div class="mm-cap"><span>Front</span><span>Back</span></div></div>' + MM_LEGEND +
+    '<div style="margin:6px 0 10px">' + ml("Primary", ex.primary) + ml("Secondary", ex.secondary) + "</div>" +
+    '<p><span class="pill">Tier ' + ex.tier + '</span> <span class="pill">' + ex.sets + " × " + rgTxt(ex, rg) + '</span> <span class="pill">Rest ' + fdur(restFor(ex)) + "</span>" + (rg && rg.rir != null ? ' <span class="pill">RIR ' + rg.rir + "</span>" : "") + (ex.test ? ' <span class="pill warn">Test</span>' : "") + "</p>" +
     (ex.note ? '<p class="note">' + esc(ex.note) + "</p>" : "") + '<h3 style="margin-top:8px">How to</h3><ol class="cues">' + ex.cues.map(c => "<li>" + esc(c) + "</li>").join("") + "</ol>" +
-    '<p class="small mut">Start weight: ' + esc(fmtLoad(ex, ex.start)) + " · Muscles: " + esc(ex.muscles.join(", ")) + '</p><a class="btn block" href="' + esc(q) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
+    (dm ? '<figure class="demo"><img src="' + esc(dm.img) + '" width="' + dm.w + '" height="' + dm.h + '" alt="' + esc(ex.name) + ': start and end position" loading="lazy" decoding="async"><figcaption>Illustration: ' + esc(dm.author) + ', via <a href="' + esc(dm.src) + '" target="_blank" rel="noopener">' + esc(L.via || "wger.de") + '</a> · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">' + esc(L.name) + "</a>. " + esc(L.note || "") + "</figcaption></figure>" : "") +
+    '<p class="small mut">Start weight: ' + esc(fmtLoad(ex, ex.start)) + '</p><a class="btn block" href="' + esc(q) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
 }
 
 /* ---------- More / Program ---------- */
@@ -457,7 +591,7 @@ function exCard(e, i) {
   const ex = EX(e.ex), L = hasLoad(ex), m = measure(ex), rg = e.rg;
   const working = e.sets.filter(s => !s.warm), allDone = working.length && working.every(s => s.done);
   let h = '<div class="ex' + (allDone ? " alldone" : "") + '" id="ex-' + i + '" data-i="' + i + '">';
-  h += '<div class="ex-h"><span class="ico t' + ex.tier + '">' + ic(ex.icon) + '</span><div class="sp"><div class="nm">' + esc(ex.name) + '</div><div class="tg">Tier ' + ex.tier + " · " + ex.sets + " × " + rgTxt(ex, rg) + (rg && rg.rir != null ? " · RIR " + rg.rir : "") + " · rest " + fdur(restFor(ex)) + (e.swappedFrom ? " · swapped" : "") + '</div></div><button class="ibtn" data-a="info" aria-label="How to">' + ic("info", 22) + '</button><button class="ibtn" data-a="menu" aria-label="More">⋯</button></div>';
+  h += '<div class="ex-h"><button class="mmb" data-a="info" aria-label="Muscles and how-to for ' + esc(ex.name) + '">' + exMap(ex, 72) + '</button><div class="sp"><div class="nm">' + esc(ex.name) + (e.pr ? ' <span class="prb' + (e.prAt && Date.now() - e.prAt < 1500 ? " pop" : "") + '">' + ic("trophy", 13) + "PR</span>" : "") + '</div><div class="tg">Tier ' + ex.tier + " · " + ex.sets + " × " + rgTxt(ex, rg) + (rg && rg.rir != null ? " · RIR " + rg.rir : "") + " · rest " + fdur(restFor(ex)) + (e.swappedFrom ? " · swapped" : "") + '</div></div><button class="ibtn" data-a="info" aria-label="How to">' + ic("info", 22) + '</button><button class="ibtn" data-a="menu" aria-label="More">⋯</button></div>';
   h += '<div class="sugg ' + (e.sg.cls || "") + '">' + (e.sg.last ? '<span class="mut">' + esc(e.sg.last) + "</span><br>→ " : "") + e.sg.text + "</div>";
   if (ex.note) h += '<div class="tiny mut" style="margin:0 2px 4px">' + esc(ex.note) + "</div>";
   h += '<table class="sets"><thead><tr><th style="width:44px">Set</th>' + (L ? "<th>" + esc(loadLbl(ex)) + "</th>" : "") + "<th>" + (m === "s" ? "Sec" : m === "m" ? "Metres" : "Reps") + '</th><th style="width:54px">RIR</th><th style="width:48px"></th></tr></thead><tbody>';
@@ -520,7 +654,19 @@ function tickSet(i, j) {
     if (s.r == null) { if (s.pr == null) { s.done = false; toast("Enter reps first"); rerenderCard(i); return; } s.r = s.pr; }
     if (!S.active.editing) { const sec = s.warm ? Math.min(S.settings.warmRest || 60, restFor(ex)) : restFor(ex); S.active.rest = { start: now(), end: now() + sec * 1000, total: sec, label: (s.warm ? "Warm-up · " : "") + ex.name, beeped: false }; }
   }
+  const pr = livePRs(e, j);
+  sfx(s.done ? "tick" : "untick");
+  if (pr.fresh && !S.active.editing) { e.prAt = Date.now(); setTimeout(() => fx("pr"), 120); }
   save(); rerenderCard(i); updateRestBar();
+}
+/* PRs of this exercise so far in the active workout; `fresh` = the set just ticked created a new one. */
+function livePRs(e, j) {
+  const A = S.active, mk = skip => computePRs({ id: A.id, date: A.date, start: A.start, exercises: [{ ex: e.ex, sets: e.sets.filter((x, k) => x.done && k !== skip).map(x => ({ w: x.w || 0, r: x.r, warm: !!x.warm })) }] });
+  const after = mk(-1), s = e.sets[j];
+  e.pr = after.length;
+  if (!s || !s.done || s.warm) return { fresh: false };
+  const before = mk(j);
+  return { fresh: after.some(p => !before.some(b => b.kind === p.kind && b.text === p.text)) };
 }
 function setMenu(i, j) {
   const e = S.active.exercises[i], s = e.sets[j];
@@ -556,7 +702,8 @@ function updateRestBar() {
   if (VIEW !== "workout" || !A || !A.rest) { bar.classList.add("hide"); return; }
   const R = A.rest, left = (R.end - now()) / 1000;
   if (left < -20) { A.rest = null; save(); bar.classList.add("hide"); return; }
-  if (left <= 0 && !R.beeped) { R.beeped = true; save(); beep(3); }
+  if (left > 0 && left <= 3.05) { const c = Math.ceil(left); if (R.cd !== c) { R.cd = c; if (left > c - 0.6) sfx("count"); } }
+  if (left <= 0 && !R.beeped) { R.beeped = true; save(); if (left > -3) fx("restEnd"); }
   bar.classList.remove("hide"); bar.classList.toggle("over", left <= 0);
   const pct = clamp((1 - left / R.total) * 100, 0, 100);
   if (!bar.firstChild) {
@@ -571,6 +718,7 @@ function updateRestBar() {
   $("#rS").textContent = left > 0 ? "Skip" : "OK";
 }
 function sessVolume(s) { let v = 0, n = 0; (s.exercises || []).forEach(e => { const ex = EX(e.ex); e.sets.forEach(x => { if (x.warm) return; n++; if (ex && (ex.unit === "kg" || ex.unit === "+kg")) v += (x.w || 0) * (x.r || 0); }); }); return { v, n }; }
+let JUSTFIN = null;
 function finishWorkout() {
   const A = S.active; let undone = 0, done = 0;
   A.exercises.forEach(e => e.sets.forEach(s => { if (s.done) done++; else if (s.w != null || s.r != null || !s.warm) undone++; }));
@@ -583,10 +731,10 @@ function finishWorkout() {
     sess.prs = computePRs(sess);
     const ix = S.sessions.findIndex(s => s.id === sess.id);
     if (ix >= 0) S.sessions[ix] = sess; else S.sessions.push(sess);
-    S.active = null; save(true);
+    S.active = null; save(true); JUSTFIN = sess.id;
     $("#restbar").classList.add("hide");
     go("summary/" + sess.id);
-    if (!A.editing && sess.prs.length) beep(1);
+    if (!A.editing) { fx("done"); if (sess.prs.length) setTimeout(() => fx("pr"), 650); }
   };
   if (undone) confirmSheet("Finish workout?", undone + " set" + (undone > 1 ? "s" : "") + " not ticked will be left out.", A.editing ? "Save" : "Finish", doIt); else doIt();
 }
@@ -618,11 +766,14 @@ function rSummary(el) {
   const s = liveSessions().find(x => x.id === ARG);
   if (!s) { el.innerHTML = '<div class="card"><p>Session not found.</p><a class="btn" href="#history">History</a></div>'; return; }
   let h = '<div class="card hero"><div class="kicker ' + (s.type === "run" ? "sec" : s.type === "hyrox" ? "ok" : "pri") + '">' + fdate(s.date, true) + (s.start ? " · " + new Date(s.start).toTimeString().slice(0, 5) : "") + "</div><h2>" + esc(sessionTitle(s)) + "</h2>" + (s.imported ? '<span class="pill">Imported history</span> ' : "") + (s.source === "manual" ? '<span class="pill">Added manually</span> ' : "") + (s.source === "gps" ? '<span class="pill">GPS</span> ' : "");
+  const isNew = ARG === JUSTFIN; JUSTFIN = null;
   if (s.type === "gym") {
     const vo = sessVolume(s);
     h += tiles([[s.durS == null ? "–" : s.durS < 60 ? "<1 min" : Math.round(s.durS / 60) + " min", "Duration"], [vo.n, "Working sets"], [vo.v ? (dispW(vo.v) >= 10000 ? (Math.round(vo.v / 100) / 10) + "k" : dispW(vo.v)) : "–", "Volume " + wu()]]) + "</div>";
     if (sessPain(s)) h += painCard("Pain logged in this session");
-    h += '<div class="card"><h3>' + ic("trophy", 18) + " Personal records</h3>" + ((s.prs || []).length ? s.prs.map(p => '<div class="pr"><span class="tro">' + ic("trophy", 18) + "</span><span>" + esc(p.text) + "</span></div>").join("") : '<p class="mut small">No new PRs this time' + (s.imported ? " (imported sessions are the baseline)" : "") + ".</p>") + "</div>";
+    h += '<div class="card"><h3>' + ic("trophy", 18) + " Personal records</h3>" + ((s.prs || []).length ? s.prs.map(p => '<div class="pr' + (isNew ? " pop" : "") + '"><span class="tro">' + ic("trophy", 18) + "</span><span>" + esc(p.text) + "</span></div>").join("") : '<p class="mut small">No new PRs this time' + (s.imported ? " (imported sessions are the baseline)" : "") + ".</p>") + "</div>";
+    const mc = muscleSets([s]), mk = Object.keys(mc).filter(m => mc[m] > 0).sort((a, b) => mc[b] - mc[a]);
+    h += '<div class="card" id="musToday"><h3>Muscles trained ' + (s.date === today() ? "today" : "this session") + "</h3>" + (mk.length ? '<div class="mm-big">' + MM.svg(heatFills(mc, [1, 2, 4]), { cls: "lg", label: "Muscles trained: " + mk.map(m => mName(m) + " " + mc[m] + " sets").join(", ") }) + '<div class="mm-cap"><span>Front</span><span>Back</span></div></div>' + heatLegend(["under 2 sets", "2–3", "4+"]) + '<p class="small mut" style="margin-top:8px">' + esc(mk.map(m => mName(m) + " " + mc[m]).join(" · ")) + '</p><p class="tiny mut">Working sets; secondary muscles count ½.</p>' : '<p class="small mut">No working sets logged.</p>') + "</div>";
     h += '<div class="card"><h3>Exercises</h3>' + s.exercises.map(e => {
       const ex = EX(e.ex); if (!ex) return "";
       const ws = e.sets.filter(x => !x.warm), wm = e.sets.filter(x => x.warm);
@@ -659,7 +810,7 @@ function startRun(type) {
   if (!("geolocation" in navigator)) { toast("GPS not available on this device"); return; }
   const t = Date.now();
   S.run = { id: uid("r"), runType: type, date: today(), start: t, segs: [{ a: t }], pts: [], dist: 0, splits: [], laps: [], last: null, gps: null, rej: 0, paused: false, ph: type === "intervals" ? { i: 0, t0: 0, d0: 0 } : null };
-  save(); watchOn(); wakeOn(); beep(1); render();
+  save(); watchOn(); wakeOn(); fx("runStart"); render();
 }
 function watchOn() {
   if (WATCH != null || !S.run) return;
@@ -681,7 +832,7 @@ function onPos(p) {
     if (d / dt > 8) { R.rej++; liveTick(); return; } // faster than 8 m/s = GPS jump
     if (d < 2) return; // jitter while standing
     const e0 = runElapsed(L.t), e1 = runElapsed(t), b0 = R.dist; R.dist += d;
-    while (R.dist >= (R.splits.length + 1) * 1000) { const f = ((R.splits.length + 1) * 1000 - b0) / d; R.splits.push(Math.round(e0 + (e1 - e0) * f)); beep(1); }
+    while (R.dist >= (R.splits.length + 1) * 1000) { const f = ((R.splits.length + 1) * 1000 - b0) / d; R.splits.push(Math.round(e0 + (e1 - e0) * f)); kmSplit(); }
   }
   R.pts.push([+c.latitude.toFixed(6), +c.longitude.toFixed(6), t, seg]); R.last = { lat: c.latitude, lng: c.longitude, t, seg };
   if (Date.now() - lastRunSave > 4000) { lastRunSave = Date.now(); save(); }
@@ -691,11 +842,24 @@ function ivlAdvance(manual) {
   const R = S.run, ph = ivlPhases(); if (!R || !R.ph || R.ph.i >= ph.length) return;
   const cur = ph[R.ph.i], el = runElapsed();
   if (cur.k === "work") R.laps.push({ rep: cur.rep, s: Math.round(el - R.ph.t0), m: Math.round(R.dist - R.ph.d0) });
-  R.ph = { i: R.ph.i + 1, t0: el, d0: R.dist }; beep(2); save(); liveTick();
+  R.ph = { i: R.ph.i + 1, t0: el, d0: R.dist }; save(); ivlCue(ph[R.ph.i]); liveTick();
+}
+/* Sound + voice for each km split and interval phase. */
+function kmSplit() {
+  const R = S.run, n = R.splits.length, sp = R.splits[n - 1] - (n > 1 ? R.splits[n - 2] : 0);
+  fx("split");
+  say("Kilometre " + n + ". Pace " + spokenDur(sp) + ". Time " + spokenDur(R.splits[n - 1]) + ".");
+}
+function ivlCue(nx) {
+  if (!nx) { fx("done"); say("Intervals done. Cool-down complete."); return; }
+  if (nx.k === "work") { fx("go"); say("Rep " + nx.rep + " of " + P.intervals.reps + ", go"); }
+  else if (nx.k === "rest") { fx("recover"); say("Recover, " + spokenDur(nx.dur)); }
+  else { fx("recover"); say(nx.name + ", " + spokenDur(nx.dur)); }
 }
 function ivlCheck() {
   const R = S.run; if (!R || !R.ph || R.paused) return; const ph = ivlPhases(); if (R.ph.i >= ph.length) return;
   const cur = ph[R.ph.i], el = runElapsed();
+  if (cur.dur) { const left = cur.dur - (el - R.ph.t0), c = Math.ceil(left); if (left > 0 && c <= 3 && R.ph.cd !== c) { R.ph.cd = c; sfx("count"); } }
   if (cur.dur && el - R.ph.t0 >= cur.dur) ivlAdvance(); else if (cur.k === "work" && R.dist - R.ph.d0 >= cur.m) ivlAdvance();
 }
 function ivlHTML() {
@@ -780,7 +944,7 @@ function rRun(el) {
   mapMount($("#mapHold"));
   ctr.classList.remove("hide");
   ctr.innerHTML = '<button class="btn" id="rPause">' + (R.paused ? "Resume" : "Pause") + '</button><button class="btn sec" id="rStop">Stop</button>';
-  $("#rPause").onclick = () => { const t = Date.now(); if (R.paused) { R.segs.push({ a: t }); R.paused = false; wakeOn(); } else { R.segs[R.segs.length - 1].b = t; R.paused = true; } save(); render(); };
+  $("#rPause").onclick = () => { const t = Date.now(); if (R.paused) { R.segs.push({ a: t }); R.paused = false; wakeOn(); fx("runResume"); } else { R.segs[R.segs.length - 1].b = t; R.paused = true; fx("runPause"); } save(); render(); };
   $("#rStop").onclick = stopRun;
   liveTick();
 }
@@ -794,7 +958,7 @@ function stopRun() {
       if (R.ph) { const ph = ivlPhases(); if (R.ph.i < ph.length && ph[R.ph.i].k === "work" && R.dist - R.ph.d0 > 50) R.laps.push({ rep: ph[R.ph.i].rep, s: Math.round(runElapsed(t) - R.ph.t0), m: Math.round(R.dist - R.ph.d0) }); }
       let pts = R.pts; if (pts.length > 3000) { const k = Math.ceil(pts.length / 3000); pts = pts.filter((p, i) => i % k === 0 || i === pts.length - 1); }
       const s = { id: R.id, type: "run", runType: R.runType, date: R.date, start: R.start, durS: Math.round(runElapsed(t)), distM: Math.round(R.dist), splits: R.splits, laps: R.laps, points: pts, source: "gps", notes: $("#rNotes").value.trim(), pain: $("#rPain").checked, updated: now() };
-      closeSheet(); watchOff(); wakeOff(); S.run = null; S.sessions.push(s); save(true); go("summary/" + s.id);
+      closeSheet(); watchOff(); wakeOff(); S.run = null; S.sessions.push(s); save(true); fx("runStop"); go("summary/" + s.id);
     };
   });
 }
@@ -839,7 +1003,7 @@ function rHyrox(el) {
     el.innerHTML = h;
     el.querySelectorAll("#hxR button").forEach(b => b.onclick = () => { X.target = +b.dataset.n; save(); render(); });
     el.querySelectorAll("[data-st]").forEach(s => s.onchange = () => { X.swaps[s.dataset.st] = s.value; save(); });
-    $("#hxGo").onclick = () => { const t = Date.now(); Object.assign(X, { started: true, date: today(), start: t, rounds: [], cur: { t0: t, checks: st.map(() => false) }, restEnd: null }); save(); beep(1); render(); };
+    $("#hxGo").onclick = () => { const t = Date.now(); Object.assign(X, { started: true, date: today(), start: t, rounds: [], cur: { t0: t, checks: st.map(() => false) }, restEnd: null }); save(); fx("go"); render(); };
     bindCommon(el);
     return;
   }
@@ -853,8 +1017,8 @@ function rHyrox(el) {
   ctr.classList.remove("hide");
   if (H.cur) ctr.innerHTML = '<button class="btn ok" id="hxEnd">Finish round ' + n + "</button>";
   else ctr.innerHTML = '<button class="btn' + (H.rounds.length >= H.target ? "" : " ok") + '" id="hxNext">Start round ' + (H.rounds.length + 1) + '</button><button class="btn' + (H.rounds.length >= H.target ? " ok" : "") + '" id="hxFin">Finish</button>';
-  const e1 = $("#hxEnd"); if (e1) e1.onclick = () => { const t = Date.now(); H.rounds.push({ s: Math.round((t - H.cur.t0) / 1000), checks: H.cur.checks }); H.cur = null; H.restEnd = t + P.hyrox.restS * 1000; H.restBeeped = false; save(); beep(1); render(); };
-  const e2 = $("#hxNext"); if (e2) e2.onclick = () => { H.cur = { t0: Date.now(), checks: st.map(() => false) }; H.restEnd = null; save(); render(); };
+  const e1 = $("#hxEnd"); if (e1) e1.onclick = () => { const t = Date.now(); H.rounds.push({ s: Math.round((t - H.cur.t0) / 1000), checks: H.cur.checks }); H.cur = null; H.restEnd = t + P.hyrox.restS * 1000; H.restBeeped = false; save(); fx("roundEnd"); render(); };
+  const e2 = $("#hxNext"); if (e2) e2.onclick = () => { H.cur = { t0: Date.now(), checks: st.map(() => false) }; H.restEnd = null; save(); fx("go"); render(); };
   const e3 = $("#hxFin"); if (e3) e3.onclick = finishHyrox;
   hxTick();
 }
@@ -863,7 +1027,7 @@ function hxTick() {
   const m = $("#hxMain"), t = $("#hxTot"); if (!m) return;
   t.textContent = fdur(hxElapsed());
   if (H.cur) m.textContent = fdur((Date.now() - H.cur.t0) / 1000);
-  else if (H.restEnd) { const left = (H.restEnd - Date.now()) / 1000; m.textContent = left > 0 ? fdur(Math.ceil(left)) : "Go!"; m.style.color = left > 0 ? "" : "var(--ok)"; if (left <= 0 && !H.restBeeped) { H.restBeeped = true; save(); beep(3); } }
+  else if (H.restEnd) { const left = (H.restEnd - Date.now()) / 1000; m.textContent = left > 0 ? fdur(Math.ceil(left)) : "Go!"; m.style.color = left > 0 ? "" : "var(--ok)"; if (left > 0 && left <= 3.05) { const c = Math.ceil(left); if (H.cd !== c) { H.cd = c; if (left > c - 0.6) sfx("count"); } } if (left <= 0 && !H.restBeeped) { H.restBeeped = true; save(); if (left > -3) fx("restEnd"); } }
 }
 function finishHyrox() {
   const H = S.hx;
@@ -872,7 +1036,7 @@ function finishHyrox() {
     $("#hxDis").onclick = () => { closeSheet(); confirmSheet("Discard this circuit?", "Round times will be deleted.", "Discard", () => { S.hx = null; save(); render(); }, true); };
     $("#hxSave").onclick = () => {
       const s = { id: H.id, type: "hyrox", date: H.date, start: H.start, rounds: H.rounds, workS: H.rounds.reduce((a, r) => a + r.s, 0), totalS: Math.round(hxElapsed()), swaps: H.swaps, stations: P.hyrox.stations.map(x => stationName(x, H.swaps)), notes: $("#hxNotes").value.trim(), pain: $("#hxPain").checked, updated: now() };
-      closeSheet(); S.hx = null; S.sessions.push(s); save(true); go("summary/" + s.id);
+      closeSheet(); S.hx = null; S.sessions.push(s); save(true); fx("done"); go("summary/" + s.id);
     };
   });
 }
@@ -974,12 +1138,13 @@ let WOFF = 0, E1 = "bench";
 function rStats(el) {
   const t = today(), mon0 = monday(t), all = sortedSessions();
   // 1. sets per muscle group
-  const wm = addD(mon0, -7 * WOFF), we = addD(wm, 6), cnt = {};
-  all.filter(s => s.type === "gym" && s.date >= wm && s.date <= we).forEach(s => s.exercises.forEach(e => { const ex = EX(e.ex); if (!ex) return; const n = e.sets.filter(x => !x.warm).length; ex.muscles.forEach((mu, k) => { cnt[mu] = (cnt[mu] || 0) + n * (k === 0 ? 1 : 0.5); }); }));
-  const groups = P.muscleGroups.filter(g => ["core", "grip"].indexOf(g) < 0 || cnt[g]);
+  const wm = addD(mon0, -7 * WOFF), we = addD(wm, 6);
+  const cnt = muscleSets(all.filter(s => s.type === "gym" && s.date >= wm && s.date <= we));
+  const groups = P.muscleMap.map(m => m[0]), gl = g => mName(g);
   const mx = Math.max.apply(null, groups.map(g => cnt[g] || 0).concat([1]));
   let h = '<div class="card"><div class="row"><h3 class="sp">Sets per muscle group</h3><button class="ibtn" id="wPrev" aria-label="Previous week">‹</button><button class="ibtn" id="wNext" aria-label="Next week"' + (WOFF === 0 ? " disabled" : "") + '>›</button></div><p class="small mut">Week of ' + fshort(wm) + " · working sets (secondary muscles count ½)</p>";
-  h += '<div class="chart" id="ch-mus">' + groups.map((g, i) => '<button class="hbar" data-tip="' + esc(g + ": " + (cnt[g] || 0) + " sets") + '" data-ch="mus" data-i="' + i + '"><span class="n">' + esc(g) + '</span><span class="tr"><i style="width:' + ((cnt[g] || 0) / mx * 100) + '%"></i></span><span class="v">' + (cnt[g] || 0) + "</span></button>").join("") + '<div class="readout" id="ro-mus"></div><button class="btn sm ghost" data-tbl="mus" style="padding:0;min-height:36px;color:var(--pri)">Show as table</button><div class="tbl-t hide" id="tbl-mus">' + tableHTML(["Muscle", "Sets"], groups.map(g => [g, cnt[g] || 0])) + "</div></div></div>";
+  h += '<div class="mm-big" id="mmWeek">' + MM.svg(heatFills(cnt, [1, 5, 10]), { cls: "lg", label: "Weekly sets per muscle: " + groups.filter(g => cnt[g]).map(g => gl(g) + " " + cnt[g]).join(", ") }) + '<div class="mm-cap"><span>Front</span><span>Back</span></div></div>' + heatLegend(["1–4 sets", "5–9", "10+"]) + '<div style="height:12px"></div>';
+  h += '<div class="chart" id="ch-mus">' + groups.map((g, i) => '<button class="hbar" data-tip="' + esc(gl(g) + ": " + (cnt[g] || 0) + " sets") + '" data-ch="mus" data-i="' + i + '"><span class="n">' + esc(gl(g)) + '</span><span class="tr"><i style="width:' + ((cnt[g] || 0) / mx * 100) + '%"></i></span><span class="v">' + (cnt[g] || 0) + "</span></button>").join("") + '<div class="readout" id="ro-mus"></div><button class="btn sm ghost" data-tbl="mus" style="padding:0;min-height:36px;color:var(--pri)">Show as table</button><div class="tbl-t hide" id="tbl-mus">' + tableHTML(["Muscle", "Sets"], groups.map(g => [gl(g), cnt[g] || 0])) + "</div></div></div>";
   // 2. e1RM
   const lift = EX(E1), pts = [];
   all.filter(s => s.type === "gym").forEach(s => s.exercises.forEach(e => { if (e.ex !== E1) return; let best = 0, bs = null; e.sets.filter(x => !x.warm).forEach(x => { const v = e1rm(lift, x, s.date) || 0; if (v > best) { best = v; bs = x; } }); if (best) pts.push({ x: s.date, v: wu() === "lb" ? best * LB : best, tip: fdate(s.date) + ": " + dispW(best) + " " + wu() + " est. 1RM (from " + fmtSet(lift, bs) + ")" }); }));
@@ -1032,7 +1197,14 @@ function exportObj() { return { app: "training", schema: SCHEMA, exportedAt: new
 function rSettings(el) {
   const st = Sync.status();
   let h = '<div class="card"><h3>Rest timer</h3><p class="small mut">Leave empty to use the program values (per exercise: 2:30–3:00 main lifts, 1:30–2:00 others, 1:00 small isolation).</p><div class="stats3" style="margin-top:10px">' + [1, 2, 3].map(k => '<label class="f"><span>Tier ' + k + " (s)</span><input class=\"inp\" inputmode=\"numeric\" data-rest=\"" + k + '" value="' + esc(S.settings.rest[k]) + '" placeholder="auto"></label>').join("") + '</div><label class="f"><span>Warm-up sets rest (s)</span><input class="inp" inputmode="numeric" id="sWarm" value="' + esc(S.settings.warmRest) + '"></label>';
-  h += '<div class="toggle"><span>Sound when rest ends</span><input type="checkbox" class="sw" id="sSnd"' + (S.settings.sound ? " checked" : "") + '></div><div class="toggle"><span>Vibration (where supported)</span><input type="checkbox" class="sw" id="sVib"' + (S.settings.vibrate ? " checked" : "") + '></div><p class="tiny mut">iPhone: sound needs the ring/silent switch on and the app open; iOS web apps can\'t vibrate or alert while the screen is locked. The countdown is based on the clock, so it is correct when you come back.</p></div>';
+  h += '<p class="tiny mut">The countdown is based on the clock, so it is correct when you come back after locking the screen.</p></div>';
+  const vol = S.settings.vol == null ? 80 : S.settings.vol;
+  h += '<div class="card" id="sSound"><h3>Sound &amp; voice</h3><div class="toggle"><span>Sound effects<br><span class="small mut">Set ticks, rest timer, PRs, runs, HYROX</span></span><input type="checkbox" class="sw" id="sSnd"' + (S.settings.sound ? " checked" : "") + '></div>' +
+    '<label class="toggle" style="gap:14px"><span>Volume</span><input type="range" id="sVol" min="0" max="100" step="5" value="' + vol + '" class="sp" aria-label="Effects volume"' + (S.settings.sound ? "" : " disabled") + '><span class="num small" id="sVolV" style="width:40px;text-align:right">' + vol + '%</span></label>' +
+    '<div class="toggle"><span>Voice announcements<br><span class="small mut">Each km on runs, every rep in intervals</span></span><input type="checkbox" class="sw" id="sVoice"' + (S.settings.voice ? " checked" : "") + '></div>' +
+    '<div class="toggle"><span>Vibration (where supported)</span><input type="checkbox" class="sw" id="sVib"' + (S.settings.vibrate ? " checked" : "") + '></div>' +
+    '<div class="kicker" style="margin-top:12px">Test sounds</div><div class="chips wrap" id="sTest" style="margin-top:8px;overflow:visible">' + [["tick", "Set ✓"], ["restEnd", "Rest over"], ["count", "3-2-1"], ["pr", "PR"], ["done", "Finished"], ["split", "Km split"], ["runStart", "Run start"], ["runPause", "Pause"], ["runResume", "Resume"], ["runStop", "Stop"], ["go", "Interval go"], ["recover", "Recover"], ["voice", "Voice"]].map(t => '<button class="chip" data-snd="' + t[0] + '">' + t[1] + "</button>").join("") + '</div>' +
+    '<p class="tiny mut" style="margin-top:10px">On iPhone, sounds need the ring/silent switch on. iOS web apps can\'t play sounds, speak or vibrate while the screen is locked (iPhone doesn\'t support vibration for web apps at all).</p></div>';
   h += '<div class="card"><h3>Units</h3><div class="seg" id="sUnit" style="margin-top:10px"><button data-u="kg" class="' + (wu() === "kg" ? "on" : "") + '">kg</button><button data-u="lb" class="' + (wu() === "lb" ? "on" : "") + '">lb</button></div><p class="tiny mut">Data is stored in kg; distances are in km.</p></div>';
   h += '<div class="card" id="sync"><div class="row"><h3 class="sp">Sync</h3><span class="dot ' + st.cls + '"></span></div><p class="small">' + esc(st.text) + "</p>" + (st.on ? '<p class="tiny mut">Saved to data/training.json in your private repo, using the key you set in the Nutrition app.</p><button class="btn sm" id="sNow">Sync now</button>' : '<p class="small mut">Sync is set up in the Nutrition app. Connect GitHub there and this app will use the same private repository (separate file). Until then everything works offline on this phone.</p><a class="btn sm" href="../#sync">Open Nutrition app</a>') + "</div>";
   h += '<div class="card"><h3>Export</h3><p class="small mut">All your data as JSON. Copy it and keep it in Notes or email it to yourself.</p><div class="btns" style="margin-top:8px"><button class="btn sm pri" id="sCopy">Copy JSON</button><button class="btn sm" id="sDl">Download</button></div><textarea class="inp hide" id="sOut" readonly style="margin-top:10px;font-size:12px;min-height:120px"></textarea></div>';
@@ -1042,7 +1214,11 @@ function rSettings(el) {
   el.innerHTML = h;
   el.querySelectorAll("[data-rest]").forEach(i => i.oninput = () => { const v = parseInt(i.value, 10); S.settings.rest[i.dataset.rest] = v > 0 ? v : ""; save(true); });
   $("#sWarm").oninput = e => { const v = parseInt(e.target.value, 10); S.settings.warmRest = v > 0 ? v : 60; save(true); };
-  $("#sSnd").onchange = e => { S.settings.sound = e.target.checked; save(true); if (e.target.checked) beep(1); };
+  $("#sSnd").onchange = e => { S.settings.sound = e.target.checked; save(true); $("#sVol").disabled = !e.target.checked; if (e.target.checked) sfx("tick"); else try { window.speechSynthesis && speechSynthesis.cancel(); } catch (x) {} };
+  $("#sVol").oninput = e => { S.settings.vol = +e.target.value; $("#sVolV").textContent = S.settings.vol + "%"; setVol(); };
+  $("#sVol").onchange = () => { save(true); sfx("tick"); };
+  $("#sVoice").onchange = e => { S.settings.voice = e.target.checked; save(true); if (e.target.checked) say("Voice announcements on"); };
+  el.querySelectorAll("[data-snd]").forEach(b => b.onclick = () => { const k = b.dataset.snd; if (!S.settings.sound) { toast("Sound effects are off"); return; } if (k === "voice") { if (!S.settings.voice) toast("Turn on voice announcements first"); else say("Kilometre 2. Pace 6 minutes 45. Time 13 minutes 30."); } else fx(k); });
   $("#sVib").onchange = e => { S.settings.vibrate = e.target.checked; save(true); };
   el.querySelectorAll("#sUnit button").forEach(b => b.onclick = () => { S.settings.unit = b.dataset.u; save(true); render(); });
   const sn = $("#sNow"); if (sn) sn.onclick = () => Sync.run(true);
