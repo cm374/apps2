@@ -1,5 +1,5 @@
 /* Training app service worker. Scope: /apps2/gym/ */
-const C = "training-v2", TILES = "training-tiles", LIBS = "training-libs";
+const C = "training-v3", TILES = "training-tiles", LIBS = "training-libs";
 const FILES = ["./", "index.html", "app.js", "program.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

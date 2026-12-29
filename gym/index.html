@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Training</title>
 <meta name="description" content="Gym and running tracker: workouts, runs, HYROX circuits, progress.">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,12 +21,12 @@
 /* All colours live here so the palette can be swapped in one place. */
 :root{
  color-scheme:dark;
- --bg:#0b0c0e; --s1:#15171a; --s2:#1d2024; --line:#2a2e33;
- --text:#eef1f4; --mut:#8e959e;
- --pri:#4da3ff; --sec:#ff8a3d; --ok:#34c77b;
+ --bg:#000000; --s1:#161618; --s2:#222225; --line:#2c2c30;
+ --text:#f5f5f7; --mut:#8e8e93;
+ --pri:#3b8cf0; --sec:#f2b33d; --ok:#34c77b;
  --bad:#ff5a5f; --warn:#ffc24d; --hyx:#34c77b;
- --pri-soft:rgba(77,163,255,.14); --sec-soft:rgba(255,138,61,.14); --ok-soft:rgba(52,199,123,.14); --bad-soft:rgba(255,90,95,.14); --warn-soft:rgba(255,194,77,.12);
- --on-pri:#06121f;
+ --pri-soft:rgba(59,140,240,.16); --sec-soft:rgba(242,179,61,.14); --ok-soft:rgba(52,199,123,.14); --bad-soft:rgba(255,90,95,.14); --warn-soft:rgba(255,194,77,.12);
+ --on-pri:#ffffff;
  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
  --tabh:60px;
 }
@@ -46,7 +46,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .num{font-variant-numeric:tabular-nums}
 
 /* header */
-.top{position:sticky;top:0;z-index:700;background:rgba(11,12,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(var(--st) + 8px) 16px 10px;display:flex;align-items:center;gap:8px;min-height:56px}
+.top{position:sticky;top:0;z-index:700;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(var(--st) + 8px) 16px 10px;display:flex;align-items:center;gap:8px;min-height:56px}
 .top h1{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;border-radius:12px;font-size:26px;color:var(--text)}
 .syncb{height:44px;min-width:44px;display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--mut);font-size:12px}
@@ -58,7 +58,7 @@ body.full main{padding-bottom:calc(var(--sb) + 120px)}
 .view{display:none}.view.on{display:block}
 
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:800;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(17,19,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:0 var(--sr) var(--sb) var(--sl)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:800;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(0,0,0,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:0 var(--sr) var(--sb) var(--sl)}
 .tabs a{height:var(--tabh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600}
 .tabs a svg{width:24px;height:24px}
 .tabs a.on{color:var(--pri)}
