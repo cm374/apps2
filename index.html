@@ -334,8 +334,8 @@ function renderMeals(){
  const ptot=SLOTS.reduce((a,[k])=>a+(+REC(tday[k]).protein||0),0);
  renderStats();
  $("todayCard").innerHTML='<div class="t">Today · '+esc(tn)+'</div>'+SLOTS.map(([k,n])=>{const r=REC(tday[k]);const lg=logFor(today(),k);return '<div class="tline"><button type="button" class="trow" data-r="'+esc(r.id)+'">'+photo(r)+'<span><small class="small">'+n+'</small><br>'+esc(r.name)+'</span><span class="g" style="color:var(--teal);font-weight:700">'+(r.protein?"~"+(+r.protein)+" g":"")+' ›</span></button><button type="button" class="ate'+(lg?" on":"")+'" data-k="'+k+'" data-r="'+esc(r.id)+'" aria-label="Log '+n+'">'+(lg?"✓ "+fmtPor(lg.por):"Ate")+'</button></div>'}).join("")+'<div class="cta"><button type="button" class="b2" id="addOther">+ Something else</button></div>'+'<p class="small" style="margin:6px 0 0">Planned: ~'+ptot+' g protein. Logged today: <b style="color:var(--teal)">'+Math.round(dayTot(today()).p)+' g</b>. Tap <b>Ate</b> after each meal.</p>';
- const batch=(days)=>{const n={};days.forEach(d=>["l","d"].forEach(k=>{const r=REC((W[d]||{})[k]);if(r.id&&r.slot!=="any"&&/\d.*day/.test(r.keeps||""))n[r.id]=(n[r.id]||0)+1}));return Object.entries(n)};
- SESS={sun:{t:"Sunday prep",sub:"Lunches & dinners Mon–Wed",days:["mon","tue","wed"],items:batch(["mon","tue","wed"])},wed:{t:"Wednesday prep",sub:"Lunches & dinners Thu–Sat",days:["thu","fri","sat"],items:batch(["thu","fri","sat"])}};
+ const batch=(days)=>{const n={};days.forEach(d=>["b","l","d"].forEach(k=>{const r=REC((W[d]||{})[k]);if(r.id&&r.slot!=="any"&&/\d.*day/.test(r.keeps||""))n[r.id]=(n[r.id]||0)+1}));return Object.entries(n)};
+ SESS={sun:{t:"Sunday prep",sub:"Meals Mon–Wed",days:["mon","tue","wed"],items:batch(["mon","tue","wed"])},wed:{t:"Wednesday prep",sub:"Meals Thu–Sat",days:["thu","fri","sat"],items:batch(["thu","fri","sat"])}};
  const fmt=a=>a.length?a.map(([id,c])=>c+"× "+esc(REC(id).name)).join("<br>"):"Nothing to batch";
  $("prepPlan").innerHTML=Object.entries(SESS).map(([k,x])=>'<button type="button" class="pp2" data-s="'+k+'"><span><b>'+x.t+'</b><br><span class="small">'+x.sub+'</span><br><span class="go">See everything ›</span></span><span style="text-align:right">'+fmt(x.items)+'</span></button>').join("")+'<p class="small">Fresh meals (omelette, shakshuka, sardines) are cooked on the day in 10–20 minutes.</p>';
  document.querySelectorAll("#prepPlan .pp2").forEach(b=>b.addEventListener("click",()=>prepDetail(b.dataset.s)));
@@ -346,11 +346,11 @@ function renderMeals(){
  $("weekGrid").innerHTML=DAYS.map(([d,n])=>{const day=W[d]||{};const pt=SLOTS.reduce((a,[k])=>a+(+REC(day[k]).protein||0),0);SLOTS.forEach(([k])=>wcost+=+REC(day[k]).cost||0);
   return '<div class="day'+(d===tk?" now":"")+'"><div class="dhead">'+n+'<span>~'+pt+' g protein</span></div>'+SLOTS.map(([k,sn])=>{const r=REC(day[k]);return '<button class="slot" type="button" data-d="'+d+'" data-k="'+k+'">'+photo(r)+'<span><small>'+sn+'</small>'+esc(r.name)+'</span><span class="k">›</span></button>'}).join("")+'</div>'}).join("")+'<p class="small">Food for this week: about <b style="color:var(--saf)">'+Math.round(wcost)+' MAD</b> (rough estimate per portion).</p>';
  document.querySelectorAll(".slot").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.d,b.dataset.k)));
- const F=[["all","All"],["b","Breakfast"],["l","Lunch box"],["d","Dinner"],["s","Snack"]];
+ const F=[["all","All"],["af","Air fryer"],["b","Breakfast"],["l","Lunch box"],["d","Dinner"],["s","Snack"]];
  $("recFilter").innerHTML=F.map(([k,n])=>'<button type="button" data-f="'+k+'" class="'+(recF===k?"on":"")+'">'+n+'</button>').join("");
  document.querySelectorAll("#recFilter button").forEach(b=>b.addEventListener("click",()=>{recF=b.dataset.f;renderMeals()}));
- const secs=recF==="all"?[["b","Breakfast"],["l","Lunch box"],["d","Dinner"],["s","Snacks & drinks"],["any","Anytime"]]:[[recF,""]];
- $("recipes").innerHTML=secs.map(([sk,sn])=>(sn?'<div class="rsec">'+sn+'</div>':'')+plan.recipes.filter(r=>sk==='any'?r.slot==='any':(recF==='all'?r.slot.split(' ')[0]===sk:fits(r,sk)&&r.slot!=='any')).map(r=>'<button class="rec" type="button" data-r="'+esc(r.id)+'">'+photo(r)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD · '+esc(r.time)+'</small></span></button>').join("")).join("");
+ const secs=recF==="af"?[["af","Air fryer recipes"]]:recF==="all"?[["b","Breakfast"],["l","Lunch box"],["d","Dinner"],["s","Snacks & drinks"],["any","Anytime"]]:[[recF,""]];
+ $("recipes").innerHTML=secs.map(([sk,sn])=>(sn?'<div class="rsec">'+sn+'</div>':'')+plan.recipes.filter(r=>sk==='af'?r.af:sk==='any'?r.slot==='any':(recF==='all'?r.slot.split(' ')[0]===sk:fits(r,sk)&&r.slot!=='any')).map(r=>'<button class="rec" type="button" data-r="'+esc(r.id)+'">'+photo(r)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD · '+esc(r.time)+(r.af?' · <span style="color:var(--saf)">air fryer</span>':'')+'</small></span></button>').join("")).join("");
  document.querySelectorAll(".rec[data-r]").forEach(b=>b.addEventListener("click",()=>detail(b.dataset.r)));
 }
 let SESS={};

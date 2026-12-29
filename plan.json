@@ -560,6 +560,25 @@
     "watchUrl": "https://www.youtube.com/results?search_query=meal+prep+chicken+rice+beginner+containers"
    },
    {
+    "id": "l8",
+    "pic": "pot",
+    "level": "Bonus",
+    "title": "Air fryer basics",
+    "time": "5 min read",
+    "steps": [
+     "Preheat 3 minutes, like an oven.",
+     "Don't overfill the basket: one layer with space around each piece, or it steams instead of crisps.",
+     "Shake or turn food halfway through.",
+     "Use a spray or 1 teaspoon of oil: you need far less than frying.",
+     "Most recipes: about 20°C lower and 20–30% shorter than the oven.",
+     "Chicken thighs 200°C 22–25 min · wedges 200°C 18–20 min · fish 200°C 8–10 min · eggs in cups 160°C 12–15 min.",
+     "Clean the basket while it's still warm: soak 5 minutes, then wipe."
+    ],
+    "tip": "Food you'd roast in the oven usually works in the air fryer, faster and with less oil.",
+    "watch": "air fryer beginners guide tips",
+    "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+beginners+guide+tips"
+   },
+   {
     "id": "l7",
     "pic": "star",
     "level": "Hero",
@@ -707,7 +726,8 @@
     "Oven to 200°C. Chop carrots and potatoes.",
     "Rub chicken with oil, garlic and spices; tray with the veg.",
     "Roast 40–45 minutes; cook the rice meanwhile.",
-    "Split into boxes, cool, fridge."
+    "Split into boxes, cool, fridge.",
+    "Air fryer instead of oven: chicken 200°C for 22–25 min in 2 rounds, veg 18–20 min, shake halfway."
    ],
    "watch": "chicken rice meal prep oven",
    "watchUrl": "https://www.youtube.com/results?search_query=chicken+rice+meal+prep+oven",
@@ -718,7 +738,8 @@
    },
    "kcal": 620,
    "carbs": 65,
-   "fat": 18
+   "fat": 18,
+   "af": true
   },
   {
    "id": "chickpea-stew",
@@ -1308,10 +1329,12 @@
     "Oven to 220°C.",
     "Spread tomato on each khobz half.",
     "Add chicken or tuna, vegetables, then cheese and oregano.",
-    "Bake 8–10 minutes until the cheese bubbles."
+    "Bake 8–10 minutes until the cheese bubbles.",
+    "Air fryer: 180°C for 5–6 min, one khobz half at a time."
    ],
    "watch": "easy flatbread pizza",
-   "watchUrl": "https://www.youtube.com/results?search_query=easy+flatbread+pizza"
+   "watchUrl": "https://www.youtube.com/results?search_query=easy+flatbread+pizza",
+   "af": true
   },
   {
    "id": "pancakes",
@@ -1506,6 +1529,217 @@
    ],
    "watch": "healthy high protein dinner budget",
    "watchUrl": "https://www.youtube.com/results?search_query=healthy+high+protein+dinner+budget"
+  },
+  {
+   "id": "af-chicken-wedges",
+   "slot": "l",
+   "af": true,
+   "name": "Air-fryer chicken & potato wedges",
+   "protein": 36,
+   "kcal": 620,
+   "carbs": 55,
+   "fat": 20,
+   "cost": 10,
+   "time": "35 min batch",
+   "keeps": "3–4 days",
+   "pic": {
+    "base": "box",
+    "c": [
+     "#ff8a5b",
+     "#e9b35a",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "1 kg chicken thighs (3–4 boxes)",
+    "4 potatoes, cut in wedges",
+    "1 spoon oil",
+    "Garlic powder, paprika, cumin, salt, pepper",
+    "Salad or cucumber for the box"
+   ],
+   "steps": [
+    "Toss wedges with half the oil and spices. Air-fry 200°C for 18–20 min, shaking halfway. Set aside.",
+    "Rub chicken with the rest of the oil and spices.",
+    "Air-fry chicken skin side up at 200°C for 22–25 min, in 2 rounds so it isn't crowded.",
+    "It's done when the juices run clear near the bone.",
+    "Box: chicken, wedges, salad on the side."
+   ],
+   "watch": "air fryer chicken thighs potato wedges",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+thighs+potato+wedges"
+  },
+  {
+   "id": "af-tenders",
+   "slot": "d",
+   "af": true,
+   "name": "Crispy chicken tenders + yogurt dip",
+   "protein": 38,
+   "kcal": 520,
+   "carbs": 35,
+   "fat": 16,
+   "cost": 11,
+   "time": "20 min",
+   "keeps": "2 days",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#e9b35a",
+     "#eef3ef",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "250 g chicken breast in strips",
+    "1 egg",
+    "40 g oats, blitzed or crushed (instead of breadcrumbs)",
+    "Paprika, garlic, salt",
+    "Dip: 3 spoons yogurt, lemon, garlic, herbs"
+   ],
+   "steps": [
+    "Dip strips in beaten egg, then roll in oats mixed with spices.",
+    "Spray or brush a little oil.",
+    "Air-fry 200°C for 10–12 min, turning halfway.",
+    "Mix the yogurt dip; serve with salad or a small khobz."
+   ],
+   "watch": "air fryer chicken tenders oats crust",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+tenders+oats+crust"
+  },
+  {
+   "id": "af-kefta",
+   "slot": "d",
+   "af": true,
+   "name": "Air-fryer kefta skewers, salad & khobz",
+   "protein": 30,
+   "kcal": 560,
+   "carbs": 45,
+   "fat": 24,
+   "cost": 13,
+   "time": "20 min",
+   "keeps": "3 days",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#8b3a2b",
+     "#b8f35a",
+     "#e9b35a"
+    ]
+   },
+   "ing": [
+    "250 g minced meat",
+    "¼ onion grated, parsley, cumin, paprika, salt",
+    "Tomato-cucumber salad",
+    "½ khobz"
+   ],
+   "steps": [
+    "Mix meat with onion, parsley and spices.",
+    "Shape into 6 small sausages (no skewers needed).",
+    "Air-fry 200°C for 10–12 min, turning halfway.",
+    "Serve with salad and bread."
+   ],
+   "watch": "air fryer kofta kebab",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+kofta+kebab"
+  },
+  {
+   "id": "af-sardines",
+   "slot": "d",
+   "af": true,
+   "name": "Air-fryer fresh sardines & salad",
+   "protein": 28,
+   "kcal": 420,
+   "carbs": 20,
+   "fat": 22,
+   "cost": 7,
+   "time": "20 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#8fa3b0",
+     "#5fd4c4",
+     "#f2c94c"
+    ]
+   },
+   "ing": [
+    "250 g fresh sardines, cleaned (ask the fishmonger)",
+    "Chermoula: garlic, parsley, cumin, paprika, lemon, a little oil",
+    "Salad and ½ khobz or 1 boiled potato"
+   ],
+   "steps": [
+    "Rub sardines inside and out with chermoula.",
+    "Lay in one layer in the basket (use baking paper if they stick).",
+    "Air-fry 200°C for 8–10 min until crisp.",
+    "Squeeze lemon on top; serve with salad."
+   ],
+   "watch": "air fryer sardines",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+sardines"
+  },
+  {
+   "id": "af-egg-muffins",
+   "slot": "b",
+   "af": true,
+   "name": "Egg & veg muffins (batch breakfast)",
+   "protein": 22,
+   "kcal": 300,
+   "carbs": 8,
+   "fat": 18,
+   "cost": 5,
+   "time": "20 min batch",
+   "keeps": "4 days",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#f2c94c",
+     "#b8f35a",
+     "#e04a2f"
+    ]
+   },
+   "ing": [
+    "8 eggs (makes 8 muffins = 4 breakfasts)",
+    "Chopped pepper, onion, tomato, spinach",
+    "A little cheese (optional), salt, pepper",
+    "Silicone muffin cups"
+   ],
+   "steps": [
+    "Beat eggs with salt and pepper, stir in the vegetables.",
+    "Pour into silicone cups, ¾ full.",
+    "Air-fry 160°C for 12–15 min until set in the middle.",
+    "Cool and fridge. Eat 2 per breakfast with khobz or fruit."
+   ],
+   "watch": "air fryer egg muffins",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+egg+muffins"
+  },
+  {
+   "id": "af-chickpeas",
+   "slot": "s",
+   "af": true,
+   "name": "Crispy spiced chickpeas",
+   "protein": 9,
+   "kcal": 220,
+   "carbs": 30,
+   "fat": 6,
+   "cost": 2,
+   "time": "20 min",
+   "keeps": "5 days in a jar",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#e2a35c",
+     "#ff8a5b",
+     "#e9b35a"
+    ]
+   },
+   "ing": [
+    "1 can or 250 g cooked chickpeas, dried well",
+    "1 tsp oil",
+    "Cumin, paprika, salt"
+   ],
+   "steps": [
+    "Pat the chickpeas very dry with a towel.",
+    "Toss with oil and spices.",
+    "Air-fry 190°C for 15–18 min, shaking every 5 min, until crunchy.",
+    "Cool fully, then keep in a jar. A handful is one snack."
+   ],
+   "watch": "air fryer crispy chickpeas",
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+crispy+chickpeas"
   }
  ],
  "defaultWeek": {
@@ -1516,13 +1750,13 @@
    "s": "yogurt-fruit"
   },
   "tue": {
-   "b": "pancakes",
+   "b": "af-egg-muffins",
    "l": "chicken-rice",
-   "d": "shakshuka",
+   "d": "af-tenders",
    "s": "eggs-snack"
   },
   "wed": {
-   "b": "oats",
+   "b": "af-egg-muffins",
    "l": "chicken-rice",
    "d": "lentils",
    "s": "yogurt-fruit"
@@ -1531,12 +1765,12 @@
    "b": "smoothie",
    "l": "bolognese",
    "d": "aglio",
-   "s": "eggs-snack"
+   "s": "af-chickpeas"
   },
   "fri": {
    "b": "oats",
    "l": "bolognese",
-   "d": "sardine-potato",
+   "d": "af-sardines",
    "s": "yogurt-fruit"
   },
   "sat": {
@@ -1548,7 +1782,7 @@
   "sun": {
    "b": "omelette-sandwich",
    "l": "leftovers",
-   "d": "pizza",
+   "d": "af-kefta",
    "s": "yogurt-fruit"
   }
  },
