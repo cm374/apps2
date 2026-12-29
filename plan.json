@@ -502,7 +502,12 @@
     "Eat with 2 boiled eggs from your batch."
    ],
    "watch": "overnight oats easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=overnight+oats+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=overnight+oats+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1665495369300-a48a9f526bcf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "quokkabottles",
+    "byUrl": "https://unsplash.com/@quokkabottle?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "omelette-sandwich",
@@ -533,7 +538,12 @@
     "Fill the khobz."
    ],
    "watch": "moroccan egg tomato breakfast",
-   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+egg+tomato+breakfast"
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+egg+tomato+breakfast",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8ZWdnJTIwc2FuZHdpY2glMjBicmVha2Zhc3R8ZW58MHx8fHwxNzk4NTU2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Joseph Gonzalez",
+    "byUrl": "https://unsplash.com/@miracletwentyone?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "chicken-rice",
@@ -565,7 +575,12 @@
     "Split into boxes, cool, fridge."
    ],
    "watch": "chicken rice meal prep oven",
-   "watchUrl": "https://www.youtube.com/results?search_query=chicken+rice+meal+prep+oven"
+   "watchUrl": "https://www.youtube.com/results?search_query=chicken+rice+meal+prep+oven",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1788227356559-7e9a7a2846cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Bayu Syaits",
+    "byUrl": "https://unsplash.com/@bayusyaits?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "chickpea-stew",
@@ -597,7 +612,12 @@
     "Serve with rice; pack into boxes."
    ],
    "watch": "moroccan chicken chickpea stew",
-   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+chicken+chickpea+stew"
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+chicken+chickpea+stew",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1708782340356-ce953d631630?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Rimsha Noor",
+    "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "lentil-box",
@@ -626,7 +646,12 @@
     "Take bread separately so it stays fresh."
    ],
    "watch": "moroccan lentils recipe adas",
-   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas"
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1708782340354-96cdbd9f70d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Rimsha Noor",
+    "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "sardine-bowl",
@@ -656,7 +681,12 @@
     "Box: rice, sardines on top, salad on the side."
    ],
    "watch": "sardine rice bowl easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=sardine+rice+bowl+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=sardine+rice+bowl+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1644085128570-3f9782b47f80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Alma Agencia D",
+    "byUrl": "https://unsplash.com/@almaagenciad?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "kefta",
@@ -687,7 +717,12 @@
     "Pack with rice."
    ],
    "watch": "moroccan kefta tagine tomato",
-   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+kefta+tagine+tomato"
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+kefta+tagine+tomato",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1708782342102-ee13e9ac16f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Rimsha Noor",
+    "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "lentils",
@@ -717,7 +752,12 @@
     "Serve with bread and salad."
    ],
    "watch": "moroccan lentils recipe adas",
-   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas"
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1714298927751-8490e19750e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Md Mahdi",
+    "byUrl": "https://unsplash.com/@mahdi17?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "shakshuka",
@@ -749,7 +789,12 @@
     "Eat with bread."
    ],
    "watch": "shakshuka easy beginner",
-   "watchUrl": "https://www.youtube.com/results?search_query=shakshuka+easy+beginner"
+   "watchUrl": "https://www.youtube.com/results?search_query=shakshuka+easy+beginner",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1665469222974-a4bbbff56914?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Andrew Relf",
+    "byUrl": "https://unsplash.com/@andrew_relf?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "bissara",
@@ -780,7 +825,12 @@
     "Serve with a swirl of olive oil, cumin, paprika and an egg."
    ],
    "watch": "bissara moroccan fava bean soup",
-   "watchUrl": "https://www.youtube.com/results?search_query=bissara+moroccan+fava+bean+soup"
+   "watchUrl": "https://www.youtube.com/results?search_query=bissara+moroccan+fava+bean+soup",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1613478881379-175a54184a27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NHx8ZmF2YSUyMGJlYW4lMjBzb3VwfGVufDB8fHx8MTc5ODU1NjI4N3ww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Aneta Pawlik",
+    "byUrl": "https://unsplash.com/@anetakpawlik?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "sardine-potato",
@@ -810,7 +860,12 @@
     "Plate with the sardines."
    ],
    "watch": "sardines potatoes salad easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=sardines+potatoes+salad+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=sardines+potatoes+salad+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1700760933440-5c6a4b4224a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Farhad Ibrahimzade",
+    "byUrl": "https://unsplash.com/@ferhadd?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "omelette",
@@ -839,7 +894,12 @@
     "Fold, serve with bread and salad."
    ],
    "watch": "vegetable omelette easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=vegetable+omelette+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=vegetable+omelette+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b21lbGV0dGUlMjBwbGF0ZXxlbnwwfHx8fDE3OTg1NTYyODZ8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Bakd&Raw by Karolin Baitinger",
+    "byUrl": "https://unsplash.com/@bakdandraw?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "free",
@@ -862,7 +922,12 @@
     "Enjoy. Try to include a protein: meat, fish, eggs or legumes."
    ],
    "watch": "",
-   "watchUrl": ""
+   "watchUrl": "",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1661081988119-58e40ee39201?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8bW9yb2NjYW4lMjBmb29kJTIwdGFibGUlMjBmYW1pbHl8ZW58MHx8fHwxNzk4NTU2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "sour moha",
+    "byUrl": "https://unsplash.com/@sour_moha?utm_source=nutrition_app&utm_medium=referral"
+   }
   }
  ],
  "defaultWeek": {
