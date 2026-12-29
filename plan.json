@@ -1157,7 +1157,12 @@
     "Box: pasta with sauce on top. The lentils halve the cost and add fibre."
    ],
    "watch": "lentil bolognese meal prep",
-   "watchUrl": "https://www.youtube.com/results?search_query=lentil+bolognese+meal+prep"
+   "watchUrl": "https://www.youtube.com/results?search_query=lentil+bolognese+meal+prep",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1622973536968-3ead9e780960?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8c3BhZ2hldHRpJTIwYm9sb2duZXNlfGVufDB8fHx8MTc5ODU2Mjk5OXww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Homescreenify",
+    "byUrl": "https://unsplash.com/@homescreenify?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "tuna-pasta",
@@ -1192,7 +1197,12 @@
     "Toss with the pasta and parsley."
    ],
    "watch": "tuna tomato pasta easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=tuna+tomato+pasta+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=tuna+tomato+pasta+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8dHVuYSUyMHRvbWF0byUyMHBhc3RhfGVufDB8fHx8MTc5ODU2Mjk5OXww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Aleksandra Tanasiienko",
+    "byUrl": "https://unsplash.com/@tasikola_pl?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "chicken-pasta",
@@ -1227,7 +1237,12 @@
     "Combine pasta, chicken and sauce; add spinach or peas."
    ],
    "watch": "healthy chicken pasta greek yogurt",
-   "watchUrl": "https://www.youtube.com/results?search_query=healthy+chicken+pasta+greek+yogurt"
+   "watchUrl": "https://www.youtube.com/results?search_query=healthy+chicken+pasta+greek+yogurt",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Y3JlYW15JTIwY2hpY2tlbiUyMHBhc3RhfGVufDB8fHx8MTc5ODU2Mjk5OXww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Sama Hosseini",
+    "byUrl": "https://unsplash.com/@samahosseini?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "aglio",
@@ -1262,7 +1277,12 @@
     "Top with 2 eggs for protein."
    ],
    "watch": "spaghetti aglio e olio",
-   "watchUrl": "https://www.youtube.com/results?search_query=spaghetti+aglio+e+olio"
+   "watchUrl": "https://www.youtube.com/results?search_query=spaghetti+aglio+e+olio",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1622973536968-3ead9e780960?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8c3BhZ2hldHRpJTIwYWdsaW8lMjBvbGlvfGVufDB8fHx8MTc5ODU2Mjk5OXww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Homescreenify",
+    "byUrl": "https://unsplash.com/@homescreenify?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "minestrone",
@@ -1297,7 +1317,12 @@
     "Serve with an egg or a little cheese for extra protein."
    ],
    "watch": "minestrone soup easy",
-   "watchUrl": "https://www.youtube.com/results?search_query=minestrone+soup+easy"
+   "watchUrl": "https://www.youtube.com/results?search_query=minestrone+soup+easy",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1611068120813-eca5a8cbf793?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8bWluZXN0cm9uZSUyMHNvdXB8ZW58MHx8fHwxNzk4NTYzMDAwfDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Nathan Dumlao",
+    "byUrl": "https://unsplash.com/@nate_dumlao?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "pizza",
@@ -1334,7 +1359,12 @@
    ],
    "watch": "easy flatbread pizza",
    "watchUrl": "https://www.youtube.com/results?search_query=easy+flatbread+pizza",
-   "af": true
+   "af": true,
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1513104890138-7c749659a591?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8aG9tZW1hZGUlMjBwaXp6YXxlbnwwfHx8fDE3OTg1NjMwMDB8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Ivan Torres",
+    "byUrl": "https://unsplash.com/@iavnt?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "pancakes",
@@ -1370,7 +1400,12 @@
     "Top with yogurt and fruit: the yogurt adds protein."
    ],
    "watch": "banana oat pancakes 3 ingredients",
-   "watchUrl": "https://www.youtube.com/results?search_query=banana+oat+pancakes+3+ingredients"
+   "watchUrl": "https://www.youtube.com/results?search_query=banana+oat+pancakes+3+ingredients",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8YmFuYW5hJTIwb2F0JTIwcGFuY2FrZXN8ZW58MHx8fHwxNzk4NTYzMDAwfDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "nikldn",
+    "byUrl": "https://unsplash.com/@nikldn?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "smoothie",
@@ -1404,7 +1439,12 @@
     "Drink straight away. Milk, yogurt and peanut butter give the protein without any powder."
    ],
    "watch": "peanut butter banana smoothie no protein powder",
-   "watchUrl": "https://www.youtube.com/results?search_query=peanut+butter+banana+smoothie+no+protein+powder"
+   "watchUrl": "https://www.youtube.com/results?search_query=peanut+butter+banana+smoothie+no+protein+powder",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1570696516188-ade861b84a49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8YmFuYW5hJTIwc21vb3RoaWV8ZW58MHx8fHwxNzk4NTYzMDAxfDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Denis",
+    "byUrl": "https://unsplash.com/@denis96?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "yogurt-fruit",
@@ -1435,7 +1475,12 @@
     "Add oats for crunch."
    ],
    "watch": "",
-   "watchUrl": ""
+   "watchUrl": "",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1612182062572-e29c5dfb5eb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8eW9ndXJ0JTIwYm93bCUyMGZydWl0fGVufDB8fHx8MTc5ODU2MzAwMXww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Jaqueline Pelzer",
+    "byUrl": "https://unsplash.com/@jaqui123456?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "eggs-snack",
@@ -1465,7 +1510,12 @@
     "Eat with the orange."
    ],
    "watch": "",
-   "watchUrl": ""
+   "watchUrl": "",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1617611647086-bccca8c2cf84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Ym9pbGVkJTIwZWdnc3xlbnwwfHx8fDE3OTg1NjMwMDJ8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Mustafa Bashari",
+    "byUrl": "https://unsplash.com/@mustafabashari?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "juice",
@@ -1497,7 +1547,12 @@
     "Drink fresh. It's low in protein, so have it with eggs or yogurt."
    ],
    "watch": "orange carrot juice without juicer",
-   "watchUrl": "https://www.youtube.com/results?search_query=orange+carrot+juice+without+juicer"
+   "watchUrl": "https://www.youtube.com/results?search_query=orange+carrot+juice+without+juicer",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b3JhbmdlJTIwanVpY2UlMjBnbGFzc3xlbnwwfHx8fDE3OTg1NjMwMDJ8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "ABHISHEK HAJARE",
+    "byUrl": "https://unsplash.com/@abhishek_hajare?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "try-new",
@@ -1528,7 +1583,12 @@
     "Cook it, then tell Claude what you made so it can be added to your book."
    ],
    "watch": "healthy high protein dinner budget",
-   "watchUrl": "https://www.youtube.com/results?search_query=healthy+high+protein+dinner+budget"
+   "watchUrl": "https://www.youtube.com/results?search_query=healthy+high+protein+dinner+budget",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1556911220-bff31c812dba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8Y29va2luZyUyMGluZ3JlZGllbnRzJTIwa2l0Y2hlbnxlbnwwfHx8fDE3OTg1NjMwMDJ8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Jason Briscoe",
+    "byUrl": "https://unsplash.com/@jsnbrsc?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-chicken-wedges",
@@ -1565,7 +1625,12 @@
     "Box: chicken, wedges, salad on the side."
    ],
    "watch": "air fryer chicken thighs potato wedges",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+thighs+potato+wedges"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+thighs+potato+wedges",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1633959639799-6d3f66e05710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8cm9hc3RlZCUyMGNoaWNrZW4lMjBwb3RhdG8lMjB3ZWRnZXN8ZW58MHx8fHwxNzk4NTYzMDAzfDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Markus Winkler",
+    "byUrl": "https://unsplash.com/@markuswinkler?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-tenders",
@@ -1601,7 +1666,12 @@
     "Mix the yogurt dip; serve with salad or a small khobz."
    ],
    "watch": "air fryer chicken tenders oats crust",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+tenders+oats+crust"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+chicken+tenders+oats+crust",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1619019187211-adf2f6119afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8Mnx8Y2hpY2tlbiUyMHRlbmRlcnMlMjBkaXB8ZW58MHx8fHwxNzk4NTYzMDAzfDA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Israel Albornoz",
+    "byUrl": "https://unsplash.com/@israelalbornoz?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-kefta",
@@ -1636,7 +1706,12 @@
     "Serve with salad and bread."
    ],
    "watch": "air fryer kofta kebab",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+kofta+kebab"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+kofta+kebab",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8a29mdGElMjBrZWJhYnxlbnwwfHx8fDE3OTg1NjMwMDR8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Suad Kamardeen",
+    "byUrl": "https://unsplash.com/@suadkamardeen?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-sardines",
@@ -1670,7 +1745,12 @@
     "Squeeze lemon on top; serve with salad."
    ],
    "watch": "air fryer sardines",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+sardines"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+sardines",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1785567773155-c673cf8297ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8N3x8Z3JpbGxlZCUyMHNhcmRpbmVzfGVufDB8fHx8MTc5ODU2MzAwNHww&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Johan Mouchet",
+    "byUrl": "https://unsplash.com/@johanmouchet?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-egg-muffins",
@@ -1705,7 +1785,12 @@
     "Cool and fridge. Eat 2 per breakfast with khobz or fruit."
    ],
    "watch": "air fryer egg muffins",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+egg+muffins"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+egg+muffins",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1767425315674-26de4751638f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NXx8ZWdnJTIwbXVmZmluc3xlbnwwfHx8fDE3OTg1NjMwMDR8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "Amos K",
+    "byUrl": "https://unsplash.com/@tychicus?utm_source=nutrition_app&utm_medium=referral"
+   }
   },
   {
    "id": "af-chickpeas",
@@ -1739,7 +1824,12 @@
     "Cool fully, then keep in a jar. A handful is one snack."
    ],
    "watch": "air fryer crispy chickpeas",
-   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+crispy+chickpeas"
+   "watchUrl": "https://www.youtube.com/results?search_query=air+fryer+crispy+chickpeas",
+   "photo": {
+    "src": "https://images.unsplash.com/photo-1568747244129-86a6c6541414?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NXx8cm9hc3RlZCUyMGNoaWNrcGVhc3xlbnwwfHx8fDE3OTg1NjMwMDR8MA&ixlib=rb-4.1.0&q=80&w=400",
+    "by": "dimitri.photography",
+    "byUrl": "https://unsplash.com/@dimitriphotography?utm_source=nutrition_app&utm_medium=referral"
+   }
   }
  ],
  "defaultWeek": {
