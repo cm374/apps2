@@ -1,0 +1,62 @@
+{
+"version": "2026-12-29",
+"budget": {"weekly": 300, "shop": 275, "basics": 25},
+"shopTarget": 181,
+"shop": [
+ {"group": "Protein", "items": [
+  {"id": "eggs", "name": "Eggs", "qty": "1 tray (30)", "price": 36, "why": "Cheapest protein: 2 a day at breakfast plus dinners"},
+  {"id": "chicken", "name": "Chicken thighs", "qty": "1 kg", "price": 24, "why": "3 lunch boxes: Wed, Thu, Fri"},
+  {"id": "lentils", "name": "Lentils", "qty": "500 g", "price": 9, "why": "Cheap protein and fibre for 2–3 dinners"},
+  {"id": "sardines", "name": "Canned sardines", "qty": "2 cans", "price": 16, "why": "Friday dinner, with omega-3"}]},
+ {"group": "Carbs and dairy", "items": [
+  {"id": "rice", "name": "Rice", "qty": "1 kg", "price": 14, "why": "Lunch carbs; lasts into next week"},
+  {"id": "milk", "name": "Milk", "qty": "2 L", "price": 14, "why": "Overnight oats, about 8 g protein a glass"},
+  {"id": "yogurt", "name": "Plain yogurt", "qty": "500 g", "price": 10, "why": "Breakfast and afternoon snack"},
+  {"id": "bread", "name": "Bread (khobz)", "qty": "4", "price": 6, "why": "With dinners"}]},
+ {"group": "Vegetables and fruit", "items": [
+  {"id": "tomatoes", "name": "Tomatoes", "qty": "1 kg", "price": 7, "why": "Lentils and salads"},
+  {"id": "onions", "name": "Onions", "qty": "1 kg", "price": 7, "why": "Flavour base for everything"},
+  {"id": "carrots", "name": "Carrots", "qty": "1 kg", "price": 5, "why": "Roasted, and in the lentils"},
+  {"id": "potatoes", "name": "Potatoes", "qty": "1 kg", "price": 7, "why": "Roasted with the chicken"},
+  {"id": "cucumber", "name": "Cucumber + pepper", "qty": "1 each", "price": 5, "why": "Fresh salad"},
+  {"id": "bananas", "name": "Bananas", "qty": "1 kg", "price": 15, "why": "Before the gym and in oats"},
+  {"id": "oranges", "name": "Oranges", "qty": "1 kg", "price": 6, "why": "Snack and vitamin C"}]},
+ {"group": "Only if missing", "optional": true, "items": [
+  {"id": "oats", "name": "Oats", "qty": "1 kg", "price": 25, "why": "Lasts about 2 weeks"},
+  {"id": "basics", "name": "Oil, garlic, salt, spices, tomato paste", "qty": "once", "price": 80, "why": "Lasts about a month"},
+  {"id": "boxes", "name": "3 lunch boxes + 1 jar", "qty": "once", "price": 40, "why": "For lunches and oats"}]}
+],
+"steps": [
+ {"id": "s1", "min": 0, "text": "Oven to 200°C. Chop carrots and potatoes into chunks."},
+ {"id": "s2", "min": 5, "text": "Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min."},
+ {"id": "s3", "min": 10, "text": "Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min."},
+ {"id": "s4", "min": 15, "text": "Boil 8 eggs for 10 min, then into cold water."},
+ {"id": "s5", "min": 25, "text": "Rice: rinse 300 g, cook with 600 ml water, 15–18 min."},
+ {"id": "s6", "min": 55, "text": "Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge."},
+ {"id": "s7", "min": 60, "text": "Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt."}
+],
+"prepNote": "Cooked chicken and rice keep 3–4 days in the fridge, so tonight's food is safe through Friday. Refrigerate within 1–2 hours.",
+"meals": [
+ {"time": "6:45", "text": "Banana + water", "protein": 0},
+ {"time": "7:30", "text": "Lower session", "protein": 0},
+ {"time": "8:45", "text": "Oats jar, banana, 2 boiled eggs", "protein": 35},
+ {"time": "13:00", "text": "Lunch box: chicken, rice, roasted veg", "protein": 35},
+ {"time": "16:30", "text": "Yogurt + orange", "protein": 6},
+ {"time": "20:00", "text": "Lentils, bread, 1 egg, salad", "protein": 25}
+],
+"mealsNote": "Rest of the week: Thu leftover lentils · Fri sardines, potatoes, salad · Sat omelette.",
+"proteinTarget": "Target 100–120 g a day for about 60 kg.",
+"week": [
+ {"when": "Every night", "what": "3 min: make tomorrow's oats jar"},
+ {"when": "Saturday", "what": "Souk shop with the fixed list, about 275 MAD"},
+ {"when": "Sunday afternoon", "what": "Prep 1, 75 min: chicken, rice and veg for Mon–Wed, plus a lentil pot"},
+ {"when": "Wednesday evening", "what": "Prep 2, 40 min: chicken or chickpea stew with rice for Thu–Fri"}
+],
+"views": {
+ "shop": ["Shop today", "Short shop for Wed–Sat. Tick items as they go in the bag."],
+ "prep": ["Prep tonight", "About 60 minutes. Steps overlap, so start each at its time."],
+ "today": ["Tomorrow", "Wednesday, leg day. Everything is already cooked."],
+ "week": ["Every week", "The routine that keeps it running on 300 MAD."],
+ "sync": ["Sync", "Send your ticks and real totals to your private GitHub data, so Claude can read them."]
+}
+}

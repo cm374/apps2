@@ -70,104 +70,191 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a.on{color:var(--ink);background:var(--saf)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.syncbtn{text-decoration:none;position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;background:var(--soft);color:var(--on);border:1px solid var(--line);border-radius:20px;min-height:40px;padding:0 12px;font:600 13px Inter,sans-serif}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}.dot.ok{background:var(--saf)}.dot.err{background:var(--tom)}.dot.busy{background:var(--teal)}
+.field{display:block;margin:14px 0}.field span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input{width:100%;font:16px Inter,sans-serif;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--on);padding:0 14px}
+.paid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--soft);border-radius:18px;padding:14px 16px;margin:18px 0}
+.paid .field{margin:0}.paid .field input{background:#0f1311}
+.log{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:12px}
+.log b{font-family:Sora,sans-serif;color:var(--saf)}
+ol.how{padding-left:20px}ol.how li{margin:6px 0}
 </style>
 </head>
 <body>
 <header class="top">
 <svg class="pat" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="3"><circle cx="100" cy="100" r="70" stroke="#b8f35a" stroke-dasharray="330 440" stroke-linecap="round" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" stroke="#b8f35a" opacity=".25"/><circle cx="100" cy="30" r="8" stroke="#ff8a5b"/></g></svg>
 <div class="in">
+<a class="syncbtn" href="#sync" id="syncBtn"><span class="dot" id="dot"></span><span id="syncLbl">Sync off</span></a>
 <div class="brand"><svg width="18" height="18" viewBox="0 0 512 512"><circle cx="256" cy="256" r="150" fill="none" stroke="#252b28" stroke-width="70"/><circle cx="256" cy="256" r="150" fill="none" stroke="#b8f35a" stroke-width="70" stroke-linecap="round" stroke-dasharray="700 943" transform="rotate(-90 256 256)"/><circle cx="256" cy="106" r="40" fill="#ff8a5b"/></svg>Nutrition</div>
-<h1 id="title">Shop today</h1>
-<p id="lede">Short shop for Wed–Sat. Tick items as they go in the bag.</p>
+<h1 id="title">Nutrition</h1>
+<p id="lede"></p>
 </div>
 </header>
 <main>
-
 <section class="view" id="v-shop">
 <div class="meter"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(11,13,12,.2)" stroke-width="5"/><circle id="arc" cx="18" cy="18" r="15" fill="none" stroke="#0b0d0c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 18 18)"/></svg>
-<div><small>In the basket</small><span class="num" id="sum">0 MAD</span><small id="of">of ~181 MAD</small></div></div>
+<div><small>In the basket</small><span class="num" id="sum">0 MAD</span><small id="of"></small></div></div>
 <div id="list"></div>
+<form class="paid" id="paidForm"><label class="field"><span>Real total paid (MAD)</span><input id="paid" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 176"></label><button class="b1" type="submit">Save shop</button></form>
+<div id="shopLog"></div>
 <div class="cta"><button class="b2" id="clrShop" type="button">Clear ticks</button></div>
-<p class="small">Rough Casablanca prices, Dec 2026. Buy everything today: many shops close on Jan 1.</p>
+<p class="small">Rough Casablanca prices, Dec 2026.</p>
 </section>
-
 <section class="view" id="v-prep">
 <div class="cta"><button class="b1" id="go" type="button">Start prep timer</button><button class="b2" id="clrPrep" type="button">Reset</button></div>
 <div class="timer" id="timer"><small class="small">Cooking for</small><div class="num" id="el">0:00</div><div id="next" class="small"></div></div>
 <div id="steps"></div>
-<div class="note">Cooked chicken and rice keep 3–4 days in the fridge, so tonight's food is safe through Friday. Refrigerate within 1–2 hours.</div>
+<div class="note" id="prepNote"></div>
 </section>
-
 <section class="view" id="v-today">
-<h2>~100 g protein</h2>
+<h2 id="pTotal"></h2>
 <div class="pbar" id="pbar"></div>
-<p class="legend">Target 100–120 g a day for about 60 kg.</p>
+<p class="legend" id="pTarget"></p>
 <div id="meals"></div>
-<div class="note">Rest of the week: Thu leftover lentils · Fri sardines, potatoes, salad · Sat omelette.</div>
+<div class="note" id="mealsNote"></div>
 </section>
-
 <section class="view" id="v-week">
-<h2>300 MAD a week</h2>
-<div class="split"><span style="flex:275;background:var(--saf);color:var(--ink)">Shop 275</span><span style="flex:25;background:var(--tom);color:#fff;justify-content:center">25</span></div>
-<p class="legend">Weekly shop, plus about 25 MAD set aside for oil and spices.</p>
+<h2 id="wTitle"></h2>
+<div class="split" id="split"></div>
+<p class="legend">Weekly shop, plus money set aside for oil and spices.</p>
 <div id="week"></div>
 </section>
+<section class="view" id="v-sync">
+<h2>Connect once</h2>
+<p class="small" id="syncState">Not connected.</p>
+<form id="syncForm">
+<label class="field"><span>Private data repository</span><input id="repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cm374/nutrition-data"></label>
+<label class="field"><span>GitHub key (fine-grained token)</span><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+<div class="cta"><button class="b1" type="submit">Connect and sync</button><button class="b2" id="syncNow" type="button">Sync now</button><button class="b2" id="disc" type="button">Disconnect</button></div>
+</form>
+<div class="note">The key stays only on this phone. It is sent only to GitHub, to save one file, <b>data/nutrition.json</b>, in your private repository. Claude reads that file when you ask.</div>
+<h2>How to get the key</h2>
+<ol class="how">
+<li>In Safari: github.com/settings/personal-access-tokens/new</li>
+<li>Name: Nutrition app. Expiration: 1 year.</li>
+<li>Repository access: Only select repositories → your private data repository.</li>
+<li>Permissions → Repository → Contents: Read and write.</li>
+<li>Generate, copy the key, paste it above.</li>
+</ol>
+</section>
 </main>
-
 <nav class="tabs" id="tabs"></nav>
-
 <script>
 {
-const shop=[
-["Protein",[["eggs","Eggs","1 tray (30)",36,"Cheapest protein: 2 a day at breakfast plus dinners"],["chicken","Chicken thighs","1 kg",24,"3 lunch boxes: Wed, Thu, Fri"],["lentils","Lentils","500 g",9,"Cheap protein and fibre for 2–3 dinners"],["sardines","Canned sardines","2 cans",16,"Friday dinner, with omega-3"]]],
-["Carbs and dairy",[["rice","Rice","1 kg",14,"Lunch carbs; lasts into next week"],["milk","Milk","2 L",14,"Overnight oats, about 8 g protein a glass"],["yogurt","Plain yogurt","500 g",10,"Breakfast and afternoon snack"],["bread","Bread (khobz)","4",6,"With dinners"]]],
-["Vegetables and fruit",[["tomatoes","Tomatoes","1 kg",7,"Lentils and salads"],["onions","Onions","1 kg",7,"Flavour base for everything"],["carrots","Carrots","1 kg",5,"Roasted, and in the lentils"],["potatoes","Potatoes","1 kg",7,"Roasted with the chicken"],["cucumber","Cucumber + pepper","1 each",5,"Fresh salad"],["bananas","Bananas","1 kg",15,"Before the gym and in oats"],["oranges","Oranges","1 kg",6,"Snack and vitamin C"]]],
-["Only if missing",[["oats","Oats","1 kg",25,"Lasts about 2 weeks"],["basics","Oil, garlic, salt, spices, tomato paste","once",80,"Lasts about a month"],["boxes","3 lunch boxes + 1 jar","once",40,"For lunches and oats"]]]];
-const steps=[["s1",0,"Oven to 200°C. Chop carrots and potatoes into chunks."],["s2",5,"Season 1 kg chicken with oil, garlic, cumin, paprika, salt, pepper. Tray with the veg, bake 40–45 min."],["s3",10,"Lentils: fry onion and garlic, add 2 tomatoes, 1 carrot, tomato paste, spices, 500 g lentils, 1.5 L water. Simmer 35 min."],["s4",15,"Boil 8 eggs for 10 min, then into cold water."],["s5",25,"Rice: rinse 300 g, cook with 600 ml water, 15–18 min."],["s6",55,"Pack 3 boxes: a third of the chicken, rice and veg each. Cool, then fridge."],["s7",60,"Oats jar for tomorrow: 70 g oats, 1 spoon chia, 250 ml milk, 2 spoons yogurt."]];
-const meals=[["6:45","Banana + water",0],["7:30","Lower session",0],["8:45","Oats jar, banana, 2 boiled eggs",35],["13:00","Lunch box: chicken, rice, roasted veg",35],["16:30","Yogurt + orange",6],["20:00","Lentils, bread, 1 egg, salad",25]];
-const week=[["Every night","3 min: make tomorrow's oats jar"],["Saturday","Souk shop with the fixed list, about 275 MAD"],["Sunday afternoon","Prep 1, 75 min: chicken, rice and veg for Mon–Wed, plus a lentil pot"],["Wednesday evening","Prep 2, 40 min: chicken or chickpea stew with rice for Thu–Fri"]];
-const views={shop:["Shop today","Short shop for Wed–Sat. Tick items as they go in the bag."],prep:["Prep tonight","About 60 minutes. Steps overlap, so start each at its time."],today:["Tomorrow","Wednesday, leg day. Everything is already cooked."],week:["Every week","The routine that keeps it running on 300 MAD."]};
+const $=i=>document.getElementById(i),KEY="fuelweek.v1",SK="nutrition.sync.v1";
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let st={c:{},t0:0,log:[],updated:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!Array.isArray(st.log))st.log=[];
+let cfg={repo:"",tok:"",sha:"",last:0,err:""};
+try{cfg=Object.assign(cfg,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(SK,JSON.stringify(cfg))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let plan=null,boxes=[],base=0;
 const icons={shop:'<path d="M3 4h2l2 11h11l2-8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>',prep:'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',today:'<path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',week:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 const names={shop:"Shop",prep:"Prep",today:"Tomorrow",week:"Week"};
-const $=i=>document.getElementById(i),KEY="fuelweek.v1";
-let st={c:{},t0:0};
-try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const base=shop.slice(0,3).flatMap(g=>g[1]).reduce((a,x)=>a+x[3],0);
-const mm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
-$("list").innerHTML=shop.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([id,n,q,p,w])=>`<label class="row"><input type="checkbox" id="${id}" data-p="${p}"><span><b>${n}</b> <span class="q">· ${q}</span></span><span class="p">${p}</span><span class="w">${w}</span></label>`).join("")).join("");
-$("steps").innerHTML=steps.map(([id,m,s])=>`<label class="row" data-m="${m}"><input type="checkbox" id="${id}"><span>${s}</span><span class="chip">${mm(m)}</span></label>`).join("");
-$("meals").innerHTML=meals.map(([t,s,g])=>`<div class="meal"><span class="t">${t}</span><span>${s}</span><span class="g">${g?"~"+g+" g":""}</span></div>`).join("");
-const cols=["#b8f35a","#5fd4c4","#ff8a5b","#c9a7ff"];
-$("pbar").innerHTML=meals.filter(m=>m[2]).map((m,i)=>`<i style="flex:${m[2]};background:${cols[i]}" title="${m[1]}"></i>`).join("")+`<i style="flex:10"></i>`;
-$("week").innerHTML=week.map(([t,s])=>`<div class="card"><div class="t">${t}</div><div>${s}</div></div>`).join("");
-$("tabs").innerHTML=Object.keys(views).map(k=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24">${icons[k]}</svg>${names[k]}</a>`).join("");
-$("of").textContent=`of ~${base} MAD`;
-const boxes=[...document.querySelectorAll(".row input")];
-boxes.forEach(b=>{b.checked=!!st.c[b.id];b.addEventListener("change",()=>{b.checked?st.c[b.id]=1:delete st.c[b.id];save();total();tick()})});
-function total(){const s=boxes.filter(b=>b.checked&&b.dataset.p).reduce((a,b)=>a+ +b.dataset.p,0);$("sum").textContent=s+" MAD";$("arc").setAttribute("stroke-dasharray",Math.min(100,s/base*100)+" 100")}
-function clear(sel){document.querySelectorAll(sel+" input").forEach(b=>{b.checked=false;delete st.c[b.id]});save();total()}
+
+function render(){
+ const P=plan;
+ const core=P.shop.filter(g=>!g.optional).flatMap(g=>g.items);
+ base=P.shopTarget||core.reduce((a,x)=>a+x.price,0);
+ $("of").textContent="of ~"+base+" MAD";
+ $("list").innerHTML=P.shop.map(g=>'<div class="grp">'+esc(g.group)+'</div>'+g.items.map(x=>'<label class="row"><input type="checkbox" id="'+esc(x.id)+'" data-p="'+(+x.price||0)+'"><span><b>'+esc(x.name)+'</b> <span class="q">· '+esc(x.qty)+'</span></span><span class="p">'+(+x.price||0)+'</span><span class="w">'+esc(x.why)+'</span></label>').join("")).join("");
+ $("steps").innerHTML=P.steps.map(x=>'<label class="row" data-m="'+(+x.min||0)+'"><input type="checkbox" id="'+esc(x.id)+'"><span>'+esc(x.text)+'</span><span class="chip">'+mm(+x.min||0)+'</span></label>').join("");
+ $("prepNote").textContent=P.prepNote||"";
+ const tot=P.meals.reduce((a,m)=>a+(+m.protein||0),0);
+ $("pTotal").textContent="~"+tot+" g protein";
+ $("pTarget").textContent=P.proteinTarget||"";
+ $("meals").innerHTML=P.meals.map(m=>'<div class="meal"><span class="t">'+esc(m.time)+'</span><span>'+esc(m.text)+'</span><span class="g">'+(m.protein?"~"+(+m.protein)+" g":"")+'</span></div>').join("");
+ const cols=["#b8f35a","#5fd4c4","#ff8a5b","#c9a7ff"];
+ $("pbar").innerHTML=P.meals.filter(m=>m.protein).map((m,i)=>'<i style="flex:'+(+m.protein)+';background:'+cols[i%4]+'"></i>').join("")+'<i style="flex:10"></i>';
+ $("mealsNote").textContent=P.mealsNote||"";
+ const B=P.budget||{weekly:300,shop:275,basics:25};
+ $("wTitle").textContent=(+B.weekly)+" MAD a week";
+ $("split").innerHTML='<span style="flex:'+(+B.shop)+';background:var(--saf)">Shop '+(+B.shop)+'</span><span style="flex:'+(+B.basics)+';background:var(--tom);justify-content:center">'+(+B.basics)+'</span>';
+ $("week").innerHTML=P.week.map(w=>'<div class="card"><div class="t">'+esc(w.when)+'</div><div>'+esc(w.what)+'</div></div>').join("");
+ $("tabs").innerHTML=Object.keys(names).map(k=>'<a href="#'+k+'" data-k="'+k+'"><svg viewBox="0 0 24 24">'+icons[k]+'</svg>'+names[k]+'</a>').join("");
+ boxes=[...document.querySelectorAll(".row input")];
+ boxes.forEach(b=>b.addEventListener("change",()=>{b.checked?st.c[b.id]=1:delete st.c[b.id];changed()}));
+ apply();route();
+}
+function apply(){boxes.forEach(b=>{b.checked=!!st.c[b.id]});total();tick();logs()}
+function total(){const s=boxes.filter(b=>b.checked&&b.dataset.p).reduce((a,b)=>a+ +b.dataset.p,0);$("sum").textContent=s+" MAD";$("arc").setAttribute("stroke-dasharray",Math.min(100,base?s/base*100:0)+" 100")}
+function logs(){$("shopLog").innerHTML=st.log.filter(l=>l.type==="shop").slice(-4).reverse().map(l=>'<div class="log"><span>'+esc(l.date)+' · '+(+l.items||0)+' items ticked</span><b>'+(+l.paid)+' MAD</b></div>').join("")}
+function changed(){st.updated=Date.now();saveLocal();total();tick();logs();queue()}
+function clear(sel){document.querySelectorAll(sel+" input").forEach(b=>{b.checked=false;delete st.c[b.id]});changed()}
 $("clrShop").addEventListener("click",()=>clear("#list"));
-$("clrPrep").addEventListener("click",()=>{clear("#steps");st.t0=0;save();tick()});
-$("go").addEventListener("click",()=>{st.t0=Date.now();save();tick()});
+$("clrPrep").addEventListener("click",()=>{st.t0=0;clear("#steps")});
+$("go").addEventListener("click",()=>{st.t0=Date.now();changed()});
+$("paidForm").addEventListener("submit",e=>{e.preventDefault();const v=parseFloat($("paid").value);if(!(v>=0))return;
+ const items=boxes.filter(b=>b.checked&&b.dataset.p).map(b=>b.id);
+ st.log.push({type:"shop",date:today(),at:Date.now(),paid:v,estimate:base,items:items.length,ticked:items});$("paid").value="";changed()});
 function tick(){
  const on=!!st.t0;$("timer").classList.toggle("on",on);$("go").textContent=on?"Restart timer":"Start prep timer";
- const m=on?Math.floor((Date.now()-st.t0)/60000):-1;
- if(on)$("el").textContent=mm(Math.max(0,m));
+ const m=on?Math.floor((Date.now()-st.t0)/60000):-1;if(on)$("el").textContent=mm(Math.max(0,m));
  let nx=null;document.querySelectorAll("#steps .row").forEach(r=>{const s=+r.dataset.m,done=r.querySelector("input").checked;r.classList.toggle("now",on&&s<=m&&!done);if(on&&s>m&&!nx)nx=r});
- $("next").textContent=nx?`Next at ${nx.querySelector(".chip").textContent}: ${nx.querySelector("span").textContent.slice(0,60)}…`:(on?"All steps started.":"");
+ $("next").textContent=nx?"Next at "+nx.querySelector(".chip").textContent+": "+nx.querySelector("span").textContent.slice(0,60)+"…":(on?"All steps started.":"");
 }
 setInterval(tick,15000);
-function route(){const k=(location.hash.slice(1) in views)?location.hash.slice(1):"shop";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));$("title").textContent=views[k][0];$("lede").textContent=views[k][1];scrollTo(0,0)}
-addEventListener("hashchange",route);route();total();tick();
+function route(){const v=(plan&&plan.views)||{};const k=["shop","prep","today","week","sync"].includes(location.hash.slice(1))?location.hash.slice(1):"shop";
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+k));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+ $("title").textContent=(v[k]||[names[k]||"Sync"])[0];$("lede").textContent=(v[k]||["",""])[1]||"";scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---- sync with a private GitHub repository ---- */
+const API="https://api.github.com/repos/",PATH="data/nutrition.json";
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,""))));
+let timer=null,busy=false;
+function badge(state,txt){$("dot").className="dot "+state;$("syncLbl").textContent=txt}
+function show(){
+ if(!cfg.repo||!cfg.tok){badge("","Sync off");$("syncState").textContent="Not connected.";return}
+ if(cfg.err){badge("err","Sync error");$("syncState").textContent="Last error: "+cfg.err;return}
+ const t=cfg.last?new Date(cfg.last).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"never";
+ badge("ok","Synced "+t);$("syncState").textContent="Connected to "+cfg.repo+". Last sync "+t+".";
+}
+async function gh(method,body){
+ const r=await fetch(API+cfg.repo+"/contents/"+PATH,{method,headers:{"Authorization":"Bearer "+cfg.tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+ if(r.status===404&&method==="GET")return null;
+ if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}throw new Error(r.status+(m?" "+m:""))}
+ return r.json();
+}
+function payload(){return {app:"nutrition",schema:1,planVersion:plan&&plan.version,updated:st.updated,savedAt:new Date().toISOString(),checks:st.c,prepTimerStart:st.t0||0,log:st.log}}
+async function sync(){
+ if(!cfg.repo||!cfg.tok||busy||!navigator.onLine)return;busy=true;badge("busy","Syncing…");
+ try{
+  const cur=await gh("GET");
+  if(cur){cfg.sha=cur.sha;let remote=null;try{remote=JSON.parse(b64d(cur.content))}catch(e){}
+   if(remote&&(+remote.updated||0)>(+st.updated||0)){
+    const seen=new Set(st.log.map(l=>l.at));st.c=remote.checks||{};st.t0=+remote.prepTimerStart||0;
+    st.log=(remote.log||[]).concat(st.log.filter(l=>!(remote.log||[]).some(x=>x.at===l.at)));st.updated=+remote.updated;saveLocal();apply();
+    cfg.last=Date.now();cfg.err="";saveCfg();show();busy=false;return}
+   if(remote&&(+remote.updated||0)===(+st.updated||0)){cfg.last=Date.now();cfg.err="";saveCfg();show();busy=false;return}
+  }else cfg.sha="";
+  const put=await gh("PUT",{message:"Nutrition app sync "+new Date().toISOString(),content:b64e(JSON.stringify(payload(),null,1)),...(cfg.sha?{sha:cfg.sha}:{})});
+  cfg.sha=put.content&&put.content.sha||"";cfg.last=Date.now();cfg.err="";
+ }catch(e){cfg.err=String(e.message||e).slice(0,120)}
+ saveCfg();show();busy=false;
+}
+function queue(){clearTimeout(timer);timer=setTimeout(sync,2500)}
+$("syncForm").addEventListener("submit",e=>{e.preventDefault();const r=$("repo").value.trim().replace(/^https?:\/\/github.com\//,"").replace(/\/$/,""),t=$("tok").value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(r)){cfg.err="Repository must look like owner/name";saveCfg();show();return}
+ if(t)cfg.tok=t;cfg.repo=r;cfg.err="";cfg.sha="";saveCfg();$("tok").value="";show();sync()});
+$("syncNow").addEventListener("click",sync);
+$("disc").addEventListener("click",()=>{cfg={repo:"",tok:"",sha:"",last:0,err:""};saveCfg();$("repo").value="";show()});
+$("repo").value=cfg.repo||"";
+addEventListener("online",sync);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()});
+show();
+
+fetch("plan.json",{cache:"no-store"}).then(r=>r.json()).then(p=>{plan=p;render();sync()}).catch(()=>{$("lede").textContent="Couldn't load the plan. Open the app once while online."});
+
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const had=!!navigator.serviceWorker.controller;let done=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});
- navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
-  const chk=()=>reg.update().catch(()=>{});
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});
-  chk();
- }).catch(()=>{});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});chk()}).catch(()=>{});
 }
 }
 </script>
