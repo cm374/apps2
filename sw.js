@@ -5,6 +5,7 @@ self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);if(r.method!=="GET")return;
  if(u.pathname.includes("/crm/"))return;
  if(u.pathname.includes("/gym/"))return;
+ if(u.pathname.includes("/hq/"))return;
  if(u.hostname==="images.unsplash.com"){e.respondWith(caches.open("nutrition-photos").then(c=>c.match(r).then(h=>h||fetch(r).then(res=>{c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
  if(r.mode==="navigate"||u.pathname.endsWith(".json")){

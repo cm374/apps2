@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HQ</title>
+<meta name="description" content="Life areas, week plan, deadlines and money in one place.">
+<meta name="theme-color" content="#0D0A1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0D0A1F;--panel:#17132E;--panel2:#1E1940;--line:#2C2650;--on:#F6F4FF;--mut:#B3AFD2;--dim:#7A75A3;
+--gold:#FFB547;--glow:#8A8CFF;--ok:#3FD68C;--risk:#FF5C72;--sky:#6FD3FF;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--f:"Inter Tight","Helvetica Neue",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--on);font:16px/1.45 var(--f);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.num{font-variant-numeric:tabular-nums}
+.top{background:linear-gradient(135deg,#231B4D,#17132E);border-bottom:1px solid var(--line);padding:calc(14px + var(--safe-t)) 18px 14px}
+.top .in{position:relative;max-width:680px;margin:0 auto}
+.brand{font:800 13px var(--f);color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.top h1{font-size:clamp(28px,8vw,36px);font-weight:900;letter-spacing:-.04em;margin-top:6px}
+.top p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.syncbtn{position:absolute;right:0;top:-4px;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:17px;color:var(--mut);font:600 12px var(--f);text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}.dot.ok{background:var(--ok)}.dot.err{background:var(--risk)}.dot.busy{background:var(--sky)}.dot.wait{background:var(--gold)}.dot.demo{background:var(--glow)}
+.demo-bar{background:var(--glow);color:var(--ink);font:700 13px var(--f);text-align:center;padding:6px 10px}
+main{max-width:680px;margin:0 auto;padding:4px 16px calc(110px + var(--safe-b))}
+h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:24px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small,h2 a{font:500 13px var(--f);color:var(--mut);text-decoration:none}
+button,.btn{font:600 15px var(--f);min-height:44px;padding:0 16px;border-radius:22px;border:0;cursor:pointer;color:var(--on);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.b1{background:var(--gold);color:var(--ink)}.b2{background:var(--panel2);border:1px solid var(--line)}
+.bs{min-height:36px;padding:0 12px;font-size:14px;border-radius:18px}
+.danger{color:var(--risk);border:1px solid #4a1d2a;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.small{font-size:13px;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.note{background:var(--panel2);border-radius:14px;padding:12px 14px;font-size:15px;margin:12px 0}
+.note b{color:var(--gold)}
+.bar{height:8px;background:var(--ink);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--glow),var(--gold));border-radius:99px;transition:width .35s}
+.bar.big{height:14px}
+.pct{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:5px;gap:8px}
+.chip{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid currentColor;white-space:nowrap}
+.t-ok{color:var(--ok)}.t-warn{color:var(--gold)}.t-idea{color:var(--glow)}.t-risk{color:var(--risk)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:52px}
+.row:last-child{border-bottom:0}
+.row>div{flex:1}.row b{font-weight:600}.row small{display:block;color:var(--mut);font-size:13px}
+.row .when{font:600 13px var(--f);color:var(--mut);white-space:nowrap;text-align:right}
+.when.late{color:var(--risk)}.when.tod{color:var(--gold)}
+.tap{cursor:pointer}
+.ck{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;flex:none;border:1.5px solid var(--dim);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--ink)}
+.ck:checked{background:var(--gold);border-color:var(--gold)}
+.ck:checked::after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.ms{display:flex;gap:10px;align-items:center;padding:8px 4px;border-radius:10px;cursor:pointer;min-height:44px;font-size:15px}
+label.ms.done span{color:var(--dim);text-decoration:line-through}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border-radius:12px;padding:8px 10px;margin:8px 0}
+.ctr .lbl{font-size:14px}
+.mini{height:5px;background:var(--ink);border-radius:9px;margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--sky)}
+.ctr.full .mini i{background:var(--ok)}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl output{min-width:56px;text-align:center;font-weight:800}
+.ctl button{width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--ink);font:700 22px var(--f)}
+.facts{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.facts b{color:var(--on);font-weight:600}
+.area .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.area h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.area .sub{color:var(--mut);font-size:13px;margin-top:3px}
+.area .open{width:100%;background:none;padding:0;border-radius:0;display:block;text-align:left;white-space:normal;min-height:0}
+.ov{display:flex;justify-content:space-between;align-items:baseline}.ov b{font-size:34px;font-weight:900;letter-spacing:-.04em}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.day.past{opacity:.6}
+.day h3{font-size:17px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.day h3 span{font-size:12px;font-weight:700;color:var(--gold)}
+.pi{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.pi .ck{width:22px;height:22px;border-radius:6px;margin-top:1px}
+.pi .tm{color:var(--on);font-weight:700;white-space:nowrap}
+.pi span{color:var(--mut)}.pi.done span{text-decoration:line-through;color:var(--dim)}
+.kind{display:inline-block;font:700 10px var(--f);padding:2px 6px;border-radius:6px;background:var(--panel2);color:var(--glow);text-transform:uppercase;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.kind.money{color:var(--ok)}.kind.exam{color:var(--gold)}.kind.masters{color:var(--sky)}
+.big{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.money-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pp{margin:12px 0}.pp .h{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px;align-items:center}
+.pp.done .h span{color:var(--dim);text-decoration:line-through}
+.pp.cur{background:var(--panel2);border-radius:12px;padding:10px;margin:12px -10px}
+.amt{font-weight:800;white-space:nowrap}.amt.g{color:var(--ok)}.amt.r{color:var(--risk)}
+.settled{opacity:.5}.settled b{text-decoration:line-through}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.links a{background:var(--panel);border-radius:16px;padding:14px;color:var(--on);text-decoration:none;min-height:76px;border:1px solid var(--line)}
+.links a b{display:block;font-size:16px;font-weight:800;color:var(--gold)}.links a span{font-size:13px;color:var(--mut)}
+ol.first{padding-left:22px;margin:0}ol.first li{padding:7px 0;color:var(--mut);font-size:15px;cursor:pointer}ol.first li b{color:var(--on)}
+.field{display:block;margin:10px 0}.field>span{display:block;font-weight:600;font-size:13px;margin-bottom:4px;color:var(--mut)}
+.field input,.field select,.field textarea{width:100%;font:16px var(--f);min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--on);padding:0 12px}
+.field textarea{padding:10px 12px;min-height:120px;resize:vertical;line-height:1.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;min-height:46px;font-weight:600;font-size:15px}
+.tog input{width:24px;height:24px;accent-color:var(--gold)}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+.back{margin:12px 0 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(23,19,46,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 10px calc(8px + var(--safe-b));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;z-index:10}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);text-decoration:none;font:600 11px var(--f);padding:6px 0;border-radius:14px;min-height:48px}
+nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--ink);background:var(--gold)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheetIn{background:var(--panel);width:100%;max-width:680px;margin:0 auto;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:12px 16px calc(24px + var(--safe-b));border-top:1px solid var(--line);overscroll-behavior:contain}
+.sheetTop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-12px;background:var(--panel);padding:6px 0;z-index:1}
+.sheetTop b{font-size:19px;font-weight:800}.x{min-height:40px;width:40px;padding:0}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + var(--safe-b));z-index:40;max-width:520px;margin:0 auto;background:var(--on);color:var(--ink);border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast[hidden]{display:none}.toast button{background:var(--ink);color:var(--gold);min-height:38px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar" hidden>Demo mode · sample data, nothing is synced</div>
+<header class="top"><div class="in">
+<a class="syncbtn" href="#more" id="syncBtn"><span class="dot" id="dot"></span><span id="syncLbl">Sync off</span></a>
+<div class="brand">HQ · step by step</div>
+<h1 id="title">Today</h1>
+<p id="lede"></p>
+</div></header>
+<main id="main"></main>
+<div class="sheet" id="sheet" hidden><div class="sheetIn" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sheetTop"><b id="sheetT"></b><button class="b2 x" data-act="close" type="button" aria-label="Close">✕</button></div><div id="sheetB"></div></div></div>
+<div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button type="button" id="toastB"></button></div>
+<nav class="tabs" id="tabs"></nav>
+<script>
+{
+const $=i=>document.getElementById(i);
+const DEMO=new URLSearchParams(location.search).has("demo");
+const KEY=DEMO?"hq.demo.v1":"hq.data.v1",SK="hq.sync.v1",PK="hq.prefs.v1",SHARED=["nutrition.sync.v1","crm.sync.v1"],PATH="data/hq.json",API="https://api.github.com/repos/",SCHEMA=1;
+const COLS=["areas","milestones","counters","plan","deadlines","owed","owe","purchases","waiting","first"];
+const SINGLE=["money","settings"];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=v=>esc(v).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const p2=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const[y,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fD=s=>s?pd(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).replace(",",""):"";
+const fLong=s=>pd(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const mName=k=>pd(k+"-01").toLocaleDateString("en-GB",{month:"long"});
+const iso=()=>new Date().toISOString();
+const ts=x=>Date.parse(x||0)||0;
+const uid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nf=new Intl.NumberFormat("en-GB",{maximumFractionDigits:0});
+const cp=o=>JSON.parse(JSON.stringify(o));
+const byOrder=(a,b)=>(a.order??999)-(b.order??999)||(a.id<b.id?-1:a.id>b.id?1:0);
+const rel=s=>{const n=dayDiff(today(),s);return n===0?"Today":n===1?"Tomorrow":n<0?(-n)+(n===-1?" day late":" days late"):n<7?fD(s):fD(s)+" · "+n+"d"};
+const relC=s=>{const n=dayDiff(today(),s);return n<0?"late":n===0?"tod":""};
+/* home month: the current month, or next month in the last 3 days (so January goals start counting on 29 Dec) */
+function homeMonth(){const t=today(),d=pd(t),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),lead=+(S().monthLeadDays??3);
+ if(d.getDate()>last-lead){const n=new Date(d.getFullYear(),d.getMonth()+1,1);return ds(n).slice(0,7)}return t.slice(0,7)}
+
+/* ---------- data ---------- */
+const DEFSET={homeCounters:[{kind:"pitch",label:"Pitches sent",target:30,area:"growth"},{kind:"gym",label:"Training sessions",target:24,area:"life"},{kind:"posts",label:"Videos posted",target:12,area:"content"}],monthLeadDays:3,updatedAt:""};
+const blank=()=>({app:"hq",schema:SCHEMA,updatedAt:"",money:{rule:"100% of client money saved. Salary pays for living.",saved:0,currency:"MAD",updatedAt:""},settings:cp(DEFSET),...Object.fromEntries(COLS.map(c=>[c,[]]))});
+function norm(x){const o=blank();if(!x||typeof x!=="object")return o;o.updatedAt=x.updatedAt||"";
+ SINGLE.forEach(k=>{if(x[k]&&typeof x[k]==="object")o[k]=Object.assign(o[k],x[k])});
+ if(!Array.isArray(o.settings.homeCounters))o.settings.homeCounters=cp(DEFSET.homeCounters);
+ COLS.forEach(c=>{o[c]=(Array.isArray(x[c])?x[c]:[]).filter(r=>r&&r.id).map(r=>Object.assign({},r,{id:String(r.id)})).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});return o}
+const isEmpty=d=>COLS.every(c=>!d[c].length)&&!d.money.updatedAt;
+const newer=(a,b)=>ts(a&&a.updatedAt)>=ts(b&&b.updatedAt)?a:b;
+function merge(L,R){const o=blank();SINGLE.forEach(k=>o[k]=cp(newer(L[k],R[k])));o.updatedAt=ts(L.updatedAt)>ts(R.updatedAt)?L.updatedAt:R.updatedAt;
+ COLS.forEach(c=>{const m=new Map();R[c].forEach(x=>m.set(x.id,x));L[c].forEach(x=>{const r=m.get(x.id);m.set(x.id,r?newer(x,r):x)});o[c]=[...m.values()].map(cp).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});return o}
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
+const same=(a,b)=>canon(Object.assign({},a,{updatedAt:0}))===canon(Object.assign({},b,{updatedAt:0}));
+
+let D=blank();try{D=norm(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+let cfg={repo:"",tok:"",sha:"",last:0,err:""};try{Object.assign(cfg,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+let prefs={mute:false};try{Object.assign(prefs,JSON.parse(localStorage.getItem(PK)||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(SK,JSON.stringify(cfg))}catch(e){}};
+const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Couldn't save on this phone.")}}
+function sharedKey(){for(const k of SHARED){try{const n=JSON.parse(localStorage.getItem(k)||"null");if(n&&n.tok)return{tok:n.tok,repo:n.repo,from:k.split(".")[0]}}catch(e){}}return null}
+const auth=()=>{if(DEMO)return null;if(cfg.tok)return{tok:cfg.tok,repo:cfg.repo||"cm374/nutrition-data",from:"hq"};const s=sharedKey();return s?{tok:s.tok,repo:cfg.repo||s.repo||"cm374/nutrition-data",from:s.from}:null};
+const S=()=>D.settings,M=()=>D.money;
+if(DEMO&&isEmpty(D))D=demoData();
+const live=c=>D[c].filter(x=>!x.deleted);
+const get=(c,id)=>D[c].find(x=>x.id===id);
+function put(c,o){o.updatedAt=iso();if(!o.id)o.id=uid(c.slice(0,2));const i=D[c].findIndex(x=>x.id===o.id);if(i<0)D[c].push(o);else D[c][i]=o;return o}
+function changed(){D.updatedAt=iso();persist();render();queue()}
+const msOf=a=>live("milestones").filter(m=>m.area===a).sort(byOrder);
+const ctrOf=a=>live("counters").filter(m=>m.area===a).sort(byOrder);
+
+/* ---------- sound ---------- */
+let actx=null;
+function pop(on){if(prefs.mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+ const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type="sine";
+ o.frequency.setValueAtTime(on?660:520,t);o.frequency.exponentialRampToValueAtTime(on?1320:330,t+.09);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+ o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+
+/* ---------- ui bits ---------- */
+let tT=0,tFn=null;
+function toast(msg,label,fn){$("toastT").textContent=msg;$("toastB").textContent=label||"OK";tFn=fn||null;$("toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$("toast").hidden=true;tFn=null},fn?6000:3000)}
+$("toastB").onclick=()=>{$("toast").hidden=true;const f=tFn;tFn=null;if(f)f()};
+function openSheet(t,html){$("sheetT").textContent=t;$("sheetB").innerHTML=html;$("sheet").hidden=false;document.body.style.overflow="hidden"}
+function closeSheet(){$("sheet").hidden=true;$("sheetB").innerHTML="";document.body.style.overflow=""}
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+const btn=(t,act,d,cls)=>'<button type="button" class="'+(cls||"b2")+'" data-act="'+act+'"'+Object.entries(d||{}).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join("")+'>'+t+'</button>';
+const bar=(p,cls)=>'<div class="bar'+(cls?" "+cls:"")+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p)+'"><span style="width:'+Math.max(0,Math.min(100,p))+'%"></span></div>';
+const money=n=>nf.format(+n||0)+" "+esc(M().currency||"MAD");
+const ICON={today:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',areas:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',money:'<rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const TABS=[["today","Today"],["areas","Areas"],["week","Week"],["money","Money"],["more","More"]];
+$("tabs").innerHTML=TABS.map(([k,t])=>'<a href="#'+k+'" data-k="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>'+t+'</a>').join("");
+if(DEMO)$("demoBar").hidden=false;
+
+/* ---------- pieces ---------- */
+function msRow(m){return '<label class="ms'+(m.done?" done":"")+'"><input type="checkbox" class="ck" data-ms="'+esc(m.id)+'"'+(m.done?" checked":"")+'><span>'+md(m.title)+'</span></label>'}
+function ctrRow(c,label){const n=+c.n||0,t=+c.target||0;return '<div class="ctr'+(t&&n>=t?" full":"")+'"><div><div class="lbl">'+md(label||c.label)+'</div>'+(t?'<div class="mini"><i style="width:'+Math.min(100,n/t*100)+'%"></i></div>':"")+'</div><div class="ctl"><button type="button" data-ctr="'+esc(c.id)+'" data-s="-1" aria-label="Minus one: '+esc(label||c.label)+'">−</button><output class="num">'+n+(t?"/"+t:"")+'</output><button type="button" data-ctr="'+esc(c.id)+'" data-s="1" aria-label="Plus one: '+esc(label||c.label)+'">+</button></div></div>'}
+function homeCounter(h){const mk=homeMonth(),id="c-"+h.kind+"-"+mk;return get("counters",id)&&!get("counters",id).deleted?get("counters",id):{id,area:h.area,label:h.label+", "+mName(mk),target:h.target,n:0,kind:h.kind,month:mk,_virtual:true}}
+function areaPct(a){const ms=msOf(a.id),n=ms.filter(m=>m.done).length;return{n,t:ms.length,p:ms.length?n/ms.length*100:0}}
+function msDone(id){const m=get("milestones",id);return !!(m&&m.done)}
+function path(){let left=+M().saved||0;return live("purchases").sort(byOrder).map(p=>{const done=p.ms?msDone(p.ms):!!p.done;let have=0;if(done)have=+p.target||0;else{have=Math.min(left,+p.target||0);left-=have}return Object.assign({},p,{done,have,pct:p.target?have/p.target*100:0})})}
+function nextDeadlines(n){const t=today();return live("deadlines").filter(d=>!d.done&&d.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:String(a.time||"")<String(b.time||"")?-1:1).filter(d=>d.date>=addDays(t,-14)).slice(0,n)}
+const KINDS={exam:"Exam",masters:"Master's",money:"Money",admin:"Admin",client:"Client",other:"Other"};
+function dlRow(d){return '<div class="row"><input type="checkbox" class="ck" data-dl="'+esc(d.id)+'"'+(d.done?" checked":"")+' aria-label="Done: '+esc(d.title)+'"><div class="tap" data-act="editDl" data-id="'+esc(d.id)+'"><b>'+md(d.title)+'</b><small><span class="kind '+esc(d.kind||"")+'">'+esc(KINDS[d.kind]||"Other")+'</span>'+md(d.note||"")+'</small></div><div class="when '+relC(d.date)+'">'+esc(rel(d.date))+(d.time?'<br>'+esc(d.time):"")+'</div></div>'}
+function planItems(day){return (day.items||[]).map((it,i)=>'<label class="pi'+(it.done?" done":"")+'"><input type="checkbox" class="ck" data-pi="'+esc(day.id)+'" data-i="'+i+'"'+(it.done?" checked":"")+'><div>'+(it.time?'<span class="tm">'+esc(it.time)+'</span> ':"")+'<span>'+md(it.text)+'</span></div></label>').join("")}
+function connectCard(){if(DEMO||!isEmpty(D))return"";return '<div class="note"><b>Nothing here yet.</b> Your HQ lives in your private data repository. '+(auth()?"Syncing with your saved GitHub key…":"Open More → Sync and paste your GitHub key once.")+' Want a look first? <a href="?demo=1" style="color:var(--gold)">Open the demo</a>.</div>'}
+
+/* ---------- views ---------- */
+let view="today",areaId=null;
+const V={
+today(){const t=today(),day=live("plan").find(p=>p.date===t),pth=path(),cur=pth.find(p=>!p.done),all=live("milestones"),dn=all.filter(m=>m.done).length;
+ return connectCard()
+ +'<h2>Today\'s plan'+(day&&day.tag?'<small>'+esc(day.tag)+'</small>':"")+'</h2><div class="card">'+(day&&(day.items||[]).length?planItems(day):'<div class="empty">No plan for today. '+(live("plan").length?'<a href="#week" style="color:var(--gold)">See the week</a>':"The Sunday planner fills the week.")+'</div>')+'</div>'
+ +'<h2>Next deadlines<a href="#more" data-act="addDl">+ Add</a></h2><div class="card">'+(nextDeadlines(5).map(dlRow).join("")||'<div class="empty">Nothing coming up.</div>')+'</div>'
+ +'<h2>This month<small>'+esc(mName(homeMonth()))+'</small></h2>'+S().homeCounters.map(h=>ctrRow(homeCounter(h),h.label)).join("")
+ +(cur?'<h2>Saving for<small>'+money(M().saved)+' saved</small></h2><div class="card tap" data-act="go" data-to="money"><div class="pp" style="margin:0"><div class="h"><b>'+md(cur.title)+'</b><span class="amt">'+nf.format(cur.have)+' / '+money(cur.target)+'</span></div>'+bar(cur.pct,"big")+'<div class="pct"><span>'+(cur.when?esc(cur.when):"")+'</span><span>'+Math.round(cur.pct)+'%</span></div></div></div>':"")
+ +(all.length?'<div class="card"><div class="ov"><span class="small">Overall milestones</span><b class="num">'+Math.round(dn/all.length*100)+'%</b></div>'+bar(dn/all.length*100)+'<div class="pct"><span>'+dn+' of '+all.length+' done</span><a href="#areas" style="color:var(--gold)">Areas →</a></div></div>':"")},
+areas(){const A=live("areas").sort(byOrder);if(!A.length)return connectCard()||'<div class="empty">No areas yet.</div>';
+ return A.map(a=>{const p=areaPct(a);return '<article class="card area" id="a-'+esc(a.id)+'"><button type="button" class="open" data-act="area" data-id="'+esc(a.id)+'"><div class="hd"><div><h3>'+md(a.title)+'</h3><div class="sub">'+md(a.sub||"")+'</div></div><span class="chip t-'+esc(a.tone||"ok")+'">'+esc(a.status||"")+'</span></div>'+bar(p.p)+'<div class="pct num"><span>'+p.n+' of '+p.t+' milestones</span><span>'+Math.round(p.p)+'% · open →</span></div></button>'
+  +((a.facts||[]).length?'<ul class="facts">'+a.facts.slice(0,2).map(f=>'<li>'+md(f)+'</li>').join("")+(a.facts.length>2?'<li class="small">+'+(a.facts.length-2)+' more</li>':"")+'</ul>':"")
+  +ctrOf(a.id).map(c=>ctrRow(c)).join("")
+  +'<div style="margin-top:8px">'+msOf(a.id).map(msRow).join("")+'</div></article>'}).join("")},
+area(){const a=get("areas",areaId);if(!a||a.deleted)return '<div class="empty">That area is gone.</div>'+btn("← Areas","go",{to:"areas"},"b2 back");const p=areaPct(a);
+ return '<div class="cta back">'+btn("← Areas","go",{to:"areas"},"b2 bs")+btn("Edit area","editArea",{id:a.id},"b2 bs")+'</div>'
+ +'<div class="card area"><div class="hd"><div><div class="sub">'+md(a.sub||"")+'</div></div><span class="chip t-'+esc(a.tone||"ok")+'">'+esc(a.status||"")+'</span></div>'+bar(p.p,"big")+'<div class="pct num"><span>'+p.n+' of '+p.t+' milestones</span><span>'+Math.round(p.p)+'%</span></div>'
+ +((a.facts||[]).length?'<ul class="facts">'+a.facts.map(f=>'<li>'+md(f)+'</li>').join("")+'</ul>':"")+'</div>'
+ +(ctrOf(a.id).length?'<h2>Counters</h2>'+ctrOf(a.id).map(c=>ctrRow(c)).join(""):"")
+ +'<h2>Milestones<a href="#" data-act="addMs" data-id="'+esc(a.id)+'">+ Add</a></h2><div class="card">'+(msOf(a.id).map(m=>'<div style="display:flex;align-items:center;gap:4px"><div style="flex:1">'+msRow(m)+'</div><button type="button" class="bs b2" data-act="editMs" data-id="'+esc(m.id)+'" aria-label="Edit milestone">✎</button></div>').join("")||'<div class="empty">No milestones.</div>')+'</div>'},
+week(){const t=today(),P=live("plan").sort((a,b)=>a.date<b.date?-1:1);
+ return (P.length?P.map(d=>'<section class="day'+(d.date===t?" today":d.date<t?" past":"")+'" id="d-'+esc(d.date)+'"><h3>'+esc(fD(d.date))+(d.date===t?" · today":"")+'<span>'+esc(d.tag||"")+'</span></h3>'+planItems(d)+'<div class="cta" style="margin:6px 0 0">'+btn("Edit day","editDay",{id:d.id},"b2 bs")+'</div></section>').join(""):connectCard()||'<div class="empty">No week plan yet.</div>')
+ +'<div class="cta">'+btn("+ Add a day","editDay",{},"b2")+'</div>'},
+money(){const m=M(),pth=path(),ow=live("owed").sort(byOrder),io=live("owe").sort(byOrder),sumO=ow.filter(x=>!x.settled).reduce((s,x)=>s+(+x.amount||0),0),sumI=io.filter(x=>!x.settled).reduce((s,x)=>s+(+x.amount||0),0);
+ return '<div class="note"><b>The rule:</b> '+md(m.rule||"")+'</div>'
+ +'<div class="card"><div class="money-top"><div><div class="small">Saved now</div><div class="big num" id="savedNow">'+money(m.saved)+'</div></div>'+btn("Edit","editSaved",{},"b1 bs")+'</div></div>'
+ +'<h2>Owed to me<small>'+money(sumO)+'</small></h2><div class="card">'+(ow.map(x=>owRow("owed",x)).join("")||'<div class="empty">Nobody owes you.</div>')+'<div class="cta">'+btn("+ Add","editOw",{c:"owed"},"b2 bs")+'</div></div>'
+ +'<h2>I owe<small>'+money(sumI)+'</small></h2><div class="card">'+(io.map(x=>owRow("owe",x)).join("")||'<div class="empty">You owe nothing.</div>')+'<div class="cta">'+btn("+ Add","editOw",{c:"owe"},"b2 bs")+'</div></div>'
+ +'<h2>Purchase path<small>in order</small></h2><div class="card">'+(pth.map((p,i)=>{const cur=!p.done&&pth.findIndex(q=>!q.done)===i;return '<div class="pp'+(p.done?" done":"")+(cur?" cur":"")+'"><div class="h"><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" class="ck" data-pp="'+esc(p.id)+'"'+(p.done?" checked":"")+' aria-label="Done: '+esc(p.title)+'"><span>'+(i+1)+'. '+md(p.title)+'</span></label><button type="button" class="bs b2" data-act="editPp" data-id="'+esc(p.id)+'" aria-label="Edit">✎</button></div>'+bar(p.pct)+'<div class="pct"><span>'+(p.done?"Done":nf.format(p.have)+" / "+money(p.target))+(p.when?" · "+esc(p.when):"")+'</span><span>'+Math.round(p.pct)+'%</span></div></div>'}).join("")||'<div class="empty">No purchase goals.</div>')
+ +'<div class="cta">'+btn("+ Add goal","editPp",{},"b2 bs")+'</div><p class="small">Saved money fills the goals in order. Ticking a goal marks it bought.</p></div>'
+ +'<div class="cta">'+btn("Edit the rule","editRule",{},"b2 bs")+'</div>'},
+more(){const W=live("waiting").sort(byOrder),F=live("first").sort(byOrder),a=auth();
+ return '<h2>What to do first<a href="#" data-act="editList" data-c="first">+ Add</a></h2><div class="card">'+(F.length?'<ol class="first">'+F.map(x=>'<li data-act="editList" data-c="first" data-id="'+esc(x.id)+'"'+(x.done?' class="settled"':"")+'>'+md(x.text)+'</li>').join("")+'</ol>':'<div class="empty">Nothing listed.</div>')+'</div>'
+ +'<h2>Waiting on other people<a href="#" data-act="editList" data-c="waiting">+ Add</a></h2><div class="card">'+(W.map(x=>'<div class="row tap'+(x.done?" settled":"")+'" data-act="editList" data-c="waiting" data-id="'+esc(x.id)+'"><div>'+md(x.text)+'</div><span class="small">✎</span></div>').join("")||'<div class="empty">Nobody.</div>')+'</div>'
+ +'<h2>Other apps</h2><div class="links"><a href="../"><b>Nutrition</b><span>Meals, shopping, prep</span></a><a href="../crm/"><b>Clients</b><span>Leads, pitches, money</span></a></div>'
+ +'<h2 id="sync">Sync</h2><div class="card"><p id="syncState" class="small" style="margin:0 0 8px"></p>'
+ +(DEMO?'<p class="small">Demo mode never syncs. '+btn("Reset demo","resetDemo",{},"b2 bs")+' <a class="btn b2 bs" href="./">Leave demo</a></p>':
+  '<form data-form="sync"><label class="field"><span>Private data repository</span><input name="repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(cfg.repo||(a&&a.repo)||"cm374/nutrition-data")+'"></label>'
+  +'<label class="field"><span>GitHub key (fine-grained token)</span><input name="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(cfg.tok?"Saved. Paste only to replace it.":a?"Using the key from your "+(a.from==="crm"?"Clients":"Nutrition")+" app.":"github_pat_…")+'"></label>'
+  +'<div class="cta"><button class="b1" type="submit">Connect and sync</button>'+btn("Sync now","syncNow")+(cfg.tok?btn("Forget key","disc",{},"danger"):"")+'</div></form>'
+  +'<p class="small">The key stays on this phone. Data goes to '+esc(PATH)+' in your private repository. Needs Contents: Read and write.</p>')
+ +'</div><h2>Settings</h2><div class="card"><label class="tog">Tick sound<input type="checkbox" id="sndTog"'+(prefs.mute?"":" checked")+'></label><div class="cta">'+btn("Export backup (JSON)","exp")+'</div><p class="small">HQ v1 · schema '+SCHEMA+'</p></div>'}
+};
+function owRow(c,x){return '<div class="row'+(x.settled?" settled":"")+'"><input type="checkbox" class="ck" data-ow="'+esc(c)+'" data-id="'+esc(x.id)+'"'+(x.settled?" checked":"")+' aria-label="Settled: '+esc(x.who)+'"><div class="tap" data-act="editOw" data-c="'+c+'" data-id="'+esc(x.id)+'"><b>'+md(x.who)+'</b>'+(x.note?'<small>'+md(x.note)+'</small>':"")+'</div><div style="text-align:right"><div class="amt '+(c==="owed"?"g":"r")+'">'+money(x.amount)+'</div>'+(x.due?'<div class="when '+(x.settled?"":relC(x.due))+'" style="font-size:12px">'+esc(rel(x.due))+'</div>':"")+'</div></div>'}
+
+const TITLES={today:"Today",areas:"Areas",week:"Week",money:"Money",more:"More"};
+function render(){const k=view==="area"?"areas":view;document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+ const a=view==="area"&&get("areas",areaId);$("title").textContent=a?a.title.replace(/\*\*/g,""):TITLES[view];
+ $("lede").textContent=view==="today"?fLong(today()):view==="week"?"Day by day":view==="money"?"Saved, owed and what's next":view==="areas"?live("areas").length+" life areas":view==="area"?"":"Lists, apps and sync";
+ const y=scrollY;$("main").innerHTML=V[view]();scrollTo(0,y);show();
+ const st=$("sndTog");if(st)st.onchange=()=>{prefs.mute=!st.checked;savePrefs();if(st.checked)pop(true)}}
+function route(){const h=location.hash.slice(1);if(h.startsWith("area/")){view="area";areaId=decodeURIComponent(h.slice(5))}else view=V[h]&&h!=="area"?h:"today";
+ $("main").innerHTML="";render();scrollTo(0,0);
+ if(view==="week"){const el=$("d-"+today());if(el)el.scrollIntoView({block:"start"});scrollBy(0,-12)}}
+addEventListener("hashchange",route);
+
+/* ---------- forms ---------- */
+function fld(label,name,val,type,extra){type=type||"text";
+ if(type==="textarea")return '<label class="field"><span>'+label+'</span><textarea name="'+name+'" '+(extra||"")+'>'+esc(val)+'</textarea></label>';
+ if(type==="select")return '<label class="field"><span>'+label+'</span><select name="'+name+'">'+Object.entries(extra).map(([k,v])=>'<option value="'+esc(k)+'"'+(k===val?" selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label>';
+ return '<label class="field"><span>'+label+'</span><input name="'+name+'" type="'+type+'" value="'+esc(val??"")+'" '+(type==="number"?'inputmode="decimal" step="any"':'')+' '+(extra||"")+'></label>'}
+function form(name,id,body,canDel,c){return '<form data-form="'+name+'"'+(id?' data-id="'+esc(id)+'"':"")+(c?' data-c="'+esc(c)+'"':"")+'>'+body+'<div class="cta"><button class="b1" type="submit">Save</button>'+(canDel&&id?'<button type="button" class="danger" data-act="del" data-c="'+esc(c)+'" data-id="'+esc(id)+'">Delete</button>':"")+'</div></form><p class="small">Use **double stars** for bold.</p>'}
+const TONES={ok:"Green · on track",warn:"Gold · needs attention",idea:"Violet · idea / starting",risk:"Red · at risk"};
+function del(c,id){const o=get(c,id);if(!o)return;const before=cp(o);o.deleted=true;put(c,o);changed();closeSheet();toast("Deleted.","Undo",()=>{put(c,Object.assign(before,{deleted:false}));changed()})}
+
+const A={
+ close:closeSheet,
+ go:d=>{location.hash=d.to},
+ area:d=>{location.hash="area/"+encodeURIComponent(d.id)},
+ del:d=>del(d.c,d.id),
+ editArea:d=>{const a=get("areas",d.id);openSheet("Edit area",form("area",a.id,fld("Title","title",a.title)+fld("One-line description","sub",a.sub||"")+'<div class="two">'+fld("Status","status",a.status||"")+fld("Colour","tone",a.tone||"ok","select",TONES)+'</div>'+fld("Facts (one per line)","facts",(a.facts||[]).join("\n"),"textarea")))},
+ addMs:d=>openSheet("New milestone",form("ms","",fld("Milestone","title","","text",'autofocus')+'<input type="hidden" name="area" value="'+esc(d.id)+'">')),
+ editMs:d=>{const m=get("milestones",d.id);openSheet("Edit milestone",form("ms",m.id,fld("Milestone","title",m.title)+'<input type="hidden" name="area" value="'+esc(m.area)+'">',true,"milestones"))},
+ addDl:()=>A.editDl({}),
+ editDl:d=>{const x=d.id?get("deadlines",d.id):{date:today(),kind:"other"};openSheet(d.id?"Edit deadline":"New deadline",form("dl",d.id,fld("What","title",x.title||"")+'<div class="two">'+fld("Date","date",x.date||"","date")+fld("Time (optional)","time",x.time||"","text",'placeholder="14:00"')+'</div>'+fld("Type","kind",x.kind||"other","select",KINDS)+fld("Note","note",x.note||""),true,"deadlines"))},
+ editDay:d=>{const x=d.id?get("plan",d.id):{date:today(),items:[]};openSheet(d.id?"Edit "+fD(x.date):"New day",form("day",d.id,fld("Date","date",x.date,"date")+fld("Theme","tag",x.tag||"")+fld("Items, one per line: time | what","items",(x.items||[]).map(i=>(i.time?i.time+" | ":"")+i.text).join("\n"),"textarea"),true,"plan"))},
+ editSaved:()=>openSheet("Saved now",form("saved","",fld("Amount saved ("+esc(M().currency||"MAD")+")","saved",M().saved||0,"number",'autofocus')+'<div class="cta">'+[500,1000,2500].map(n=>btn("+"+nf.format(n),"addSaved",{n},"b2 bs")).join("")+'</div>')),
+ addSaved:d=>{const m=cp(M());m.saved=(+m.saved||0)+ +d.n;m.updatedAt=iso();D.money=m;changed();closeSheet();toast("Saved now: "+nf.format(m.saved)+".")},
+ editRule:()=>openSheet("The rule",form("rule","",fld("Rule","rule",M().rule||"","textarea")+fld("Currency","currency",M().currency||"MAD"))),
+ editOw:d=>{const x=d.id?get(d.c,d.id):{};openSheet((d.id?"Edit":"Add")+(d.c==="owed"?" · owed to me":" · I owe"),form("ow",d.id,fld(d.c==="owed"?"Who owes you":"Who you owe","who",x.who||"")+'<div class="two">'+fld("Amount","amount",x.amount||"","number")+fld("Due (optional)","due",x.due||"","date")+'</div>'+fld("Note","note",x.note||""),true,d.c))},
+ editPp:d=>{const x=d.id?get("purchases",d.id):{};openSheet(d.id?"Edit goal":"New goal",form("pp",d.id,fld("Goal","title",x.title||"")+'<div class="two">'+fld("Target amount","target",x.target||"","number")+fld("When (optional)","when",x.when||"","text",'placeholder="end Jan"')+'</div>'+fld("Order","order",x.order??live("purchases").length+1,"number"),true,"purchases"))},
+ editList:d=>{const x=d.id?get(d.c,d.id):{};openSheet(d.c==="first"?"What to do first":"Waiting on",form("list",d.id,fld("Text","text",x.text||"","textarea",'style="min-height:80px"')+fld("Order","order",x.order??live(d.c).length+1,"number")+(d.id?'<label class="tog">Done<input type="checkbox" name="done"'+(x.done?" checked":"")+'></label>':""),true,d.c))},
+ syncNow:()=>{if(!auth()){cfg.err="Paste your GitHub key first.";saveCfg();show();return}if(!navigator.onLine){cfg.err="No internet right now. Your changes are safe on this phone.";saveCfg();show();return}cfg.err="";sync()},
+ disc:()=>{cfg={repo:cfg.repo,tok:"",sha:"",last:0,err:""};saveCfg();render();toast("Key forgotten on this app.")},
+ exp:()=>{const b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hq-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)},
+ resetDemo:()=>{D=demoData();persist();render();toast("Demo reset.")}
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;if(e.target.closest("input")&&!el.matches("input"))return;const f=A[el.dataset.act];if(!f)return;e.preventDefault();e.stopPropagation();f(el.dataset,el)});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-ctr]");if(!b)return;const id=b.dataset.ctr,s=+b.dataset.s;let c=get("counters",id);
+ if(!c){const h=S().homeCounters.find(h=>id==="c-"+h.kind+"-"+homeMonth());if(!h)return;c=homeCounter(h);delete c._virtual}else c=cp(c);
+ const v=Math.max(0,(+c.n||0)+s);if(v===(+c.n||0)&&get("counters",id))return;c.n=v;put("counters",c);if(s>0&&c.target&&v===+c.target)pop(true);changed()});
+document.addEventListener("change",e=>{const el=e.target,ds_=el.dataset;
+ if(ds_.ms){const m=cp(get("milestones",ds_.ms));m.done=el.checked;m.doneAt=el.checked?iso():"";put("milestones",m);pop(el.checked);changed();return}
+ if(ds_.dl){const x=cp(get("deadlines",ds_.dl));x.done=el.checked;put("deadlines",x);pop(el.checked);changed();if(el.checked)toast("Done: "+x.title.replace(/\*\*/g,""),"Undo",()=>{x.done=false;put("deadlines",x);changed()});return}
+ if(ds_.pi){const x=cp(get("plan",ds_.pi));x.items[+ds_.i].done=el.checked;put("plan",x);pop(el.checked);changed();return}
+ if(ds_.pp){const p=cp(get("purchases",ds_.pp));if(p.ms&&get("milestones",p.ms)){const m=cp(get("milestones",p.ms));m.done=el.checked;m.doneAt=el.checked?iso():"";put("milestones",m)}else{p.done=el.checked;put("purchases",p)}pop(el.checked);changed();return}
+ if(ds_.ow){const x=cp(get(ds_.ow,ds_.id));x.settled=el.checked;put(ds_.ow,x);pop(el.checked);changed();
+  if(el.checked&&ds_.ow==="owed"&&+x.amount)toast("Received "+nf.format(x.amount)+". Add it to saved?","Add",()=>A.addSaved({n:x.amount}));return}});
+const F={
+ area:(f,v)=>{const a=cp(get("areas",f.dataset.id));a.title=v("title")||a.title;a.sub=v("sub");a.status=v("status");a.tone=v("tone");a.facts=v("facts").split("\n").map(s=>s.trim()).filter(Boolean);put("areas",a);changed();closeSheet();toast("Saved.")},
+ ms:(f,v)=>{if(!v("title"))return toast("Write the milestone.");const id=f.dataset.id,m=id?cp(get("milestones",id)):{id:uid("ms"),done:false,order:msOf(v("area")).length+1};m.title=v("title");m.area=v("area");put("milestones",m);changed();closeSheet();toast(id?"Saved.":"Milestone added.")},
+ dl:(f,v)=>{if(!v("title")||!v("date"))return toast("Add what and when.");const id=f.dataset.id,x=id?cp(get("deadlines",id)):{id:uid("dl"),done:false};["title","date","time","kind","note"].forEach(k=>x[k]=v(k));put("deadlines",x);changed();closeSheet();toast("Saved.")},
+ day:(f,v)=>{if(!v("date"))return toast("Pick a date.");const id=f.dataset.id,old=id?get("plan",id):live("plan").find(p=>p.date===v("date")),x=old?cp(old):{id:v("date")};
+  const prev=new Map((x.items||[]).map(i=>[(i.time||"")+"|"+i.text,i.done]));x.date=v("date");x.tag=v("tag");
+  x.items=v("items").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf("|");const it=i>=0?{time:s.slice(0,i).trim(),text:s.slice(i+1).trim()}:{time:"",text:s};const dn=prev.get(it.time+"|"+it.text);if(dn)it.done=true;return it});
+  put("plan",x);changed();closeSheet();toast("Saved.")},
+ saved:(f,v)=>{const m=cp(M());m.saved=Math.max(0,+v("saved")||0);m.updatedAt=iso();D.money=m;changed();closeSheet();toast("Saved.")},
+ rule:(f,v)=>{const m=cp(M());m.rule=v("rule");m.currency=v("currency")||"MAD";m.updatedAt=iso();D.money=m;changed();closeSheet();toast("Saved.")},
+ ow:(f,v)=>{if(!v("who"))return toast("Add a name.");const c=f.dataset.c,id=f.dataset.id,x=id?cp(get(c,id)):{id:uid(c),settled:false,order:live(c).length+1};x.who=v("who");x.amount=+v("amount")||0;x.due=v("due");x.note=v("note");put(c,x);changed();closeSheet();toast("Saved.")},
+ pp:(f,v)=>{if(!v("title"))return toast("Name the goal.");const id=f.dataset.id,x=id?cp(get("purchases",id)):{id:uid("pp"),done:false};x.title=v("title");x.target=+v("target")||0;x.when=v("when");x.order=+v("order")||0;put("purchases",x);changed();closeSheet();toast("Saved.")},
+ list:(f,v,fd)=>{if(!v("text"))return toast("Write something.");const c=f.dataset.c,id=f.dataset.id,x=id?cp(get(c,id)):{id:uid(c)};x.text=v("text");x.order=+v("order")||0;x.done=fd.get("done")==="on";put(c,x);changed();closeSheet();toast("Saved.")},
+ sync:(f,v)=>{const r=(v("repo")||"cm374/nutrition-data").replace(/^https?:\/\/github.com\//,"").replace(/\/$/,""),t=v("tok");
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){cfg.err="Repository must look like owner/name";saveCfg();show();return}if(t)cfg.tok=t;
+  cfg.repo=r;cfg.err="";cfg.sha="";saveCfg();f.elements.tok.value="";if(!auth()){cfg.err="Paste your GitHub key first.";saveCfg();show();return}render();sync()}
+};
+document.addEventListener("submit",e=>{const f=e.target,h=F[f.dataset.form];if(!h)return;e.preventDefault();const fd=new FormData(f);h(f,k=>String(fd.get(k)??"").trim(),fd)});
+
+/* ---------- sync (same approach as the Clients app: GET, merge per record by updatedAt, PUT with sha) ---------- */
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,""))));
+let timer=null,busy=false,again=false;
+function badge(s,t){$("dot").className="dot "+s;$("syncLbl").textContent=t}
+function show(){const el=$("syncState"),set=t=>{if(el)el.textContent=t};
+ if(DEMO){badge("demo","Demo");set("Demo mode: sample data on this phone only.");return}
+ const a=auth();if(!a){badge(cfg.err?"err":"","Sync off");set(cfg.err||"Not connected. Your data is only on this phone.");return}
+ if(busy){badge("busy","Syncing…");set("Syncing with "+a.repo+"…");return}
+ if(cfg.err){const e=cfg.err;badge("err","Sync error");set("Last error: "+e+(/^401/.test(e)?" Your key is wrong or expired. Paste a new one.":/^404/.test(e)?" The key can't see this repository.":/^403/.test(e)?" The key needs Contents: Read and write.":"")+" Your data is safe on this phone.");return}
+ const t=cfg.last?new Date(cfg.last).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"never";
+ if(!navigator.onLine){badge("wait","Offline");set("Offline. Changes stay on this phone and sync when you're back online. Last sync "+t+".");return}
+ badge(cfg.last?"ok":"",cfg.last?"Synced "+t:"Not synced");set("Connected to "+a.repo+(a.from!=="hq"?" with your "+(a.from==="crm"?"Clients":"Nutrition")+" app's key":"")+". Last sync "+t+".")}
+async function gh(a,method,body,raw){
+ const r=await fetch(API+a.repo+"/contents/"+PATH,{method,headers:{"Authorization":"Bearer "+a.tok,"Accept":raw?"application/vnd.github.raw":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+ if(r.status===404&&method==="GET")return null;
+ if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}throw new Error(r.status+(m?" "+m:""))}
+ return raw?r.text():r.json()}
+async function sync(){const a=auth();
+ if(!a||!navigator.onLine){show();return}if(busy){again=true;return}busy=true;show();
+ try{for(let i=0;i<3;i++){
+   const cur=await gh(a,"GET");let R=null;cfg.sha=cur?cur.sha:"";
+   if(cur){let txt=cur.content?b64d(cur.content):"";if(!txt&&cur.size>0)txt=await gh(a,"GET",null,true);try{R=norm(JSON.parse(txt))}catch(e){throw new Error("The hq.json in your repository is not valid JSON. Not overwriting it.")}}
+   const Mg=R?(isEmpty(D)?R:merge(D,R)):D;
+   if(!same(Mg,D)){D=Mg;persist();if($("sheet").hidden)render()}
+   if(R&&same(Mg,R))break;
+   if(!R&&isEmpty(D))break;
+   try{const res=await gh(a,"PUT",{message:"HQ app sync "+iso(),content:b64e(JSON.stringify(Object.assign({},D,{app:"hq",schema:SCHEMA}),null,1)),...(cfg.sha?{sha:cfg.sha}:{})});cfg.sha=res.content&&res.content.sha||"";break}
+   catch(e){if(i<2&&/^(409|422)/.test(e.message))continue;throw e}}
+  cfg.last=Date.now();cfg.err=""}
+ catch(e){cfg.err=String(e.message||e).slice(0,140)}
+ busy=false;saveCfg();show();if(again){again=false;queue()}}
+function queue(){clearTimeout(timer);if(auth())timer=setTimeout(sync,2500)}
+addEventListener("online",()=>{show();sync()});addEventListener("offline",show);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync();else if(timer){clearTimeout(timer);sync()}});
+
+/* ---------- demo data: obviously fake, dates relative to today ---------- */
+function demoData(){const t=today(),T="2000-01-01T00:00:00.000Z",o=blank(),r=(c,x)=>o[c].push(Object.assign({updatedAt:T},x));
+ o.money={rule:"100% of side-gig money saved. (Demo)",saved:1800,currency:"MAD",updatedAt:T};
+ [["school","Demo School","Sample: finishing a pretend degree.","ok","On track",["**Final project** due in 3 weeks","Study group on **Thursdays**"]],
+  ["gigs","Demo Side Gigs","Sample freelance work.","warn","Chasing",["**Acme Bakery**: 3 of 8 videos delivered","**Foo Gym** owes 400"]],
+  ["growth","Demo Big Client Hunt","Sample: land one bigger client.","idea","Starting",["Offer: sample editing package"]],
+  ["content","Demo Content","Sample channel.","warn","Behind",["Goal: 3 posts a week"]],
+  ["life","Demo Life","Sample health and hobbies.","ok","Steady",["Ukulele on Sundays (demo)"]]]
+ .forEach((a,i)=>r("areas",{id:a[0],title:a[1],sub:a[2],tone:a[3],status:a[4],facts:a[5],order:i+1}));
+ [["d1","school","Pick project topic",true],["d2","school","Write first draft",false],["d3","school","Book practice exam",false],["d4","gigs","Send invoice to Acme Bakery",true],["d5","gigs","Deliver Foo Gym reels",false],["d6","growth","Write one-page offer",false],["d7","growth","Make 2 demo edits",false],["d8","content","Script 3 videos",true],["d9","content","Post 3 in one week",false],["d10","life","Run 5 km",false]]
+ .forEach((m,i)=>r("milestones",{id:m[0],area:m[1],title:m[2],done:m[3],order:i+1}));
+ const hm=homeMonth();r("counters",{id:"c-pitch-"+hm,area:"growth",label:"Pitches sent, "+mName(hm),target:30,n:7,kind:"pitch",month:hm,order:1});
+ r("counters",{id:"c-acme",area:"gigs",label:"Acme Bakery videos delivered",target:8,n:3,order:1});
+ for(let i=-1;i<6;i++){const d=addDays(t,i);r("plan",{id:d,date:d,tag:["admin","study","gigs","outreach","rest","shoot","review"][i+1],items:[{time:"9:00",text:"Demo task A for "+fD(d)},{time:"14:00",text:"**Demo** task B"},{time:"",text:"Evening: sample errand"}]})}
+ [["e1",3,"exam","Demo exam: Pretend Economics","10:00"],["e2",6,"money","Foo Gym pays 400",""],["e3",10,"masters","Demo Master's application closes",""],["e4",15,"admin","Renew sample ID card",""],["e5",21,"exam","Demo final project due","23:59"],["e6",30,"other","Sample later thing",""]]
+ .forEach(x=>r("deadlines",{id:x[0],date:addDays(t,x[1]),kind:x[2],title:x[3],time:x[4],done:false}));
+ r("owed",{id:"o1",who:"Foo Gym (demo)",amount:400,due:addDays(t,6),note:"Sample invoice",settled:false,order:1});
+ r("owed",{id:"o2",who:"Jane Example",amount:150,note:"Lunch money",settled:false,order:2});
+ r("owe",{id:"w1",who:"John Sample",amount:200,due:addDays(t,4),settled:false,order:1});
+ [["p1","Pay back John Sample",200,"this week"],["p2","Demo phone",3000,"next month"],["p3","Demo laptop",5000,"spring"],["p4","Emergency fund (demo)",2000,"summer"]].forEach((p,i)=>r("purchases",{id:p[0],title:p[1],target:p[2],when:p[3],order:i+1,done:false}));
+ r("waiting",{id:"wt1",text:"**Jane Example**: reply about the sample shoot",order:1});r("waiting",{id:"wt2",text:"**Foo Gym**: the 400",order:2});
+ r("first",{id:"f1",text:"**Today**: finish demo task A",order:1});r("first",{id:"f2",text:"**This week**: send 10 sample pitches",order:2});
+ o.updatedAt=T;return o}
+
+route();sync();
+window.__hq={get D(){return D},merge,norm,sync,homeMonth};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done&&$("sheet").hidden){done=true;location.reload()}});
+ navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()});chk()}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
