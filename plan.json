@@ -269,6 +269,10 @@
   "learn": [
    "Learn to cook",
    "Kit, then 7 lessons from zero to Sunday meal-prep hero."
+  ],
+  "meals": [
+   "Meals",
+   "Pick what you eat each day. The prep plan updates itself."
   ]
  },
  "learn": {
@@ -466,5 +470,436 @@
    "why": "Slow, soulful, good for a long prep",
    "url": "https://open.spotify.com/search/blues%20classics"
   }
- ]
+ ],
+ "recipes": [
+  {
+   "id": "oats",
+   "slot": "b",
+   "name": "Overnight oats + 2 eggs",
+   "protein": 35,
+   "cost": 7,
+   "time": "3 min the night before",
+   "keeps": "make nightly",
+   "pic": {
+    "base": "jar",
+    "c": [
+     "#e9d8b4",
+     "#b8f35a",
+     "#eef3ef"
+    ]
+   },
+   "ing": [
+    "70 g oats",
+    "1 spoon chia",
+    "250 ml milk",
+    "2 spoons yogurt",
+    "1 banana",
+    "2 boiled eggs"
+   ],
+   "steps": [
+    "In a jar: oats, chia, milk and yogurt. Stir, close, fridge overnight.",
+    "In the morning, slice the banana on top.",
+    "Eat with 2 boiled eggs from your batch."
+   ],
+   "watch": "overnight oats easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=overnight+oats+easy"
+  },
+  {
+   "id": "omelette-sandwich",
+   "slot": "b",
+   "name": "Egg & tomato khobz sandwich",
+   "protein": 22,
+   "cost": 5,
+   "time": "10 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#f2c94c",
+     "#ff8a5b",
+     "#d9a066"
+    ]
+   },
+   "ing": [
+    "3 eggs",
+    "1 tomato",
+    "¼ onion",
+    "½ khobz",
+    "Salt, cumin"
+   ],
+   "steps": [
+    "Fry the chopped onion and tomato 3 minutes in a little oil.",
+    "Beat the eggs with salt and cumin, pour in, stir gently until just set.",
+    "Fill the khobz."
+   ],
+   "watch": "moroccan egg tomato breakfast",
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+egg+tomato+breakfast"
+  },
+  {
+   "id": "chicken-rice",
+   "slot": "l",
+   "name": "Spiced chicken, rice & roasted veg",
+   "protein": 35,
+   "cost": 10,
+   "time": "50 min batch",
+   "keeps": "3–4 days",
+   "pic": {
+    "base": "box",
+    "c": [
+     "#ff8a5b",
+     "#eef3ef",
+     "#f2994a"
+    ]
+   },
+   "ing": [
+    "1 kg chicken thighs (3–4 boxes)",
+    "300 g rice",
+    "3 carrots",
+    "3 potatoes",
+    "Garlic, cumin, paprika, salt, oil"
+   ],
+   "steps": [
+    "Oven to 200°C. Chop carrots and potatoes.",
+    "Rub chicken with oil, garlic and spices; tray with the veg.",
+    "Roast 40–45 minutes; cook the rice meanwhile.",
+    "Split into boxes, cool, fridge."
+   ],
+   "watch": "chicken rice meal prep oven",
+   "watchUrl": "https://www.youtube.com/results?search_query=chicken+rice+meal+prep+oven"
+  },
+  {
+   "id": "chickpea-stew",
+   "slot": "l",
+   "name": "Chicken & chickpea stew with rice",
+   "protein": 32,
+   "cost": 9,
+   "time": "45 min batch",
+   "keeps": "3–4 days",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#e2a35c",
+     "#ff8a5b",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "500 g chicken pieces",
+    "250 g dry chickpeas (soaked overnight) or 2 cans",
+    "1 onion, 2 tomatoes",
+    "Ras el hanout, turmeric, salt",
+    "300 g rice"
+   ],
+   "steps": [
+    "Fry onion, then brown the chicken with the spices.",
+    "Add chopped tomatoes, chickpeas and 600 ml water.",
+    "Simmer 35 minutes with the lid on, until thick.",
+    "Serve with rice; pack into boxes."
+   ],
+   "watch": "moroccan chicken chickpea stew",
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+chicken+chickpea+stew"
+  },
+  {
+   "id": "lentil-box",
+   "slot": "l",
+   "name": "Lentils, 2 eggs & bread",
+   "protein": 28,
+   "cost": 5,
+   "time": "40 min batch",
+   "keeps": "4 days",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#a0522d",
+     "#eef3ef",
+     "#f2c94c"
+    ]
+   },
+   "ing": [
+    "Lentil pot from the Prep tab",
+    "2 boiled eggs",
+    "½ khobz"
+   ],
+   "steps": [
+    "Fill a box with lentils from your pot.",
+    "Add 2 boiled eggs, cut in half.",
+    "Take bread separately so it stays fresh."
+   ],
+   "watch": "moroccan lentils recipe adas",
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas"
+  },
+  {
+   "id": "sardine-bowl",
+   "slot": "l",
+   "name": "Sardine rice bowl & salad",
+   "protein": 28,
+   "cost": 8,
+   "time": "15 min",
+   "keeps": "2 days",
+   "pic": {
+    "base": "box",
+    "c": [
+     "#8fa3b0",
+     "#eef3ef",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [
+    "1 can sardines",
+    "1 portion cooked rice",
+    "Tomato, cucumber, onion",
+    "Lemon, cumin, salt"
+   ],
+   "steps": [
+    "Chop tomato, cucumber and a little onion.",
+    "Add lemon, cumin and salt.",
+    "Box: rice, sardines on top, salad on the side."
+   ],
+   "watch": "sardine rice bowl easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=sardine+rice+bowl+easy"
+  },
+  {
+   "id": "kefta",
+   "slot": "l",
+   "name": "Kefta meatballs in tomato sauce",
+   "protein": 30,
+   "cost": 14,
+   "time": "40 min batch",
+   "keeps": "3 days",
+   "pic": {
+    "base": "pot",
+    "c": [
+     "#8b3a2b",
+     "#ff8a5b",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "500 g minced meat (kefta)",
+    "1 onion, parsley, cumin, paprika",
+    "4 tomatoes or 1 can",
+    "300 g rice or bread"
+   ],
+   "steps": [
+    "Mix meat with grated onion, chopped parsley and spices; roll small balls.",
+    "Simmer chopped tomatoes with garlic 10 minutes.",
+    "Add the meatballs, cover, cook 15 minutes. Crack 2 eggs on top for extra protein.",
+    "Pack with rice."
+   ],
+   "watch": "moroccan kefta tagine tomato",
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+kefta+tagine+tomato"
+  },
+  {
+   "id": "lentils",
+   "slot": "d",
+   "name": "Lentils, bread & salad",
+   "protein": 25,
+   "cost": 4,
+   "time": "reheat 5 min",
+   "keeps": "4 days",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#a0522d",
+     "#ff8a5b",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [
+    "Lentil pot",
+    "1 egg",
+    "½ khobz",
+    "Tomato-cucumber salad"
+   ],
+   "steps": [
+    "Reheat a bowl of lentils until steaming.",
+    "Add a boiled or fried egg.",
+    "Serve with bread and salad."
+   ],
+   "watch": "moroccan lentils recipe adas",
+   "watchUrl": "https://www.youtube.com/results?search_query=moroccan+lentils+recipe+adas"
+  },
+  {
+   "id": "shakshuka",
+   "slot": "d",
+   "name": "Shakshuka (eggs in tomato sauce)",
+   "protein": 21,
+   "cost": 6,
+   "time": "20 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "pan",
+    "c": [
+     "#e04a2f",
+     "#f2c94c",
+     "#eef3ef"
+    ]
+   },
+   "ing": [
+    "3 eggs",
+    "3 tomatoes",
+    "1 onion, 1 pepper",
+    "Garlic, cumin, paprika",
+    "Bread"
+   ],
+   "steps": [
+    "Fry onion and pepper 5 minutes, add garlic and spices.",
+    "Add chopped tomatoes, simmer 10 minutes until thick.",
+    "Make 3 holes, crack in the eggs, cover 5 minutes.",
+    "Eat with bread."
+   ],
+   "watch": "shakshuka easy beginner",
+   "watchUrl": "https://www.youtube.com/results?search_query=shakshuka+easy+beginner"
+  },
+  {
+   "id": "bissara",
+   "slot": "d",
+   "name": "Bissara (fava bean soup) + egg",
+   "protein": 22,
+   "cost": 4,
+   "time": "40 min",
+   "keeps": "3 days",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#c5d86d",
+     "#eef3ef",
+     "#ff8a5b"
+    ]
+   },
+   "ing": [
+    "250 g dried split fava beans",
+    "3 garlic cloves",
+    "Olive oil, cumin, paprika",
+    "1 egg",
+    "Bread"
+   ],
+   "steps": [
+    "Rinse beans; cook with garlic in 1.2 L water for 35 minutes.",
+    "Blend or mash until smooth, add salt.",
+    "Serve with a swirl of olive oil, cumin, paprika and an egg."
+   ],
+   "watch": "bissara moroccan fava bean soup",
+   "watchUrl": "https://www.youtube.com/results?search_query=bissara+moroccan+fava+bean+soup"
+  },
+  {
+   "id": "sardine-potato",
+   "slot": "d",
+   "name": "Sardines, potatoes & salad",
+   "protein": 25,
+   "cost": 8,
+   "time": "20 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#8fa3b0",
+     "#e9d8b4",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [
+    "1 can sardines",
+    "2 potatoes",
+    "Tomato, cucumber",
+    "Lemon"
+   ],
+   "steps": [
+    "Boil potato chunks 15 minutes, drain.",
+    "Make a quick tomato-cucumber salad with lemon.",
+    "Plate with the sardines."
+   ],
+   "watch": "sardines potatoes salad easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=sardines+potatoes+salad+easy"
+  },
+  {
+   "id": "omelette",
+   "slot": "d",
+   "name": "Vegetable omelette & bread",
+   "protein": 22,
+   "cost": 5,
+   "time": "10 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "pan",
+    "c": [
+     "#f2c94c",
+     "#5fd4c4",
+     "#ff8a5b"
+    ]
+   },
+   "ing": [
+    "3 eggs",
+    "Onion, tomato, pepper",
+    "Bread, salad"
+   ],
+   "steps": [
+    "Soften chopped vegetables 4 minutes.",
+    "Pour in beaten eggs, cook on low until set.",
+    "Fold, serve with bread and salad."
+   ],
+   "watch": "vegetable omelette easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=vegetable+omelette+easy"
+  },
+  {
+   "id": "free",
+   "slot": "any",
+   "name": "Family meal / free",
+   "protein": 0,
+   "cost": 0,
+   "time": "—",
+   "keeps": "—",
+   "pic": {
+    "base": "star",
+    "c": [
+     "#b8f35a",
+     "#ff8a5b",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [],
+   "steps": [
+    "Enjoy. Try to include a protein: meat, fish, eggs or legumes."
+   ],
+   "watch": "",
+   "watchUrl": ""
+  }
+ ],
+ "defaultWeek": {
+  "mon": {
+   "b": "oats",
+   "l": "chicken-rice",
+   "d": "lentils"
+  },
+  "tue": {
+   "b": "oats",
+   "l": "chicken-rice",
+   "d": "omelette"
+  },
+  "wed": {
+   "b": "oats",
+   "l": "chicken-rice",
+   "d": "lentils"
+  },
+  "thu": {
+   "b": "oats",
+   "l": "lentil-box",
+   "d": "shakshuka"
+  },
+  "fri": {
+   "b": "oats",
+   "l": "sardine-bowl",
+   "d": "sardine-potato"
+  },
+  "sat": {
+   "b": "omelette-sandwich",
+   "l": "free",
+   "d": "omelette"
+  },
+  "sun": {
+   "b": "omelette-sandwich",
+   "l": "free",
+   "d": "free"
+  }
+ }
 }
