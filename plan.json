@@ -398,6 +398,10 @@
   "meals": [
    "Meals",
    "Your week, cooked for one. Tap anything to see how it's made."
+  ],
+  "stats": [
+   "Stats",
+   "What you ate, against your targets."
   ]
  },
  "learn": {
@@ -632,7 +636,10 @@
     "src": "https://images.unsplash.com/photo-1665495369300-a48a9f526bcf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "quokkabottles",
     "byUrl": "https://unsplash.com/@quokkabottle?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 560,
+   "carbs": 70,
+   "fat": 16
   },
   {
    "id": "omelette-sandwich",
@@ -668,7 +675,10 @@
     "src": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8M3x8ZWdnJTIwc2FuZHdpY2glMjBicmVha2Zhc3R8ZW58MHx8fHwxNzk4NTU2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Joseph Gonzalez",
     "byUrl": "https://unsplash.com/@miracletwentyone?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 430,
+   "carbs": 40,
+   "fat": 20
   },
   {
    "id": "chicken-rice",
@@ -705,7 +715,10 @@
     "src": "https://images.unsplash.com/photo-1788227356559-7e9a7a2846cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Bayu Syaits",
     "byUrl": "https://unsplash.com/@bayusyaits?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 620,
+   "carbs": 65,
+   "fat": 18
   },
   {
    "id": "chickpea-stew",
@@ -742,7 +755,10 @@
     "src": "https://images.unsplash.com/photo-1708782340356-ce953d631630?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Rimsha Noor",
     "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 600,
+   "carbs": 70,
+   "fat": 15
   },
   {
    "id": "lentil-box",
@@ -776,7 +792,10 @@
     "src": "https://images.unsplash.com/photo-1708782340354-96cdbd9f70d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Rimsha Noor",
     "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 520,
+   "carbs": 65,
+   "fat": 12
   },
   {
    "id": "sardine-bowl",
@@ -811,7 +830,10 @@
     "src": "https://images.unsplash.com/photo-1644085128570-3f9782b47f80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Alma Agencia D",
     "byUrl": "https://unsplash.com/@almaagenciad?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 560,
+   "carbs": 60,
+   "fat": 20
   },
   {
    "id": "kefta",
@@ -847,7 +869,10 @@
     "src": "https://images.unsplash.com/photo-1708782342102-ee13e9ac16f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Rimsha Noor",
     "byUrl": "https://unsplash.com/@rimshaj123?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 650,
+   "carbs": 60,
+   "fat": 25
   },
   {
    "id": "lentils",
@@ -882,7 +907,10 @@
     "src": "https://images.unsplash.com/photo-1714298927751-8490e19750e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Md Mahdi",
     "byUrl": "https://unsplash.com/@mahdi17?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 480,
+   "carbs": 60,
+   "fat": 12
   },
   {
    "id": "shakshuka",
@@ -919,7 +947,10 @@
     "src": "https://images.unsplash.com/photo-1665469222974-a4bbbff56914?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Andrew Relf",
     "byUrl": "https://unsplash.com/@andrew_relf?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 420,
+   "carbs": 35,
+   "fat": 20
   },
   {
    "id": "bissara",
@@ -955,7 +986,10 @@
     "src": "https://images.unsplash.com/photo-1613478881379-175a54184a27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NHx8ZmF2YSUyMGJlYW4lMjBzb3VwfGVufDB8fHx8MTc5ODU1NjI4N3ww&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Aneta Pawlik",
     "byUrl": "https://unsplash.com/@anetakpawlik?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 450,
+   "carbs": 55,
+   "fat": 14
   },
   {
    "id": "sardine-potato",
@@ -990,7 +1024,10 @@
     "src": "https://images.unsplash.com/photo-1700760933440-5c6a4b4224a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxhbGx8fHx8fHx8fHwxNzk4NTU2Mjg2fA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Farhad Ibrahimzade",
     "byUrl": "https://unsplash.com/@ferhadd?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 480,
+   "carbs": 45,
+   "fat": 20
   },
   {
    "id": "omelette",
@@ -1024,7 +1061,10 @@
     "src": "https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8MXx8b21lbGV0dGUlMjBwbGF0ZXxlbnwwfHx8fDE3OTg1NTYyODZ8MA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Bakd&Raw by Karolin Baitinger",
     "byUrl": "https://unsplash.com/@bakdandraw?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 400,
+   "carbs": 35,
+   "fat": 20
   },
   {
    "id": "leftovers",
@@ -1056,44 +1096,466 @@
     "src": "https://images.unsplash.com/photo-1609915437016-85693e56470f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc5NDI2fDB8MXxzZWFyY2h8NXx8bWVhbCUyMHByZXAlMjBjb250YWluZXJzJTIwY2hpY2tlbiUyMHJpY2V8ZW58MHx8fHwxNzk4NTU2OTM4fDA&ixlib=rb-4.1.0&q=80&w=400",
     "by": "Kate Trifo",
     "byUrl": "https://unsplash.com/@katetrifo?utm_source=nutrition_app&utm_medium=referral"
-   }
+   },
+   "kcal": 550,
+   "carbs": 55,
+   "fat": 18
+  },
+  {
+   "id": "bolognese",
+   "slot": "l",
+   "name": "Pasta bolognese (half mince, half lentils)",
+   "protein": 32,
+   "kcal": 640,
+   "carbs": 80,
+   "fat": 15,
+   "cost": 10,
+   "time": "45 min batch",
+   "keeps": "3–4 days",
+   "pic": {
+    "base": "pan",
+    "c": [
+     "#c0392b",
+     "#f2c94c",
+     "#a0522d"
+    ]
+   },
+   "ing": [
+    "250 g minced meat",
+    "150 g lentils (rinsed)",
+    "400 g pasta (4 portions)",
+    "1 onion, 2 garlic cloves, 1 carrot",
+    "4 tomatoes or 1 can + 1 spoon tomato paste",
+    "Oregano or herbes de Provence, salt, pepper"
+   ],
+   "steps": [
+    "Fry chopped onion, carrot and garlic 5 minutes.",
+    "Add the mince and brown it, breaking it up.",
+    "Add lentils, tomatoes, tomato paste, herbs and 400 ml water. Simmer 30 minutes until thick.",
+    "Cook the pasta in salted boiling water (check the packet time), drain.",
+    "Box: pasta with sauce on top. The lentils halve the cost and add fibre."
+   ],
+   "watch": "lentil bolognese meal prep",
+   "watchUrl": "https://www.youtube.com/results?search_query=lentil+bolognese+meal+prep"
+  },
+  {
+   "id": "tuna-pasta",
+   "slot": "l",
+   "name": "Tuna tomato pasta",
+   "protein": 30,
+   "kcal": 580,
+   "carbs": 75,
+   "fat": 12,
+   "cost": 9,
+   "time": "20 min",
+   "keeps": "make fresh (20 min)",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#e04a2f",
+     "#d9a066",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [
+    "100 g pasta",
+    "1 can tuna (drained)",
+    "2 tomatoes or ½ can",
+    "1 garlic clove, chilli flakes",
+    "Olive oil, salt, parsley"
+   ],
+   "steps": [
+    "Boil the pasta in salted water.",
+    "Meanwhile fry garlic in a little oil, add chopped tomatoes, cook 8 minutes.",
+    "Stir in the tuna and some pasta water.",
+    "Toss with the pasta and parsley."
+   ],
+   "watch": "tuna tomato pasta easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=tuna+tomato+pasta+easy"
+  },
+  {
+   "id": "chicken-pasta",
+   "slot": "l",
+   "name": "Creamy chicken & yogurt pasta",
+   "protein": 38,
+   "kcal": 650,
+   "carbs": 75,
+   "fat": 14,
+   "cost": 11,
+   "time": "30 min batch",
+   "keeps": "3 days",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#eef3ef",
+     "#f2c94c",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "300 g chicken breast or thigh, in strips",
+    "300 g pasta (3 portions)",
+    "200 g plain yogurt",
+    "2 garlic cloves, paprika, salt, pepper",
+    "Spinach or peas (optional)"
+   ],
+   "steps": [
+    "Season and pan-fry the chicken 8–10 minutes until cooked through.",
+    "Cook the pasta, keep a cup of pasta water.",
+    "Off the heat, mix yogurt with garlic and a splash of pasta water (heat makes yogurt split).",
+    "Combine pasta, chicken and sauce; add spinach or peas."
+   ],
+   "watch": "healthy chicken pasta greek yogurt",
+   "watchUrl": "https://www.youtube.com/results?search_query=healthy+chicken+pasta+greek+yogurt"
+  },
+  {
+   "id": "aglio",
+   "slot": "d",
+   "name": "Spaghetti aglio e olio + 2 eggs",
+   "protein": 22,
+   "kcal": 560,
+   "carbs": 70,
+   "fat": 20,
+   "cost": 5,
+   "time": "15 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#f2c94c",
+     "#eef3ef",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "90 g spaghetti",
+    "2 garlic cloves, sliced",
+    "Chilli flakes, parsley",
+    "1 spoon olive oil",
+    "2 eggs (fried or boiled)"
+   ],
+   "steps": [
+    "Boil the spaghetti in salted water.",
+    "Warm oil with garlic and chilli on low heat until golden, not brown.",
+    "Toss the spaghetti with the oil and some pasta water, add parsley.",
+    "Top with 2 eggs for protein."
+   ],
+   "watch": "spaghetti aglio e olio",
+   "watchUrl": "https://www.youtube.com/results?search_query=spaghetti+aglio+e+olio"
+  },
+  {
+   "id": "minestrone",
+   "slot": "d",
+   "name": "Minestrone with beans",
+   "protein": 18,
+   "kcal": 420,
+   "carbs": 60,
+   "fat": 10,
+   "cost": 5,
+   "time": "40 min",
+   "keeps": "4 days",
+   "pic": {
+    "base": "pot",
+    "c": [
+     "#e04a2f",
+     "#b8f35a",
+     "#f2c94c"
+    ]
+   },
+   "ing": [
+    "1 onion, 2 carrots, 1 zucchini, 2 potatoes",
+    "1 can white beans or 200 g soaked",
+    "3 tomatoes or ½ can",
+    "80 g small pasta",
+    "Herbs, salt, pepper; 1 egg or cheese on top"
+   ],
+   "steps": [
+    "Fry onion and carrot 5 minutes.",
+    "Add the other chopped vegetables, tomatoes and 1.5 L water. Simmer 20 minutes.",
+    "Add beans and pasta, cook 10 minutes more.",
+    "Serve with an egg or a little cheese for extra protein."
+   ],
+   "watch": "minestrone soup easy",
+   "watchUrl": "https://www.youtube.com/results?search_query=minestrone+soup+easy"
+  },
+  {
+   "id": "pizza",
+   "slot": "d",
+   "name": "Homemade khobz pizza",
+   "protein": 30,
+   "kcal": 620,
+   "carbs": 60,
+   "fat": 22,
+   "cost": 12,
+   "time": "20 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#e04a2f",
+     "#f2c94c",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "1 khobz, split in two",
+    "3 spoons tomato sauce or paste",
+    "60 g mozzarella or local cheese",
+    "100 g leftover chicken or 1 can tuna",
+    "Onion, pepper, oregano"
+   ],
+   "steps": [
+    "Oven to 220°C.",
+    "Spread tomato on each khobz half.",
+    "Add chicken or tuna, vegetables, then cheese and oregano.",
+    "Bake 8–10 minutes until the cheese bubbles."
+   ],
+   "watch": "easy flatbread pizza",
+   "watchUrl": "https://www.youtube.com/results?search_query=easy+flatbread+pizza"
+  },
+  {
+   "id": "pancakes",
+   "slot": "b",
+   "name": "Banana oat pancakes (no supplements)",
+   "protein": 28,
+   "kcal": 520,
+   "carbs": 70,
+   "fat": 15,
+   "cost": 6,
+   "time": "15 min",
+   "keeps": "make fresh",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#e9b35a",
+     "#f2c94c",
+     "#ff8a5b"
+    ]
+   },
+   "ing": [
+    "2 eggs",
+    "1 ripe banana",
+    "50 g oats",
+    "50 ml milk",
+    "Pinch of cinnamon",
+    "Top: 3 spoons yogurt + fruit"
+   ],
+   "steps": [
+    "Blend or mash banana, eggs, oats, milk and cinnamon.",
+    "Heat a non-stick pan with a drop of oil on medium.",
+    "Pour small pancakes, flip when bubbles appear (about 2 minutes).",
+    "Top with yogurt and fruit: the yogurt adds protein."
+   ],
+   "watch": "banana oat pancakes 3 ingredients",
+   "watchUrl": "https://www.youtube.com/results?search_query=banana+oat+pancakes+3+ingredients"
+  },
+  {
+   "id": "smoothie",
+   "slot": "b s",
+   "name": "Peanut butter banana smoothie (no powder)",
+   "protein": 25,
+   "kcal": 550,
+   "carbs": 70,
+   "fat": 18,
+   "cost": 8,
+   "time": "5 min",
+   "keeps": "drink fresh",
+   "pic": {
+    "base": "jar",
+    "c": [
+     "#d9a066",
+     "#f2c94c",
+     "#eef3ef"
+    ]
+   },
+   "ing": [
+    "400 ml milk",
+    "1 banana",
+    "30 g oats",
+    "1 spoon peanut butter",
+    "3 spoons yogurt"
+   ],
+   "steps": [
+    "Put everything in a blender.",
+    "Blend 30–60 seconds until smooth.",
+    "Drink straight away. Milk, yogurt and peanut butter give the protein without any powder."
+   ],
+   "watch": "peanut butter banana smoothie no protein powder",
+   "watchUrl": "https://www.youtube.com/results?search_query=peanut+butter+banana+smoothie+no+protein+powder"
+  },
+  {
+   "id": "yogurt-fruit",
+   "slot": "s",
+   "name": "Yogurt + fruit",
+   "protein": 8,
+   "kcal": 200,
+   "carbs": 30,
+   "fat": 4,
+   "cost": 4,
+   "time": "2 min",
+   "keeps": "—",
+   "pic": {
+    "base": "bowl",
+    "c": [
+     "#eef3ef",
+     "#ff8a5b",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "1 cup plain yogurt",
+    "1 banana or orange",
+    "A few oats (optional)"
+   ],
+   "steps": [
+    "Slice the fruit into the yogurt.",
+    "Add oats for crunch."
+   ],
+   "watch": "",
+   "watchUrl": ""
+  },
+  {
+   "id": "eggs-snack",
+   "slot": "s",
+   "name": "2 boiled eggs + orange",
+   "protein": 13,
+   "kcal": 220,
+   "carbs": 15,
+   "fat": 10,
+   "cost": 3,
+   "time": "1 min",
+   "keeps": "—",
+   "pic": {
+    "base": "plate",
+    "c": [
+     "#eef3ef",
+     "#f2c94c",
+     "#ff8a5b"
+    ]
+   },
+   "ing": [
+    "2 boiled eggs from your batch",
+    "1 orange"
+   ],
+   "steps": [
+    "Peel the eggs, add salt and cumin.",
+    "Eat with the orange."
+   ],
+   "watch": "",
+   "watchUrl": ""
+  },
+  {
+   "id": "juice",
+   "slot": "s",
+   "name": "Orange & carrot juice",
+   "protein": 3,
+   "kcal": 160,
+   "carbs": 35,
+   "fat": 1,
+   "cost": 4,
+   "time": "5 min",
+   "keeps": "drink fresh",
+   "pic": {
+    "base": "jar",
+    "c": [
+     "#ff8a5b",
+     "#f2994a",
+     "#b8f35a"
+    ]
+   },
+   "ing": [
+    "3 oranges",
+    "1 carrot",
+    "Ginger (optional)"
+   ],
+   "steps": [
+    "Squeeze the oranges.",
+    "Grate the carrot finely and press it through a strainer, or blend with the juice and strain.",
+    "Drink fresh. It's low in protein, so have it with eggs or yogurt."
+   ],
+   "watch": "orange carrot juice without juicer",
+   "watchUrl": "https://www.youtube.com/results?search_query=orange+carrot+juice+without+juicer"
+  },
+  {
+   "id": "try-new",
+   "slot": "any",
+   "name": "Try something new",
+   "protein": 25,
+   "kcal": 550,
+   "carbs": 60,
+   "fat": 18,
+   "cost": 10,
+   "time": "your choice",
+   "keeps": "—",
+   "pic": {
+    "base": "star",
+    "c": [
+     "#b8f35a",
+     "#ff8a5b",
+     "#5fd4c4"
+    ]
+   },
+   "ing": [
+    "Pick one recipe you've never cooked",
+    "Check you have the ingredients on Saturday's shop"
+   ],
+   "steps": [
+    "Choose a dish from the recipe book you haven't made, or search the video below.",
+    "Rule of thumb for your goal: a palm of protein, a fist of carbs, half the plate vegetables.",
+    "Cook it, then tell Claude what you made so it can be added to your book."
+   ],
+   "watch": "healthy high protein dinner budget",
+   "watchUrl": "https://www.youtube.com/results?search_query=healthy+high+protein+dinner+budget"
   }
  ],
  "defaultWeek": {
   "mon": {
    "b": "oats",
    "l": "chicken-rice",
-   "d": "lentils"
+   "d": "lentils",
+   "s": "yogurt-fruit"
   },
   "tue": {
-   "b": "oats",
+   "b": "pancakes",
    "l": "chicken-rice",
-   "d": "shakshuka"
+   "d": "shakshuka",
+   "s": "eggs-snack"
   },
   "wed": {
    "b": "oats",
    "l": "chicken-rice",
-   "d": "lentils"
+   "d": "lentils",
+   "s": "yogurt-fruit"
   },
   "thu": {
-   "b": "oats",
-   "l": "chickpea-stew",
-   "d": "omelette"
+   "b": "smoothie",
+   "l": "bolognese",
+   "d": "aglio",
+   "s": "eggs-snack"
   },
   "fri": {
    "b": "oats",
-   "l": "chickpea-stew",
-   "d": "sardine-potato"
+   "l": "bolognese",
+   "d": "sardine-potato",
+   "s": "yogurt-fruit"
   },
   "sat": {
-   "b": "omelette-sandwich",
-   "l": "sardine-bowl",
-   "d": "bissara"
+   "b": "pancakes",
+   "l": "tuna-pasta",
+   "d": "try-new",
+   "s": "juice"
   },
   "sun": {
    "b": "omelette-sandwich",
    "l": "leftovers",
-   "d": "kefta"
+   "d": "pizza",
+   "s": "yogurt-fruit"
   }
+ },
+ "targets": {
+  "kcal": 2500,
+  "protein": 110,
+  "carbs": 300,
+  "fat": 75
  }
 }

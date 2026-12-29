@@ -1,4 +1,4 @@
-const C="nutrition-v13",FILES=["./","index.html","plan.json","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="nutrition-v15",FILES=["./","index.html","plan.json","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="nutrition-photos").map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
