@@ -120,7 +120,7 @@ ol.how{padding-left:20px}ol.how li{margin:5px 0}
 <svg class="pat" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="3"><circle cx="100" cy="100" r="70" stroke="#e8963a" stroke-dasharray="330 440" stroke-linecap="round" transform="rotate(40 100 100)"/><circle cx="100" cy="100" r="70" stroke="#e8963a" opacity=".25"/><circle cx="168" cy="100" r="8" stroke="#6fa3c7"/></g></svg>
 <div class="in">
 <a class="syncbtn" href="#sync" id="syncBtn"><span class="dot" id="dot"></span><span id="syncLbl" class="sr">Sync off</span></a>
-<div class="brand"><svg width="18" height="18" viewBox="0 0 512 512"><circle cx="256" cy="256" r="150" fill="none" stroke="#243650" stroke-width="70"/><circle cx="256" cy="256" r="150" fill="none" stroke="#e8963a" stroke-width="70" stroke-linecap="round" stroke-dasharray="700 943" transform="rotate(40 256 256)"/><circle cx="400" cy="256" r="34" fill="#6fa3c7"/></svg>Clients</div>
+<div class="brand"><svg width="18" height="18" viewBox="0 0 512 512"><rect x="118" y="290" width="70" height="104" rx="22" fill="#6fa3c7"/><rect x="221" y="214" width="70" height="180" rx="22" fill="#f3ece0"/><rect x="324" y="128" width="70" height="266" rx="22" fill="#e8963a"/></svg>Clients</div>
 <h1 id="title">Today</h1>
 <p id="lede"></p>
 </div>
@@ -170,7 +170,7 @@ const pl=(n,w,ws)=>n+" "+(n===1?w:(ws||w+"s"));
 const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
 
 /* ---------- data ---------- */
-const DEF={baseCurrency:"MAD",rates:{MAD:1,EUR:10.8,USD:9.3},pitchTargetMonth:30,followUpDays:[3,7,14],miniTarget:null,updatedAt:""};
+const DEF={baseCurrency:"MAD",rates:{MAD:1,EUR:10.8,USD:9.3},pitchTargetMonth:30,followUpDays:[3,7,14],miniTarget:null,focusMonth:"2027-01",focusFrom:"2026-12-29",updatedAt:""};
 const blank=()=>({app:"crm",schema:1,updatedAt:"",settings:JSON.parse(JSON.stringify(DEF)),clients:[],money:[],tasks:[],leads:[],pitches:[],templates:[]});
 function norm(x){const o=blank();if(!x||typeof x!=="object")return o;o.updatedAt=x.updatedAt||"";const s=x.settings||{};o.settings=Object.assign(o.settings,s);o.settings.rates=Object.assign({},DEF.rates,s.rates||{},{MAD:1});
  if(!Array.isArray(o.settings.followUpDays)||!o.settings.followUpDays.length)o.settings.followUpDays=[3,7,14];
