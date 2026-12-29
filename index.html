@@ -3,36 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fuel Week</title>
+<title>Nutrition</title>
 <meta name="description" content="Weekly shop, meal prep and daily meals on a budget.">
-<meta name="theme-color" content="#16130f">
+<meta name="theme-color" content="#0b0d0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fuel Week">
+<meta name="apple-mobile-web-app-title" content="Nutrition">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
---ink:#16130f;--paper:#ffffff;--soft:#f4f2ee;--line:#e7e3dc;--mut:#6b655c;
---saf:#f2b200;--tom:#e04a2f;--teal:#0f5e5b;--on:#16130f;
+:root{color-scheme:dark;
+--ink:#0b0d0c;--paper:#0b0d0c;--soft:#161a18;--line:#252b28;--mut:#8f9993;
+--saf:#b8f35a;--tom:#ff8a5b;--teal:#5fd4c4;--on:#eef3ef;
 --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--paper:#14120f;--soft:#1f1c18;--line:#2e2a24;--mut:#a69f94;--teal:#4fc1b9;--on:#f5f1ea}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--on);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.05}
-.top{background:var(--ink);color:#fff;padding:calc(18px + var(--safe-t)) 18px 20px;position:relative;overflow:hidden}
+.top{background:#111513;color:#fff;border-bottom:1px solid var(--line);padding:calc(18px + var(--safe-t)) 18px 20px;position:relative;overflow:hidden}
 .top svg.pat{position:absolute;right:-30px;top:-20px;width:220px;height:220px;opacity:.35}
 .top .in{position:relative;max-width:680px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:8px;font:700 14px Sora,sans-serif;color:var(--saf);letter-spacing:.02em}
 .top h1{font-size:clamp(32px,9vw,44px);margin-top:10px;max-width:12ch}
-.top p{margin:8px 0 0;color:#d9d3c8;max-width:34ch}
+.top p{margin:8px 0 0;color:#b9c2bc;max-width:34ch}
 main{max-width:680px;margin:0 auto;padding:0 18px calc(110px + var(--safe-b))}
 .view{display:none}.view.on{display:block}
-.meter{display:flex;gap:16px;align-items:center;background:var(--saf);color:var(--ink);border-radius:22px;padding:16px 18px;margin:-14px 0 10px;position:relative;z-index:2;box-shadow:0 8px 24px rgba(22,19,15,.18)}
+.meter{display:flex;gap:16px;align-items:center;background:var(--saf);color:var(--ink);border-radius:22px;padding:16px 18px;margin:-14px 0 10px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(184,243,90,.12)}
 .ring{width:64px;height:64px;flex:none}
 .meter .num{font-size:30px}
 .meter small{display:block;font-weight:600;font-size:13px;opacity:.75}
@@ -41,16 +40,16 @@ h2{font-size:24px;margin:22px 0 6px}
 .row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .row input{appearance:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:8px;margin:0;display:grid;place-content:center;background:transparent;cursor:pointer}
 .row input:checked{background:var(--teal);border-color:var(--teal)}
-.row input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row input:checked::after{content:"";width:7px;height:13px;border:solid #0b0d0c;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .row b{font-weight:600}.row .q{color:var(--mut)}
 .row .p{font-weight:700;font-family:Sora,sans-serif;white-space:nowrap}
 .row .w{grid-column:2/4;color:var(--mut);font-size:14px}
 .row:has(input:checked) b,.row:has(input:checked) .p{opacity:.45;text-decoration:line-through}
 .chip{display:inline-block;font:700 13px Sora,sans-serif;color:var(--tom);white-space:nowrap}
-.row.now{background:linear-gradient(90deg,rgba(242,178,0,.18),transparent);border-radius:10px}
+.row.now{background:linear-gradient(90deg,rgba(184,243,90,.14),transparent);border-radius:10px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 button{font:600 15px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:23px;border:0;cursor:pointer}
-.b1{background:var(--tom);color:#fff}.b2{background:var(--soft);color:var(--on)}
+.b1{background:var(--tom);color:#1a0d06}.b2{background:var(--soft);color:var(--on)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 .timer{background:var(--soft);border-radius:18px;padding:14px 16px;margin-top:12px;display:none}
 .timer.on{display:block}.timer .num{font-size:34px;color:var(--tom)}
@@ -64,10 +63,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .card{background:var(--soft);border-radius:18px;padding:14px 16px;margin:10px 0}
 .card .t{font:700 15px Sora,sans-serif;color:var(--tom)}
 .split{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:10px 0;font:700 13px Sora,sans-serif}
-.split span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.split span{color:#0b0d0c!important;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
 .small{font-size:13px;color:var(--mut)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:8px 10px calc(8px + var(--safe-b));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:10}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#bdb6aa;text-decoration:none;font:600 12px Inter,sans-serif;padding:6px 0;border-radius:14px;min-height:48px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#111513;border-top:1px solid var(--line);padding:8px 10px calc(8px + var(--safe-b));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:10}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8f9993;text-decoration:none;font:600 12px Inter,sans-serif;padding:6px 0;border-radius:14px;min-height:48px}
 nav.tabs a svg{width:24px;height:24px}
 nav.tabs a.on{color:var(--ink);background:var(--saf)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -75,9 +74,9 @@ nav.tabs a.on{color:var(--ink);background:var(--saf)}
 </head>
 <body>
 <header class="top">
-<svg class="pat" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f2b200" stroke-width="3"><path d="M100 20l23 57 57 23-57 23-23 57-23-57-57-23 57-23z"/><path d="M43 43h114v114H43z" transform="rotate(45 100 100)" opacity=".5"/><circle cx="100" cy="100" r="22" stroke="#e04a2f"/></g></svg>
+<svg class="pat" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="3"><path d="M40 160C40 80 90 40 170 36c-2 80-46 128-130 124z" stroke="#b8f35a"/><path d="M40 160C80 120 110 92 150 58" stroke="#b8f35a" opacity=".6"/><circle cx="62" cy="62" r="12" stroke="#ff8a5b"/></g></svg>
 <div class="in">
-<div class="brand"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#f2b200" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>Fuel Week</div>
+<div class="brand"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#b8f35a" d="M4 20C4 10 10 4 21 3.5 20.7 14 15 20 4 20z"/><path d="M4 20c5-5 9-9 13-13" stroke="#0b0d0c" stroke-width="1.6" fill="none"/></svg>Nutrition</div>
 <h1 id="title">Shop today</h1>
 <p id="lede">Short shop for Wed–Sat. Tick items as they go in the bag.</p>
 </div>
@@ -85,7 +84,7 @@ nav.tabs a.on{color:var(--ink);background:var(--saf)}
 <main>
 
 <section class="view" id="v-shop">
-<div class="meter"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(22,19,15,.18)" stroke-width="5"/><circle id="arc" cx="18" cy="18" r="15" fill="none" stroke="#16130f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 18 18)"/></svg>
+<div class="meter"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(11,13,12,.2)" stroke-width="5"/><circle id="arc" cx="18" cy="18" r="15" fill="none" stroke="#0b0d0c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 18 18)"/></svg>
 <div><small>In the basket</small><span class="num" id="sum">0 MAD</span><small id="of">of ~181 MAD</small></div></div>
 <div id="list"></div>
 <div class="cta"><button class="b2" id="clrShop" type="button">Clear ticks</button></div>
@@ -139,7 +138,7 @@ const mm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
 $("list").innerHTML=shop.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([id,n,q,p,w])=>`<label class="row"><input type="checkbox" id="${id}" data-p="${p}"><span><b>${n}</b> <span class="q">· ${q}</span></span><span class="p">${p}</span><span class="w">${w}</span></label>`).join("")).join("");
 $("steps").innerHTML=steps.map(([id,m,s])=>`<label class="row" data-m="${m}"><input type="checkbox" id="${id}"><span>${s}</span><span class="chip">${mm(m)}</span></label>`).join("");
 $("meals").innerHTML=meals.map(([t,s,g])=>`<div class="meal"><span class="t">${t}</span><span>${s}</span><span class="g">${g?"~"+g+" g":""}</span></div>`).join("");
-const cols=["#f2b200","#e04a2f","#0f5e5b","#8a6d3b"];
+const cols=["#b8f35a","#5fd4c4","#ff8a5b","#c9a7ff"];
 $("pbar").innerHTML=meals.filter(m=>m[2]).map((m,i)=>`<i style="flex:${m[2]};background:${cols[i]}" title="${m[1]}"></i>`).join("")+`<i style="flex:10"></i>`;
 $("week").innerHTML=week.map(([t,s])=>`<div class="card"><div class="t">${t}</div><div>${s}</div></div>`).join("");
 $("tabs").innerHTML=Object.keys(views).map(k=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24">${icons[k]}</svg>${names[k]}</a>`).join("");
