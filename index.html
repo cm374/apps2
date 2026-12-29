@@ -260,6 +260,7 @@ const REC=id=>(plan.recipes||[]).find(r=>r.id===id)||{id:"",name:"Choose a meal"
 const wk=()=>{const W=JSON.parse(JSON.stringify(plan.defaultWeek||{}));const m=st.week||{};for(const d in m)for(const k in m[d])if(W[d])W[d][k]=m[d][k];return W};
 const todayKey=()=>DAYS[(new Date().getDay()+6)%7][0];
 let recF="all";
+const keepTxt=k=>/day/.test(k||"")?"Keeps "+k:(k&&k!=="—"?k.charAt(0).toUpperCase()+k.slice(1):"");
 function dish(p,cls){p=p||{};const c=(p.c||["#b8f35a","#ff8a5b","#5fd4c4"]).map(esc),b=p.base;
  const blobs='<circle cx="17" cy="19" r="5.5" fill="'+c[0]+'"/><circle cx="26" cy="17" r="4.5" fill="'+c[1]+'"/><circle cx="22" cy="26" r="4.5" fill="'+c[2]+'"/>';
  let body;
@@ -295,10 +296,10 @@ $("sheetX").addEventListener("click",closeSheet);$("sheet").addEventListener("cl
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 function pick(d,k){const sn=SLOTS.find(x=>x[0]===k)[1],dn=DAYS.find(x=>x[0]===d)[1];
  const list=plan.recipes.filter(r=>r.slot===k||r.slot==="any");
- openSheet(dn+" · "+sn,list.map(r=>'<button class="rec" type="button" data-p="'+esc(r.id)+'">'+dish(r.pic)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD · keeps '+esc(r.keeps)+'</small></span></button>').join(""));
+ openSheet(dn+" · "+sn,list.map(r=>'<button class="rec" type="button" data-p="'+esc(r.id)+'">'+dish(r.pic)+'<span><b>'+esc(r.name)+'</b><small>~'+(+r.protein)+' g protein · ~'+(+r.cost)+' MAD'+(keepTxt(r.keeps)?' · '+esc(keepTxt(r.keeps).toLowerCase()):'')+'</small></span></button>').join(""));
  document.querySelectorAll("#sheetB .rec").forEach(b=>b.addEventListener("click",()=>{st.week=st.week||{};st.week[d]=st.week[d]||{};st.week[d][k]=b.dataset.p;pop(true);closeSheet();changed()}));}
 function detail(id){const r=REC(id);
- openSheet(r.name,'<div style="display:flex;gap:14px;align-items:center">'+dish(r.pic,"lg")+'<div class="stat"><span><b>~'+(+r.protein)+' g</b> protein</span><span><b>~'+(+r.cost)+'</b> MAD/portion</span><span>'+esc(r.time)+'</span><span>Keeps '+esc(r.keeps)+'</span></div></div>'+
+ openSheet(r.name,'<div style="display:flex;gap:14px;align-items:center">'+dish(r.pic,"lg")+'<div class="stat"><span><b>~'+(+r.protein)+' g</b> protein</span><span><b>~'+(+r.cost)+'</b> MAD/portion</span><span>'+esc(r.time)+'</span>'+(keepTxt(r.keeps)?'<span>'+esc(keepTxt(r.keeps))+'</span>':'')+'</div></div>'+
  (r.ing.length?'<h2>You need</h2><ul>'+r.ing.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')+'<h2>Steps</h2><ol>'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+(r.watchUrl?'<a class="watch" href="'+esc(r.watchUrl)+'" target="_blank" rel="noopener">▶ Watch on YouTube</a>':''))}
 $("resetWeek").addEventListener("click",()=>{st.week={};changed()});
 function apply(){if(plan)renderMeals();boxes.forEach(b=>{b.checked=!!st.c[b.id]});document.querySelectorAll(".pp").forEach(i=>{const v=(st.paid||{})[i.dataset.id];i.value=v>=0?v:""});total();tick();logs();marks()}
