@@ -66,3 +66,5 @@ HQ never writes to another app's file. When it syncs (at most every 2 minutes) i
 | `data/nutrition.json` | `food[]` (`d`, `kcal`, `p`): today's calories and protein |
 
 It also reads the same-origin localStorage keys `training.v1`, `crm.data.v1` and `fuelweek.v1` when they exist, and uses whichever copy is newer. A trimmed copy is cached in `hq.apps.v1`. Home counter shown = what the app logged that month + what was added by hand in HQ (`counters[].n` stays the hand-added part).
+
+`settings.countFrom` (optional) maps a month to the day its app counts start, e.g. `{"2027-01":"2026-12-28"}`. Without it, a month counts from its first lead day (`monthLeadDays`).
