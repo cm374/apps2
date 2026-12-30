@@ -305,7 +305,7 @@
     8
    ],
    "rest": 150,
-   "start": 55,
+   "start": 35,
    "unit": "kg",
    "icon": "barbell",
    "equip": "barbell",
@@ -321,7 +321,7 @@
     "front_delts",
     "triceps"
    ],
-   "note": "Weights are TOTAL including the 20 kg bar (you once logged plates only).",
+   "note": "Plates only: log the weight without the bar (the app adds the bar).",
    "cues": [
     "Shoulder blades squeezed back and down",
     "Feet planted, slight arch",
@@ -342,7 +342,7 @@
     8
    ],
    "rest": 150,
-   "start": 25,
+   "start": 5,
    "unit": "kg",
    "icon": "barbell",
    "equip": "barbell",
@@ -359,7 +359,7 @@
     "traps",
     "abs"
    ],
-   "note": "Total weight including the bar.",
+   "note": "Plates only: log the weight without the bar (the app adds the bar).",
    "cues": [
     "Grip just outside shoulders, elbows slightly forward",
     "Squeeze glutes and abs, no leaning back",
@@ -548,7 +548,7 @@
     8
    ],
    "rest": 180,
-   "start": 60,
+   "start": 40,
    "unit": "kg",
    "icon": "barbell",
    "equip": "barbell",
@@ -564,7 +564,7 @@
     "adductors",
     "lower_back"
    ],
-   "note": "Total weight including the bar.",
+   "note": "Plates only: log the weight without the bar (the app adds the bar).",
    "cues": [
     "Bar on upper back, brace hard",
     "Sit down between your heels",
@@ -585,7 +585,7 @@
     8
    ],
    "rest": 150,
-   "start": 50,
+   "start": 30,
    "unit": "kg",
    "icon": "barbell",
    "equip": "barbell",
@@ -602,7 +602,7 @@
     "lower_back",
     "forearms"
    ],
-   "note": "Total weight including the bar.",
+   "note": "Plates only: log the weight without the bar (the app adds the bar).",
    "cues": [
     "Soft knees, push hips back",
     "Bar slides down the thighs",

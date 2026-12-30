@@ -19,7 +19,10 @@ function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.par
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast("Couldn't save (storage full or blocked)"); return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-const DEF_SETTINGS = { rest: { 1: "", 2: "", 3: "" }, warmRest: 60, smartRest: true, sound: true, vol: 80, voice: false, vibrate: true, unit: "kg", raceDate: "" };
+const DEF_SETTINGS = { rest: { 1: "", 2: "", 3: "" }, warmRest: 60, smartRest: true, sound: true, vol: 80, voice: false, vibrate: true, unit: "kg", raceDate: "", barKg: 20 };
+/* Barbell weights are logged as plates only; the bar is added for 1RM, volume and suggestions. */
+const BAR_Q = new URLSearchParams(location.search).get("bar"); /* test hook, like ?now= */
+function barKg(ex) { if (!ex || ex.unit !== "kg" || equipOf(ex) !== "barbell") return 0; const b = parseFloat(BAR_Q != null ? BAR_Q : S.settings.barKg); return isNaN(b) ? 20 : Math.max(0, b); }
 function fresh() { return { schema: SCHEMA, updated: 0, sessions: [], body: [], deleted: {}, settings: JSON.parse(JSON.stringify(DEF_SETTINGS)), photo: {}, routines: [], customEx: [], dayOv: [], schedule: null, seeded: false, active: null, run: null, hx: null }; }
 let S = lsGet(KEY) || fresh();
 function migrate(s) {
@@ -392,7 +395,7 @@ function suggest(ex, last, rg, date, forDate) {
   const res = suggest0(ex, last, rg, date), dl = deloadAt(forDate || date);
   if (!dl) return res;
   // Deload week: ~90 % of the normal target (rounded down to 2.5), one fewer working set, same reps.
-  const L = hasLoad(ex), n = setsFor(ex, forDate || date), w = L && res.w > 0 ? f25(res.w * 0.9) : res.w;
+  const L = hasLoad(ex), n = setsFor(ex, forDate || date), w = L && res.w > 0 ? Math.max(0, f25((res.w + barKg(ex)) * 0.9 - barKg(ex))) : res.w;
   res.normalW = res.w; res.w = w; res.deload = true; res.cls = ""; res.short = "Deload";
   res.text = "<b>Deload week: " + (L && res.normalW > 0 ? esc(fmtLoad(ex, w)) + " × " : "") + rgTxt(ex, rg) + ", " + n + " working set" + (n === 1 ? "" : "s") + "</b>" + (L && res.normalW > 0 ? " (~90% of the normal " + esc(fmtLoad(ex, res.normalW)) + ")" : "") + ". Leave 2–3 reps in reserve.";
   return res;
@@ -419,7 +422,7 @@ function suggest0(ex, last, rg, date) {
     const rir = rg.rir != null ? rg.rir : 2, tail = " When both sets hit " + rg.hi + u + ", add " + (L ? "2.5 kg" : "reps or a harder variation") + ".";
     if (L && m === "reps") {
       // Lighter weight for the bottom of the range: e1RM (Epley, best working set) / (1 + (lo + RIR) / 30), rounded down to 2.5, never above last weight.
-      const bw = ex.unit === "+kg" ? bwAt(date) : 0;
+      const bw = ex.unit === "+kg" ? bwAt(date) : barKg(ex);
       const best = Math.max.apply(null, last.sets.map(s => (bw + (s.w || 0)) * (1 + s.r / 30)));
       let lw = f25(best / (1 + (rg.lo + rir) / 30) - bw); lw = clamp(lw, 0, w0);
       const bwNote = ex.unit === "+kg" && lw === 0 ? " (bodyweight; use an easier variation or assistance if you can't reach " + rg.lo + ")" : "";
@@ -442,7 +445,7 @@ function suggest0(ex, last, rg, date) {
 }
 
 /* Epley e1RM. For +kg exercises the bodyweight is included. */
-function e1rm(ex, s, date) { if (!ex || s.r == null || s.r < 1 || measure(ex) !== "reps") return null; let load = ex.unit === "kg" ? s.w : ex.unit === "+kg" ? bwAt(date) + (s.w || 0) : null; if (!load) return null; return load * (1 + s.r / 30); }
+function e1rm(ex, s, date) { if (!ex || s.r == null || s.r < 1 || measure(ex) !== "reps") return null; let load = ex.unit === "kg" ? (s.w || 0) + barKg(ex) : ex.unit === "+kg" ? bwAt(date) + (s.w || 0) : null; if (!load) return null; return load * (1 + s.r / 30); }
 
 /* PRs of a gym session versus everything before it. */
 function computePRs(sess) {
@@ -737,7 +740,7 @@ function exProgressHTML(id) {
   let h = '<div class="exprog" id="exProg"><h3 style="margin-top:14px">Progress</h3>';
   if (!rows.length) return h + '<p class="small mut">No working sets logged yet. Your sessions will show up here.</p></div>';
   const pts = rows.map(r => ({ x: r.s.date, v: isE && wu() === "lb" ? r.v * LB : r.v, color: r.s.imported ? "var(--mut)" : null, tip: fdate(r.s.date) + ": " + vf(r.v) + (isE ? " est. 1RM" : "") + " (" + fmtSet(ex, r.best) + ")" + (r.s.imported ? " · imported, before the break" : "") }));
-  h += '<p class="small mut">' + (isE ? "Best estimated 1RM per session (Epley" + (ex.unit === "+kg" ? ", bodyweight included" : "") + ")" : "Best " + u.trim() + " per session") + ". Grey dots = imported, before the break.</p>";
+  h += '<p class="small mut">' + (isE ? "Best estimated 1RM per session (Epley" + (ex.unit === "+kg" ? ", bodyweight included" : barKg(ex) ? ", " + dispW(barKg(ex)) + " " + wu() + " bar included" : "") + ")" : "Best " + u.trim() + " per session") + ". Grey dots = imported, before the break.</p>";
   h += lineChart("exp", pts, { title: ex.name + " progress", unit: isE ? " " + wu() : u, fmt: v => isE ? String(Math.round(v * 10) / 10) : String(Math.round(v)), head: ["Session", isE ? "Est. 1RM" : "Best"] });
   const top = rows.reduce((a, r) => !a || r.v > a.v ? r : a, null);
   h += '<div class="kv"><span>Best set ever</span><span><b>' + esc(fmtSet(ex, top.best)) + "</b>" + (isE ? " · " + vf(top.v) + " e1RM" : "") + '<br><span class="tiny mut">' + fdate(top.s.date) + " " + pd(top.s.date).getFullYear() + (top.s.imported ? " · imported" : "") + "</span></span></div>";
@@ -1022,7 +1025,8 @@ function exCard(e, i) {
   let h = '<div class="ex' + (allDone ? " alldone" : "") + '" id="ex-' + i + '" data-i="' + i + '">';
   h += '<div class="ex-h"><button class="mmb" data-a="info" aria-label="Muscles and how-to for ' + esc(ex.name) + '">' + exMap(ex, 72) + '</button><div class="sp"><div class="nm">' + esc(ex.name) + (e.pr ? ' <span class="prb' + (e.prAt && Date.now() - e.prAt < 1500 ? " pop" : "") + '">' + ic("trophy", 13) + "PR</span>" : "") + '</div><div class="tg">Tier ' + ex.tier + " · " + (S.active ? setsFor(ex, S.active.date) : ex.sets) + " × " + rgTxt(ex, rg) + (rg && rg.rir != null ? " · RIR " + rg.rir : "") + " · rest " + fdur(restFor(ex)) + (e.swappedFrom ? " · swapped" : "") + '</div></div><button class="ibtn" data-a="info" aria-label="How to">' + ic("info", 22) + '</button><button class="ibtn" data-a="menu" aria-label="More">⋯</button></div>';
   h += '<div class="sugg ' + (e.sg.cls || "") + '">' + (e.sg.last ? '<span class="mut">' + esc(e.sg.last) + "</span><br>→ " : "") + e.sg.text + "</div>";
-  if (ex.note) h += '<div class="tiny mut" style="margin:0 2px 4px">' + esc(ex.note) + "</div>";
+  if (barKg(ex)) h += '<div class="tiny mut" style="margin:0 2px 4px">Log plates only. The ' + dispW(barKg(ex)) + " " + wu() + " bar is added for you.</div>";
+  else if (ex.note) h += '<div class="tiny mut" style="margin:0 2px 4px">' + esc(ex.note) + "</div>";
   if (e.prev === undefined && S.active) e.prev = prevSets(e.ex, S.active.date, S.active.start, S.active.id);
   if (ex.rnote) h += '<div class="tiny mut" style="margin:0 2px 4px">Routine note: ' + esc(ex.rnote) + "</div>";
   h += '<table class="sets"><thead><tr><th style="width:42px">Set</th><th class="pvh">Previous</th>' + (L ? "<th>" + esc(loadLbl(ex)) + "</th>" : "") + "<th>" + (m === "s" ? "Sec" : m === "m" ? "Metres" : "Reps") + '</th><th style="width:44px">RIR</th><th style="width:46px"></th></tr></thead><tbody>';
@@ -1168,7 +1172,7 @@ function updateRestBar() {
   const rw = $("#rW"), why = left > 0 && R.why ? R.why : ""; if (rw.textContent !== why) rw.textContent = why; rw.classList.toggle("hide", !why); bar.classList.toggle("why", !!why);
   $("#rS").textContent = left > 0 ? "Skip" : "OK";
 }
-function sessVolume(s) { let v = 0, n = 0; (s.exercises || []).forEach(e => { const ex = EX(e.ex); e.sets.forEach(x => { if (x.warm) return; n++; if (ex && (ex.unit === "kg" || ex.unit === "+kg")) v += (x.w || 0) * (x.r || 0); }); }); return { v, n }; }
+function sessVolume(s) { let v = 0, n = 0; (s.exercises || []).forEach(e => { const ex = EX(e.ex); e.sets.forEach(x => { if (x.warm) return; n++; if (ex && (ex.unit === "kg" || ex.unit === "+kg")) v += ((x.w || 0) + barKg(ex)) * (x.r || 0); }); }); return { v, n }; }
 let JUSTFIN = null;
 function finishWorkout() {
   const A = S.active; let undone = 0, done = 0;
@@ -1214,7 +1218,7 @@ function tiles(arr) { return '<div class="stats3" style="margin:12px 0">' + arr.
 function setStats(ex, sets) {
   const ws = sets.filter(x => !x.warm && x.r != null), L = hasLoad(ex);
   let best = null; ws.forEach(x => { if (!best || (L && (x.w || 0) > (best.w || 0)) || ((!L || (x.w || 0) === (best.w || 0)) && x.r > best.r)) best = x; });
-  return { best, reps: ws.reduce((a, x) => a + (x.r || 0), 0), vol: ex.unit === "kg" || ex.unit === "+kg" ? ws.reduce((a, x) => a + (x.w || 0) * (x.r || 0), 0) : null, n: ws.length };
+  return { best, reps: ws.reduce((a, x) => a + (x.r || 0), 0), vol: ex.unit === "kg" || ex.unit === "+kg" ? ws.reduce((a, x) => a + ((x.w || 0) + barKg(ex)) * (x.r || 0), 0) : null, n: ws.length };
 }
 /* d > 0 better, < 0 worse. */
 const dlt = (d, txt) => '<span class="dl ' + (d > 0 ? "up" : d < 0 ? "dn" : "eq") + '">' + (d > 0 ? "▲ " : d < 0 ? "▼ " : "= ") + txt + "</span>";
@@ -1776,6 +1780,7 @@ function rSettings(el) {
   let h = '<div class="card"><h3>Rest timer</h3><p class="small mut">Leave empty to use the program values (per exercise: 2:30–3:00 main lifts, 1:30–2:00 others, 1:00 small isolation).</p><div class="stats3" style="margin-top:10px">' + [1, 2, 3].map(k => '<label class="f"><span>Tier ' + k + " (s)</span><input class=\"inp\" inputmode=\"numeric\" data-rest=\"" + k + '" value="' + esc(S.settings.rest[k]) + '" placeholder="auto"></label>').join("") + '</div><label class="f"><span>Warm-up sets rest (s)</span><input class="inp" inputmode="numeric" id="sWarm" value="' + esc(S.settings.warmRest) + '"></label>';
   h += '<div class="toggle"><span>Smart rest<br><span class="small mut">+30 s after a hard set (below the rep range or RIR 0), −15 s after an easy one (top of the range, RIR 3+)</span></span><input type="checkbox" class="sw" id="sSmart"' + (S.settings.smartRest !== false ? " checked" : "") + "></div>";
   h += '<p class="tiny mut">The countdown is based on the clock, so it is correct when you come back after locking the screen.</p></div>';
+  h += '<div class="card" id="barCard"><h3>Barbell</h3><label class="f" style="margin:10px 0 0"><span>Bar weight (' + wu() + ')</span><input class="inp" id="sBar" inputmode="decimal" value="' + dispW(barKg({ unit: "kg", equip: "barbell" })) + '"></label><p class="tiny mut">You log plates only on barbell lifts (bench, overhead press, squat, RDL). This bar weight is added for 1RM, volume and the next-weight suggestions. A standard Olympic bar is 20 kg; set 0 if you ever log the total.</p></div>';
   h += '<div class="card" id="raceCard"><h3>HYROX race</h3><label class="f" style="margin:10px 0 0"><span>HYROX race date</span><input class="inp" type="date" id="sRace" value="' + esc(S.settings.raceDate || "") + '" min="' + today() + '"></label><p class="tiny mut">Shows a countdown on Today. Leave empty if it isn\'t booked yet.</p>' + (S.settings.raceDate ? '<button class="btn sm ghost" id="sRaceClr" style="padding:0;color:var(--pri)">Clear date</button>' : "") + "</div>";
   const vol = S.settings.vol == null ? 80 : S.settings.vol;
   h += '<div class="card" id="sSound"><h3>Sound &amp; voice</h3><div class="toggle"><span>Sound effects<br><span class="small mut">Set ticks, rest timer, PRs, runs, HYROX</span></span><input type="checkbox" class="sw" id="sSnd"' + (S.settings.sound ? " checked" : "") + '></div>' +
@@ -1793,6 +1798,7 @@ function rSettings(el) {
   el.innerHTML = h;
   el.querySelectorAll("[data-rest]").forEach(i => i.oninput = () => { const v = parseInt(i.value, 10); S.settings.rest[i.dataset.rest] = v > 0 ? v : ""; save(true); });
   $("#sWarm").oninput = e => { const v = parseInt(e.target.value, 10); S.settings.warmRest = v > 0 ? v : 60; save(true); };
+  $("#sBar").onchange = e => { const v = parseFloat(String(e.target.value).replace(",", ".")); S.settings.barKg = isNaN(v) ? 20 : Math.max(0, wu() === "lb" ? v / LB : v); save(true); toast("Bar weight saved"); render(); };
   $("#sSmart").onchange = e => { S.settings.smartRest = e.target.checked; save(true); };
   $("#sRace").onchange = e => { const v = e.target.value; S.settings.raceDate = /^\d{4}-\d\d-\d\d$/.test(v) ? v : ""; save(true); toast(S.settings.raceDate ? "Race date saved" : "Race date cleared"); render(); };
   const rc = $("#sRaceClr"); if (rc) rc.onclick = () => { S.settings.raceDate = ""; save(true); render(); };
