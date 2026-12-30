@@ -298,7 +298,9 @@ async function pullApps(force){const a=auth();if(!a||!navigator.onLine)return;if
   if(r.status===404){if(AP[k]){AP[k]=null;ch=true}continue}if(!r.ok)continue;const v=APPS[k][2](JSON.parse(await r.text()));if(JSON.stringify(v)!==JSON.stringify(AP[k])){AP[k]=v;ch=true}}catch(e){}}
  AP.at=Date.now();try{localStorage.setItem(AK,JSON.stringify(AP))}catch(e){}if(ch&&$("sheet").hidden)render()}
 /* how many a home counter gets from another app this month (null = that app has no data) */
-function autoN(kind,mk){if(kind==="gym"){const T=app("t");return T?T.s.filter(x=>x.d.slice(0,7)===mk).length:null}if(kind==="pitch"){const C=app("c");return C?C.p.filter(x=>x.slice(0,7)===mk).length:null}return null}
+/* a month's goals start counting on the first lead day (e.g. 29 Dec for January) */
+function winFrom(mk){const t=today();if(mk<=t.slice(0,7))return mk+"-01";const d=pd(t),e=new Date(d.getFullYear(),d.getMonth()+1,0);e.setDate(e.getDate()-(+(S().monthLeadDays??3))+1);return ds(e)}
+function autoN(kind,mk){const f=winFrom(mk),inW=x=>x>=f&&x.slice(0,7)<=mk;if(kind==="gym"){const T=app("t");return T?T.s.filter(x=>inW(x.d)).length:null}if(kind==="pitch"){const C=app("c");return C?C.p.filter(inW).length:null}return null}
 const AUTO_FROM={gym:["Training","../gym/"],pitch:["Clients","../crm/"]};
 function shown(h){const c=homeCounter(h),au=autoN(h.kind,c.month||homeMonth());return Object.assign({},c,{man:+c.n||0,auto:au,n:(+c.n||0)+(au||0)})}
 function appsCard(){const t=today(),T=app("t"),C=app("c"),N=app("n");if(!T&&!C&&!N)return"";
