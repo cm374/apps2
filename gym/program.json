@@ -59,6 +59,17 @@
   },
   "rule": "Start at 5 km, add 0.5–1 km per week, aim for 7–8 km by the end of January. Easy, conversational pace."
  },
+ "deloads": [
+  {"from": "2027-02-01", "to": "2027-02-07", "label": "Deload week · after the ramp block"},
+  {"from": "2027-03-15", "to": "2027-03-21", "label": "Deload week"},
+  {"from": "2027-04-26", "to": "2027-05-02", "label": "Deload week"},
+  {"from": "2027-06-07", "to": "2027-06-13", "label": "Deload week"},
+  {"from": "2027-07-19", "to": "2027-07-25", "label": "Deload week"},
+  {"from": "2027-08-30", "to": "2027-09-05", "label": "Deload week"},
+  {"from": "2027-10-11", "to": "2027-10-17", "label": "Deload week"},
+  {"from": "2027-11-22", "to": "2027-11-28", "label": "Deload week"}
+ ],
+ "deloadRule": "Every 6th week (5 training weeks, then 1 easier week): about 90% of the normal weight, one fewer working set, same exercises.",
  "phases": [
   {
    "from": "2027-01-18",
