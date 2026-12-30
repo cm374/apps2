@@ -528,7 +528,8 @@ function sessionSub(s) {
   if (s.type === "run") return (s.distM / 1000).toFixed(2) + " km · " + fdur(s.durS) + " · " + fpace(s.durS / (s.distM / 1000)) + " /km";
   if (s.type === "hyrox") return (s.rounds || []).length + " rounds · " + fdur(s.workS || 0) + " work";
   const n = (s.exercises || []).reduce((a, e) => a + e.sets.filter(x => !x.warm).length, 0);
-  return (s.exercises || []).length + " exercises · " + n + " working sets" + (s.imported ? " · imported" : "");
+  const sc = sessionScore(s);
+  return (sc ? sc.score.toFixed(1) + "/10 · " : "") + (s.exercises || []).length + " exercises · " + n + " working sets" + (s.imported ? " · imported" : "");
 }
 function sessIcon(s) { return s.type === "run" ? '<span class="ico run">' + ic("run") + "</span>" : s.type === "hyrox" ? '<span class="ico hyx">' + ic("hyrox") + "</span>" : '<span class="ico">' + ic("barbell") + "</span>"; }
 function inProgressBanner() {
@@ -1081,6 +1082,43 @@ function setStats(ex, sets) {
 /* d > 0 better, < 0 worse. */
 const dlt = (d, txt) => '<span class="dl ' + (d > 0 ? "up" : d < 0 ? "dn" : "eq") + '">' + (d > 0 ? "▲ " : d < 0 ? "▼ " : "= ") + txt + "</span>";
 const sgn = (v, f) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v));
+/* Session score out of 10 (gym only). Parts that can't be judged are left out and the rest rescaled.
+   Exercises 2 · Sets 3 · Reps in range 2 · Progress vs last time 2 · No pain 1. */
+function sessionScore(s) {
+  if (!s || s.type !== "gym" || s.imported) return null;
+  const parts = [], rt = s.key ? routine(s.key) : null;
+  const logged = (s.exercises || []).filter(e => EXH(e.ex) && e.sets.some(x => !x.warm && x.r != null));
+  if (!logged.length) return null;
+  const planIds = rt ? rt.items.map(i => i.ex) : null;
+  if (planIds && planIds.length) {
+    const done = planIds.filter(id => logged.some(e => e.ex === id)), miss = planIds.filter(id => done.indexOf(id) < 0);
+    parts.push({ k: "Exercises", max: 2, got: 2 * done.length / planIds.length, txt: done.length + " of " + planIds.length + " done" + (miss.length ? " · missed " + miss.map(id => (EXH(id) || {}).name || id).join(", ") : "") });
+    let want = 0, got = 0; planIds.forEach(id => { const ex = EXH(id); if (!ex) return; const n = ex.sets || 2; want += n; const e = logged.find(x => x.ex === id); if (e) got += Math.min(n, e.sets.filter(x => !x.warm && x.r != null).length); });
+    if (want) parts.push({ k: "Working sets", max: 3, got: 3 * got / want, txt: got + " of " + want + " planned" });
+  }
+  let inR = 0, tot = 0; logged.forEach(e => { const ex = EXH(e.ex), rg = rangeFor(ex, s.date); if (!rg || measure(ex) !== "reps") return; e.sets.forEach(x => { if (x.warm || x.r == null) return; tot++; if (x.r >= rg.lo) inR++; }); });
+  if (tot) parts.push({ k: "Reps in range", max: 2, got: 2 * inR / tot, txt: inR + " of " + tot + " sets reached the bottom of the range" });
+  let pg = 0, pn = 0, up = 0, dn = 0; logged.forEach(e => {
+    const ex = EXH(e.ex), lp = lastPerf(e.ex, s.date, s.start, s.id); if (!lp || daysBetween(lp.date, s.date) > 28) return;
+    const val = sets => measure(ex) === "reps" && hasLoad(ex) ? Math.max.apply(null, sets.map(x => e1rm(ex, { w: x.w || 0, r: x.r }, s.date) || 0)) : Math.max.apply(null, sets.map(x => x.r || 0));
+    const c = val(e.sets.filter(x => !x.warm && x.r != null)), o = val(lp.sets); if (!o) return;
+    pn++; if (c > o * 1.01) { pg += 1; up++; } else if (c >= o * 0.97) pg += 0.75; else { pg += 0.25; dn++; }
+  });
+  if (pn) parts.push({ k: "Progress", max: 2, got: 2 * pg / pn, txt: up + " better · " + (pn - up - dn) + " held · " + dn + " lower vs last time" });
+  parts.push({ k: "No pain", max: 1, got: sessPain(s) ? 0 : 1, txt: sessPain(s) ? "pain logged" : "no pain" });
+  const mx = parts.reduce((a, p) => a + p.max, 0), g = parts.reduce((a, p) => a + p.got, 0);
+  return { score: Math.round(g / mx * 100) / 10, parts };
+}
+function scoreWord(v) { return v >= 9 ? "Excellent" : v >= 7.5 ? "Strong" : v >= 6 ? "Solid" : v >= 4.5 ? "Okay" : "Rough"; }
+function scoreHTML(s) {
+  const sc = sessionScore(s); if (!sc) return "";
+  const ps = prevRoutineSession(s), pv = ps ? sessionScore(ps) : null, d = pv ? Math.round((sc.score - pv.score) * 10) / 10 : null;
+  const tip = sc.parts.filter(p => p.got < p.max * 0.75).sort((a, b) => (a.got / a.max) - (b.got / b.max))[0];
+  const tips = { "Exercises": "Do every exercise in the routine, even one quick set.", "Working sets": "Do both hard sets per exercise; that second set is the one that builds muscle.", "Reps in range": "Pick a weight you can lift for the full rep range.", "Progress": "Beat last time by 1 rep or 2.5 kg on at least one lift.", "No pain": "Pain logged: go lighter and check with the pain rules." };
+  return '<div class="card" id="scoreCard"><h3>Session score</h3><div class="row" style="align-items:baseline;gap:10px;margin:4px 0 10px"><span class="disp num" style="font-size:44px;font-weight:800">' + sc.score.toFixed(1) + '</span><span class="mut">/ 10 · ' + scoreWord(sc.score) + "</span>" + (d != null ? '<span class="dl ' + (d > 0 ? "up" : d < 0 ? "dn" : "eq") + '" style="margin-left:auto">' + (d > 0 ? "▲ +" : d < 0 ? "▼ " : "= ") + (d ? d.toFixed(1) : "same") + " vs " + fshort(ps.date) + "</span>" : "") + "</div>" +
+    sc.parts.map(p => '<div style="margin:8px 0"><div class="row small"><span class="sp">' + p.k + '</span><b class="num">' + (Math.round(p.got * 10) / 10) + " / " + p.max + '</b></div><div style="height:6px;border-radius:3px;background:var(--line);margin:4px 0"><div style="height:6px;border-radius:3px;background:var(--pri);width:' + Math.round(p.got / p.max * 100) + '%"></div></div><div class="tiny mut">' + esc(p.txt) + "</div></div>").join("") +
+    (tip ? '<div class="note small" style="margin-top:10px"><b>To score higher next time:</b> ' + tips[tip.k] + "</div>" : "") + "</div>";
+}
 function prevRoutineSession(s) {
   const prev = sortedSessions().filter(x => x.type === "gym" && x.id !== s.id && before(x, s.date, s.start || Infinity));
   for (let i = prev.length - 1; i >= 0; i--) if (s.key && prev[i].key === s.key) return prev[i];
@@ -1131,6 +1169,7 @@ function rSummary(el) {
     h += '<div class="card"><h3>' + ic("trophy", 18) + " Personal records</h3>" + ((s.prs || []).length ? s.prs.map(p => '<div class="pr' + (isNew ? " pop" : "") + '"><span class="tro">' + ic("trophy", 18) + "</span><span>" + esc(p.text) + "</span></div>").join("") : '<p class="mut small">No new PRs this time' + (s.imported ? " (imported sessions are the baseline)" : "") + ".</p>") + "</div>";
     const mc = muscleSets([s]), mk = Object.keys(mc).filter(m => mc[m] > 0).sort((a, b) => mc[b] - mc[a]);
     h += '<div class="card" id="musToday"><h3>Muscles trained ' + (s.date === today() ? "today" : "this session") + "</h3>" + (mk.length ? '<div class="mm-big">' + MM.svg(heatFills(mc, [1, 2, 4]), { cls: "lg", label: "Muscles trained: " + mk.map(m => mName(m) + " " + mc[m] + " sets").join(", ") }) + '<div class="mm-cap"><span>Front</span><span>Back</span></div></div>' + heatLegend(["under 2 sets", "2–3", "4+"]) + '<p class="small mut" style="margin-top:8px">' + esc(mk.map(m => mName(m) + " " + mc[m]).join(" · ")) + '</p><p class="tiny mut">Working sets; secondary muscles count ½.</p>' : '<p class="small mut">No working sets logged.</p>') + "</div>";
+    h += scoreHTML(s);
     h += compareHTML(s);
     h += '<div class="card"><h3>Exercises</h3>' + s.exercises.map(e => {
       const ex = EXH(e.ex); if (!ex) return "";
