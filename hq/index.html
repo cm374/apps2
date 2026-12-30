@@ -270,7 +270,7 @@ let scr=false;addEventListener("scroll",()=>{const s=scrollY>34;if(s!==scr){scr=
 
 /* ---------- pieces ---------- */
 function msRow(m){return '<div class="li'+(m.done?" done":"")+'"><input type="checkbox" class="ck" data-ms="'+esc(m.id)+'"'+(m.done?" checked":"")+' aria-label="'+esc(m.title)+'"><label class="tx" style="cursor:pointer" data-tick="'+esc(m.id)+'"><span>'+md(m.title)+'</span></label></div>'}
-function ctrRow(c,label){const n=+c.n||0,t=+c.target||0,L=label||c.label;return '<div class="ctr"><div class="tx"><div>'+md(L)+'</div>'+(t?bar(n/t*100):"")+'</div><div class="stp"><button type="button" data-ctr="'+esc(c.id)+'" data-s="-1" aria-label="Minus one: '+esc(L)+'">−</button><output>'+n+(t?" / "+t:"")+'</output><button type="button" data-ctr="'+esc(c.id)+'" data-s="1" aria-label="Plus one: '+esc(L)+'">+</button></div></div>'}
+function ctrRow(c,label){const n=+c.n||0,t=+c.target||0,L=label||c.label,au=c.auto,F=AUTO_FROM[c.kind];return '<div class="ctr"><div class="tx"><div>'+md(L)+'</div>'+(t?bar(n/t*100):"")+(au!=null&&F?'<a class="tiny mut" style="text-decoration:none;display:block;margin-top:4px" href="'+F[1]+'">'+au+' from '+F[0]+(c.man?' + '+c.man+' added here':'')+' ›</a>':'')+'</div><div class="stp"><button type="button" data-ctr="'+esc(c.id)+'" data-s="-1" aria-label="Minus one: '+esc(L)+'">−</button><output>'+n+(t?" / "+t:"")+'</output><button type="button" data-ctr="'+esc(c.id)+'" data-s="1" aria-label="Plus one: '+esc(L)+'">+</button></div></div>'}
 function homeCounter(h){const mk=homeMonth(),id="c-"+h.kind+"-"+mk,c=get("counters",id);return c&&!c.deleted?c:{id,area:h.area,label:h.label+", "+mName(mk),target:h.target,n:0,kind:h.kind,month:mk}}
 function areaPct(a){const ms=msOf(a.id),n=ms.filter(m=>m.done).length;return{n,t:ms.length,p:ms.length?n/ms.length*100:0}}
 function msDone(id){const m=get("milestones",id);return !!(m&&m.done)}
@@ -282,14 +282,41 @@ function planItems(day){return (day.items||[]).map((it,i)=>'<label class="li'+(i
 function connectCard(){if(DEMO||!isEmpty(D))return"";const a=auth();return '<div class="card"><h3 style="font-size:17px;font-weight:600">'+(a?"Loading your HQ…":"Connect your data")+'</h3><p class="small mut" style="margin:6px 0 0">'+(a?"Using the GitHub key from your "+(a.from==="crm"?"Clients":"Nutrition")+" app. This takes a second.":"Your HQ lives in your private data repository. If the Nutrition app is synced on this phone, HQ uses its key automatically. Otherwise paste the key once in More → Sync.")+'</p>'+(a?"":'<div class="btns">'+btn("Open Sync","go",{to:"more"},"pri")+'</div>')+'</div>'}
 function ring(r,p,col){const c=2*Math.PI*r,f=Math.min(1,p)*c;return '<circle cx="56" cy="56" r="'+r+'" stroke="'+col+'" stroke-opacity=".22" stroke-width="10"/><circle cx="56" cy="56" r="'+r+'" stroke="'+col+'" stroke-width="10" stroke-dasharray="'+f+' '+c+'" transform="rotate(-90 56 56)"/>'}
 
+/* ---------- other apps (read only): Training, Clients, Nutrition ---------- */
+const AK=DEMO?"hq.apps.demo.v1":"hq.apps.v1";
+const lsJ=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let AP=lsJ(AK)||{};
+if(DEMO&&!AP.t){const t=today(),d=n=>addDays(t,-n);AP={t:{u:1,s:[{d:t,t:"Demo legs"},{d:d(2),t:"Demo push"},{d:d(4),t:"Run"}]},c:{u:1,p:[t,t,d(1)],f:[{d:t,n:"Jane Example"},{d:d(1),n:"Foo Gym (demo)"}]},n:{u:1,f:{[t]:{k:1450,p:92,n:4}}}}}
+function slimT(d){if(!d||!Array.isArray(d.sessions))return null;const del=d.deleted||{};return{u:+d.updated||0,s:d.sessions.filter(x=>x&&x.date&&!del[x.id]).map(x=>({d:x.date,t:x.type==="run"?"Run":x.type==="hyrox"?"HYROX circuit":(x.title||"Workout")}))}}
+function slimC(d){if(!d||!Array.isArray(d.pitches))return null;return{u:Date.parse(d.updatedAt||"")||+d.updated||0,p:d.pitches.filter(x=>x&&!x.deleted&&x.date).map(x=>x.date),f:(d.leads||[]).filter(l=>l&&!l.deleted&&!["won","lost"].includes(l.stage)&&l.nextFollowUp).map(l=>({d:l.nextFollowUp,n:l.name||""}))}}
+function slimN(d){if(!d||!Array.isArray(d.food))return null;const by={};d.food.forEach(x=>{if(!x||!x.d)return;const o=by[x.d]||(by[x.d]={k:0,p:0,n:0});o.k+=+x.kcal||0;o.p+=+x.p||0;o.n++});return{u:+d.updated||0,f:by}}
+const fresher=(a,b)=>!a?b:!b?a:((b.u||0)>(a.u||0)?b:a);
+const APPS={t:["training.json","training.v1",slimT],c:["crm.json","crm.data.v1",slimC],n:["nutrition.json","fuelweek.v1",slimN]};
+function app(k){if(DEMO)return AP[k]||null;const A=APPS[k];return fresher(AP[k],A[2](lsJ(A[1])))}
+async function pullApps(force){const a=auth();if(!a||!navigator.onLine)return;if(!force&&Date.now()-(AP.at||0)<120000)return;
+ let ch=false;for(const k in APPS){try{const r=await fetch(API+a.repo+"/contents/data/"+APPS[k][0],{headers:{"Authorization":"Bearer "+a.tok,"Accept":"application/vnd.github.raw","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+  if(r.status===404){if(AP[k]){AP[k]=null;ch=true}continue}if(!r.ok)continue;const v=APPS[k][2](JSON.parse(await r.text()));if(JSON.stringify(v)!==JSON.stringify(AP[k])){AP[k]=v;ch=true}}catch(e){}}
+ AP.at=Date.now();try{localStorage.setItem(AK,JSON.stringify(AP))}catch(e){}if(ch&&$("sheet").hidden)render()}
+/* how many a home counter gets from another app this month (null = that app has no data) */
+function autoN(kind,mk){if(kind==="gym"){const T=app("t");return T?T.s.filter(x=>x.d.slice(0,7)===mk).length:null}if(kind==="pitch"){const C=app("c");return C?C.p.filter(x=>x.slice(0,7)===mk).length:null}return null}
+const AUTO_FROM={gym:["Training","../gym/"],pitch:["Clients","../crm/"]};
+function shown(h){const c=homeCounter(h),au=autoN(h.kind,c.month||homeMonth());return Object.assign({},c,{man:+c.n||0,auto:au,n:(+c.n||0)+(au||0)})}
+function appsCard(){const t=today(),T=app("t"),C=app("c"),N=app("n");if(!T&&!C&&!N)return"";
+ const wk=addDays(t,-6),rows=[];
+ if(T){const td=T.s.filter(x=>x.d===t),w=T.s.filter(x=>x.d>=wk&&x.d<=t).length;rows.push(['🏋️',"Training",td.length?"Done today: "+td.map(x=>x.t).join(", "):"Nothing logged today",w+" in the last 7 days","../gym/"])}
+ if(N){const f=N.f[t];rows.push(['🥗',"Nutrition",f?nf.format(Math.round(f.k))+" kcal · "+Math.round(f.p)+" g protein":"No food logged today",f?f.n+(f.n===1?" item":" items")+" logged":"Log meals in Nutrition","../"])}
+ if(C){const due=C.f.filter(x=>x.d<=t),pt=C.p.filter(x=>x===t).length;rows.push(['💼',"Clients",due.length?due.length+(due.length===1?" follow-up due":" follow-ups due")+": "+due.slice(0,3).map(x=>x.n).filter(Boolean).join(", ")+(due.length>3?"…":""):"No follow-ups due",pt+(pt===1?" pitch":" pitches")+" sent today","../crm/"])}
+ return sec("From your apps")+'<div class="card tight">'+rows.map(r=>'<a class="li" href="'+r[4]+'" style="text-decoration:none;color:inherit"><span class="ico" style="background:var(--s2);font-size:16px">'+r[0]+'</span><span class="tx"><span>'+esc(r[1])+': '+esc(r[2])+'</span><span class="s">'+esc(r[3])+'</span></span><span class="chev">›</span></a>').join("")+'</div>'}
+
 /* ---------- views ---------- */
 let view="today",areaId=null;
 const RC=["#FFB547","#8A8CFF","#3FD68C"];
 const V={
-today(){const t=today(),day=live("plan").find(p=>p.date===t),pth=path(),cur=pth.find(p=>!p.done),all=live("milestones"),dn=all.filter(m=>m.done).length,H=S().homeCounters.slice(0,3).map(homeCounter);
+today(){const t=today(),day=live("plan").find(p=>p.date===t),pth=path(),cur=pth.find(p=>!p.done),all=live("milestones"),dn=all.filter(m=>m.done).length,H=S().homeCounters.slice(0,3).map(shown);
  return connectCard()
  +'<div class="card"><div class="rings"><svg viewBox="0 0 112 112" aria-hidden="true">'+H.map((c,i)=>ring(48-i*13,c.target?(+c.n||0)/c.target:0,RC[i])).join("")+'</svg><div class="rleg">'+H.map((c,i)=>'<div><span class="l">'+esc(S().homeCounters[i].label)+'</span><b class="c'+(i+1)+' num">'+(+c.n||0)+'/'+(+c.target||0)+'</b></div>').join("")+'</div></div></div>'
- +sec(esc(mName(homeMonth())))+'<div class="card tight">'+S().homeCounters.map((h,i)=>ctrRow(H[i]||homeCounter(h),h.label)).join("")+'</div>'
+ +sec(esc(mName(homeMonth())))+'<div class="card tight">'+S().homeCounters.map((h,i)=>ctrRow(H[i]||shown(h),h.label)).join("")+'</div>'
+ +appsCard()
  +sec("Today’s plan",day&&day.tag?'<span class="tiny mut" style="text-transform:none">'+esc(day.tag)+'</span>':"")+'<div class="card tight">'+(day&&(day.items||[]).length?planItems(day):'<div class="empty">No plan for today.'+(live("plan").length?' <a href="#week">See the week</a>':"")+'</div>')+'</div>'
  +sec("Next deadlines",'<button type="button" data-act="editDl">Add</button>')+'<div class="card tight">'+(nextDeadlines(5).map(dlRow).join("")||'<div class="empty">Nothing coming up.</div>')+'</div>'
  +(cur?sec("Saving for")+'<button type="button" class="card" style="display:block;width:100%;text-align:left" data-act="go" data-to="money"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-weight:600">'+md(cur.title)+'</b><span class="chev">›</span></div><div class="small mut" style="margin-top:2px">'+nf.format(cur.have)+' of '+money(cur.target)+(cur.when?" · "+esc(cur.when):"")+'</div>'+bar(cur.pct,"big")+'<div class="pct"><span>'+money(M().saved)+' saved in total</span><span>'+Math.round(cur.pct)+'%</span></div></button>':"")
@@ -441,7 +468,7 @@ async function sync(){const a=auth();
    catch(e){if(i<2&&/^(409|422)/.test(e.message))continue;throw e}}
   cfg.last=Date.now();cfg.err=""}
  catch(e){cfg.err=String(e.message||e).slice(0,140)}
- busy=false;saveCfg();show();if(again){again=false;queue()}}
+ busy=false;saveCfg();show();pullApps();if(again){again=false;queue()}}
 function queue(){clearTimeout(timer);if(auth())timer=setTimeout(sync,2500)}
 addEventListener("online",()=>{show();sync()});addEventListener("offline",show);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync();else if(timer){clearTimeout(timer);sync()}});

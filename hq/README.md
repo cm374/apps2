@@ -54,3 +54,15 @@ Notes:
 - **Purchase path**: `money.saved` fills the goals in `order`. A goal with `ms` is done when that milestone is done; otherwise its own `done` is used.
 - **Week plan** (for the Sunday planner): one `plan` record per day, `id` = the date. Write the 7 days of the coming week; to replace a day, rewrite its `items` and bump `updatedAt`. Old days can stay or be marked `deleted`.
 - **Deadlines**: Today shows the next 5 that are not done, from 14 days ago onwards (late ones first).
+
+## Reading the other apps (read only)
+
+HQ never writes to another app's file. When it syncs (at most every 2 minutes) it also GETs, from the same private repo with the same key:
+
+| File | Used for |
+|---|---|
+| `data/training.json` | `sessions[].date` (minus `deleted` ids): the "Training sessions" home counter and Today's training line |
+| `data/crm.json` | `pitches[].date` (not `deleted`): the "Pitches sent" counter; open `leads[].nextFollowUp`: follow-ups due |
+| `data/nutrition.json` | `food[]` (`d`, `kcal`, `p`): today's calories and protein |
+
+It also reads the same-origin localStorage keys `training.v1`, `crm.data.v1` and `fuelweek.v1` when they exist, and uses whichever copy is newer. A trimmed copy is cached in `hq.apps.v1`. Home counter shown = what the app logged that month + what was added by hand in HQ (`counters[].n` stays the hand-added part).
