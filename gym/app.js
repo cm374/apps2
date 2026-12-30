@@ -332,7 +332,7 @@ function planKind(date) { const d = sessDef(planKey(date)); return d ? d.kind : 
 const countKind = k => (k === "hyrox" ? "gym" : k);
 function longRunKm(date) { const t = P.longRun.byDate[date]; if (t) return t; const keys = Object.keys(P.longRun.byDate).sort(); let v = P.longRun.default; keys.forEach(k => { if (k <= date) v = P.longRun.byDate[k]; }); return v; }
 
-function bwAt(date) { let v = P ? P.athlete.weightKg : 60; S.body.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(b => { if (b.date <= date) v = b.kg; }); return v; }
+function bwAt(date) { let v = P ? P.athlete.weightKg : 70; S.body.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(b => { if (b.date <= date) v = b.kg; }); return v; }
 function sessPain(s) { return !!(s.pain || (s.exercises || []).some(e => e.pain || (e.sets || []).some(x => x.pain))); }
 function recentPain(date, days) { const from = addD(date, -(days || 14)); return liveSessions().some(s => s.date > from && s.date <= date && sessPain(s)); }
 
@@ -1882,9 +1882,23 @@ const Sync = (() => {
   return { run, queue, status, badge };
 })();
 
+/* ---------- private profile (athlete + earlier history) from the private data repo ---------- */
+const PROF_KEY = "training.profile.v1", PROF_PATH = "data/training-profile.json";
+let PROFILE_ON = false;
+function applyProfile(pr) { if (!P || !pr || pr.app !== "training-profile") return false; if (pr.athlete) P.athlete = Object.assign({}, P.athlete, pr.athlete); if (Array.isArray(pr.history)) P.history = pr.history; PROFILE_ON = true; return true; }
+async function loadProfile() {
+  const c = lsGet(NUT_KEY); if (!c || !c.repo || !c.tok || !navigator.onLine) return;
+  try {
+    const r = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + PROF_PATH, { headers: { Authorization: "Bearer " + c.tok, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store" });
+    if (!r.ok) return;
+    const pr = await r.json(); const was = JSON.stringify(lsGet(PROF_KEY));
+    if (applyProfile(pr)) { lsSet(PROF_KEY, pr); seed(); save(); if (was !== JSON.stringify(pr)) render(); }
+  } catch (e) {}
+}
+
 /* ---------- seed history ---------- */
 function seed() {
-  if (S.seeded || !P) return;
+  if (S.seeded || !P || !PROFILE_ON) return;
   (P.history || []).forEach(hh => {
     if (S.sessions.some(s => s.id === hh.id)) return;
     S.sessions.push({ id: hh.id, type: "gym", key: null, title: hh.title, date: hh.date, start: pd(hh.date).getTime() + 7.5 * 3600e3, imported: true, notes: "Imported from earlier logs.", updated: 1, prs: [],
@@ -1912,7 +1926,7 @@ addEventListener("online", () => Sync.run(false));
 addEventListener("pagehide", () => { if (S.active || S.run || S.hx) save(); });
 
 fetch("program.json", { cache: "no-store" }).then(r => r.json()).then(p => {
-  P = p; seed(); save(); Sync.badge(); route(); loadProteinTarget();
+  P = p; applyProfile(lsGet(PROF_KEY)); seed(); save(); Sync.badge(); route(); loadProteinTarget(); loadProfile();
   if (S.run && !S.run.paused) { watchOn(); wakeOn(); }
   Sync.run(false);
 }).catch(e => { if (P) { console.error(e); return; } $("#v-today").classList.add("on"); $("#v-today").innerHTML = '<div class="card"><h2>Couldn\'t load the program</h2><p class="mut">Open the app once while online so it can be saved for offline use.</p></div>'; });
